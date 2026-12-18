@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, DestroyRef, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonComponent } from '../shared/ui/button';
 import { InputComponent } from '../shared/ui/input';
 import { BadgeComponent } from '../shared/ui/badge';
@@ -9,6 +10,7 @@ import { SkeletonComponent } from '../shared/ui/skeleton';
 @Component({
   selector: 'app-showcase',
   imports: [
+    ReactiveFormsModule,
     ButtonComponent,
     InputComponent,
     BadgeComponent,
@@ -24,7 +26,38 @@ import { SkeletonComponent } from '../shared/ui/skeleton';
 export class Showcase {
   readonly theme = signal<'public' | 'admin'>('public');
   readonly selected = signal('');
-  readonly entry = signal('');
+  readonly form = new FormGroup({
+    name: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(3)],
+    }),
+    reference: new FormControl('A–', {
+      nonNullable: true,
+      validators: Validators.pattern(/^[A-Z0-9]+$/),
+    }),
+    locked: new FormControl({ value: 'Desactivado', disabled: true }, { nonNullable: true }),
+  });
+  readonly controls = this.form.controls;
+  readonly pending = signal(false);
+  readonly message = signal('');
+  private timer?: ReturnType<typeof setTimeout>;
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+  submit(): void {
+    if (this.pending()) return;
+    this.form.markAllAsTouched();
+    if (this.form.invalid) {
+      this.message.set('Revisa los campos indicados.');
+      return;
+    }
+    this.pending.set(true);
+    this.message.set('Procesando la demostración…');
+    this.timer = setTimeout(() => {
+      this.pending.set(false);
+      this.message.set('Validación correcta. No se enviaron datos.');
+    }, 1200);
+  }
   readonly palette = [
     ['Racing Red', 'racing'],
     ['Carbon Black', 'carbon'],

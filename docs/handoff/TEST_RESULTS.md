@@ -1,3 +1,23 @@
+# F03.2 · Windows local · 18-12-2026
+
+Se detuvo ng serve para liberar esbuild y se restauró en localhost:4200 con HTTP 200 en /design-system. El hash SHA-256 del PNG antes y después fue 3E753924140CB9399E3D06CFA47ECB48D1665054AB92CDF0F8A354009329D721. [Comparación WebP](../design-system/BRAND_GUIDELINES.md).
+
+| Control | Resultado |
+|---|---|
+| npm ci --engine-strict y npm ls | 503 paquetes añadidos, 510 auditados, 0 vulnerabilidades reportadas, 31 directas. Persiste aviso dts-resolver |
+| npm run lint y npm run format:check | Correctos |
+| npm test -- --watch=false | 15/15. Primer fallo de reset HTML con valor inicial no vacío. Se reconcilió el DOM tras renderizar y se verificó también en Chromium |
+| npm run build | Inicial 258,19 kB (+0,23), transferencia 71,16 kB (+0,02), CSS 9,83 kB (+0,22). JS principal 248,36 kB. Fuentes 70 812 bytes y WebP de 10 764, 20 664 y 51 922 bytes aparte |
+| npm run test:smoke | 5/5, incluidos SSR, CSR, 404 y hosts |
+| npm run test:e2e | Chromium 4/4. Hidratación, integridad de PNG y WebP, sin NG0913 ni petición del PNG en showcase. Ruta 404 y sin identificadores de demostración en producción. Teclado, hover, active, carga, reset, errores, disabled, contraste, reduced motion, 320/768/1280 px, texto al 200 % con ancho 640 px. axe-core sin infracciones en las reglas WCAG A y AA seleccionadas para los dos temas iniciales |
+| git diff --check y git status | Sin errores de espacios. Avisos de finales de línea Windows. Cambios sin commit |
+
+El runner avisó de NO_COLOR y FORCE_COLOR simultáneos. Sin CI remota de F03.2 ni auditoría manual completa. No se certifica conformidad WCAG.
+
+---
+
+## Historial
+
 # F03.1 · Windows local · 18-12-2026
 
 Node 24.19.0, npm 11.17.0 y Angular 22.3.4. Se detuvo ng serve para liberar esbuild y se restauró en localhost:4200. Instalación npm con versiones exactas y --package-lock-only. npm ci --engine-strict terminó con 501 paquetes añadidos, 508 auditados y cero vulnerabilidades reportadas. Una consulta prematura de npm ls durante ci marcó common incompleto. Repetida al terminar, 29 directas correctas. npm approve-scripts --allow-scripts-pending sin pendientes. Persiste deprecación transitiva dts-resolver.

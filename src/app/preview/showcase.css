@@ -9,6 +9,23 @@
   width: min(90%, 72rem);
   margin: auto;
 }
+.proof {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: var(--gap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+}
+.proof:last-child {
+  background: var(--color-carbon);
+  color: var(--color-paper);
+}
+form [role='status']:not(:empty) {
+  margin-top: 1rem;
+}
 header {
   background: var(--color-carbon);
   color: var(--color-paper);

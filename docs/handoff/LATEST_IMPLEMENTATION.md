@@ -1,3 +1,11 @@
+# F03.2 · Recursos y formularios
+
+Se generaron tres WebP desde el PNG intacto con Sharp temporal y se añadió su publicación en angular.json. Forms 22.3.4 para Input mediante ControlValueAccessor y estado de carga en Button. Demostración reactiva local y comparación del emblema sobre dos fondos. Pruebas de integración y axe-core 4.14.1 en desarrollo. Actualizados README, stack, cuatro guías de diseño y [arquitectura futura](../architecture/LAYOUT_ARCHITECTURE.md). Sin backend, funciones comerciales, commit, push ni despliegue.
+
+---
+
+## Historial
+
 # F03.1 · Identidad y componentes
 
 Configuración PostCSS y Tailwind 4, fuentes WOFF2 locales OFL y copia estática del PNG intacto y licencias. Variables semánticas y temas en src/styles. Siete componentes standalone en src/app/shared/ui. Showcase diferido mediante reemplazo de rutas solo en desarrollo y verificación Vitest y Chromium. README, stack, pruebas y guías de diseño actualizados. Sin cambios de backend ni pantallas comerciales.

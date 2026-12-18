@@ -1,11 +1,11 @@
-# Componentes standalone · F03.1
+# Componentes standalone · F03.2
 
 Importar directamente la clase necesaria desde [shared/ui](../../src/app/shared/ui). Todos usan inputs tipados. Mantener contenido comprensible sin depender del color.
 
 | Selector | Contrato y uso |
 |---|---|
-| button[lsgButton] | Botón nativo de tipo button por defecto. variant primary, secondary, outline, ghost o danger. size sm, md o lg. Usar disabled nativo y evento click. Explicitar type para enviar formularios |
-| lsg-input | fieldId único y label obligatorios. help, placeholder, error, required y disabled. Vincular [(value)] a texto. El error sustituye la ayuda y usa aria-invalid y aria-describedby. No incorpora todavía ControlValueAccessor |
+| button[lsgButton] | Botón nativo de tipo button por defecto. variant primary, secondary, outline, ghost o danger. size sm, md o lg. Usar disabled nativo y evento click. type submit o reset explícito dentro de formularios. loading muestra indicador, activa disabled nativo y aria-busy. Mantener un estado textual anunciado y bloquear reentradas en el manejador |
+| lsg-input | fieldId único y label obligatorios. help, placeholder, error, required y disabled. Vincular [(value)] a texto. El error sustituye la ayuda y usa aria-invalid y aria-describedby. ControlValueAccessor para Reactive Forms tipados |
 | lsg-badge | tone y texto proyectado. Señala estado sin interacción |
 | lsg-card | Proyecta contenido, elevated opcional. El consumidor establece jerarquía de encabezados |
 | lsg-spinner | size sm, md o lg y label accesible. role status. Evitar múltiples anuncios de la misma operación |
@@ -17,3 +17,11 @@ Importar directamente la clase necesaria desde [shared/ui](../../src/app/shared/
 Con npm start abrir [Sistema visual](http://localhost:4200/design-system). Cambiar entre Público y Admin, recorrer con Tab y Enter, escribir uno y después tres caracteres, comprobar contraste, zoom y movimiento reducido. El reemplazo de rutas solo se activa en desarrollo. Producción no registra esta página.
 
 Ejecutar npm test -- --watch=false y npm run build antes de npm run test:e2e. Playwright inicia un servidor de desarrollo dedicado en 127.0.0.1:4281 y usa el handler SSR compilado por separado. Mantener libres esos recursos. Revisar con lector de pantalla y zoom real antes de aceptar accesibilidad integral.
+
+## Formularios
+
+Elegir un solo propietario del valor. Usar [(value)] para texto independiente o [formControl] o formControlName para Forms. En modo reactivo usar control.disable() y enable(). writeValue sincroniza sin emitir cambios de usuario. El evento input actualiza el modelo y blur marca touched. Un efecto posterior al render reconcilia el reset HTML con el valor restaurado por Angular, aunque no cambie la señal visible.
+
+Usar FormControl<string> no anulable para restaurar el valor inicial o FormControl<string | null> para permitir null, presentado como vacío. Conservar Validators.required y el indicador required, asociar mensajes mediante error y help. Tipos admitidos text, email, password, search y tel. Reservar number para un contrato numérico separado con política de null, decimales y formato local.
+
+En la demo probar nombre de tres caracteres y referencia en mayúsculas y números, por ejemplo ABC. Validar simula una espera local de 1,2 segundos sin peticiones. Restablecer devuelve el ejemplo inicial con referencia intencionalmente inválida.

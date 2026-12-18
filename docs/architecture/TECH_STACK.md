@@ -1,6 +1,6 @@
-# Stack de F03.1
+# Stack de F03.2
 
-Instalación comprobada el 18-12-2026. Versiones directas exactas en [package.json](../../package.json) y árbol en package-lock.json. Angular 22.3.4, CLI/build/SSR 22.3.2, Express 5.3.0, TS 6.0.3, RxJS 7.8.2, Vitest 4.1.12 y jsdom 29.1.1. ESLint 10.17.0, angular-eslint 22.8.0, typescript-eslint 8.76.0 y Prettier 3.10.3. Playwright Test 1.66.1 requiere Node >=20. Forms y CDK se difieren hasta su primer uso. Tailwind CSS y @tailwindcss/postcss 4.3.5 se integran por .postcssrc.json con PostCSS 8.5.35, compatible con el rango ^8.5.25 del plugin. Fuentes locales @fontsource/barlow-condensed 5.3.1 y @fontsource-variable/inter 5.3.2. Sin cambios en la política estricta.
+Instalación comprobada el 18-12-2026. Versiones directas exactas en [package.json](../../package.json) y árbol en package-lock.json. Angular 22.3.4, CLI/build/SSR 22.3.2, Express 5.3.0, TS 6.0.3, RxJS 7.8.2, Vitest 4.1.12 y jsdom 29.1.1. ESLint 10.17.0, angular-eslint 22.8.0, typescript-eslint 8.76.0 y Prettier 3.10.3. Playwright Test 1.66.1 requiere Node >=20. Forms 22.3.4 se integra en F03.2 y axe-core 4.14.1 se usa solo para pruebas. CDK sigue diferido. Tailwind CSS y @tailwindcss/postcss 4.3.5 se integran por .postcssrc.json con PostCSS 8.5.35, compatible con el rango ^8.5.25 del plugin. Fuentes locales @fontsource/barlow-condensed 5.3.1 y @fontsource-variable/inter 5.3.2. Sin cambios en la política estricta.
 
 | Selección | Motivo y comprobación |
 |---|---|

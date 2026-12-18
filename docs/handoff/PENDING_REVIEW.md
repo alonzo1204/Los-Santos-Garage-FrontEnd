@@ -1,3 +1,11 @@
+# F03.2 · Revisión de cierre
+
+Confirmar diseño del emblema y controles en ambos temas. Probar lector de pantalla, foco, anuncios, zoom nativo y navegadores adicionales. Esperar CI de la revisión F03.2 y aprobación del propietario. Favicon pendiente de variante oficial. Reservar número para un control tipado propio cuando haga falta. No avanzar a F04 sin aprobación.
+
+---
+
+## Historial
+
 # F03.1 · Pendientes
 
 Revisar [showcase](http://localhost:4200/design-system) con el propietario, ambos temas, jerarquía, contraste y referencia de rojo muestreada. El PNG aportado está sin seguimiento y debe acompañar los archivos en una futura entrega autorizada para que CI pueda verificarlo. Solicitar tamaños optimizados antes de uso comercial. Revisar foco y anuncios con lector de pantalla, zoom de navegador y matriz adicional. Verificar Actions de F03.1 cuando se autorice publicar. Sin avance automático.

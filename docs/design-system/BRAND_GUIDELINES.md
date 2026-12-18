@@ -1,4 +1,4 @@
-# Identidad de Los Santos Garage · F03.1
+# Identidad de Los Santos Garage · F03.2
 
 ## Original recibido
 
@@ -10,7 +10,17 @@ Muestreo de un píxel cada cinco por eje. De 63 054 puntos, 25 512 tienen alfa i
 
 El borde blanco separa el emblema del carbón. En blanco ese borde pierde definición pero conserva la silueta negra. Evitar fondos fotográficos complejos detrás del emblema. Reservar espacio libre de al menos un octavo del ancho a cada lado. Probar 96–160 px de ancho para lectura independiente y 48 px solo acompañado del nombre, como en la demostración. A tamaño de icono se pierden inscripciones. Solicitar variante compacta oficial antes de usar como favicon.
 
-La copia original se sirve sin cambios. No se carga en la portada. Su uso reducido en la demostración dispara NG0913. Solicitar derivados autorizados para densidades 1x y 2x antes de incorporar el emblema a la navegación comercial.
+## Derivados web autorizados
+
+Sharp 0.35.6 y libwebp 1.6.0 instalados en un directorio temporal ajeno al proyecto. Partir siempre del PNG, aplicar resize con solo width, sin recorte, y webp con quality 92, alphaQuality 100, smartSubsample true, effort 6 y lossless true o false. Altura redondeada al píxel más próximo. Los seis candidatos conservaron alfa. Comparación en bytes frente a 1 248 333.
+
+| Dimensiones | Sin pérdida | Calidad 92 | Elegido | Reducción |
+|---|---:|---:|---:|---:|
+| 96 × 118 | 10 764 | 7 990 | [10 764](../../public/brand/lsg-logo-96.webp) | 99,14 % |
+| 192 × 237 | 30 604 | 20 664 | [20 664](../../public/brand/lsg-logo-192.webp) | 98,34 % |
+| 384 × 473 | 93 264 | 51 922 | [51 922](../../public/brand/lsg-logo-384.webp) | 95,84 % |
+
+A 96 px se priorizó conservar detalles tras remuestreo. A 192 y 384 px la calidad 92 conserva las formas e inscripciones con menor transferencia. El encabezado de la demo declara 48 × 59, carga inmediata y candidatos 96w y 192w. La comparación sobre claro y carbón declara 144 × 177, carga diferida y candidatos 192w y 384w. Todas las imágenes usan sizes. El PNG sigue disponible sin ser solicitado por la demo. El hash anterior coincide antes y después. Favicon pendiente de variante oficial.
 
 ## Dirección
 

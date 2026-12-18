@@ -1,9 +1,30 @@
-import { Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import type { Size } from './types';
 @Component({
   selector: 'button[lsgButton]',
-  template: `<ng-content />`,
+  template: `@if (loading()) {
+      <span aria-hidden="true" class="busy"></span>
+    }
+    <ng-content />`,
   styles: `
+    .busy {
+      width: 1em;
+      height: 1em;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: turn 0.8s linear infinite;
+    }
+    @keyframes turn {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .busy {
+        animation: none;
+      }
+    }
     :host {
       display: inline-flex;
       justify-content: center;
@@ -54,9 +75,18 @@ import type { Size } from './types';
       border-color: transparent;
     }
   `,
-  host: { type: 'button', '[attr.data-variant]': 'variant()', '[attr.data-size]': 'size()' },
+  host: {
+    '[attr.type]': 'type()',
+    '[disabled]': 'disabled() || loading()',
+    '[attr.aria-busy]': 'loading() || null',
+    '[attr.data-variant]': 'variant()',
+    '[attr.data-size]': 'size()',
+  },
 })
 export class ButtonComponent {
+  readonly type = input<'button' | 'submit' | 'reset'>('button');
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly loading = input(false);
   readonly variant = input<'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'>('primary');
   readonly size = input<Size>('md');
 }

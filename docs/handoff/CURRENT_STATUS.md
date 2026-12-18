@@ -1,3 +1,13 @@
+# F03.2 · 18-12-2026
+
+Base verificada en main, inicialmente limpia. El commit fa9d2ac704210aaeca2e110bee30a5bc9c6098fa corresponde a F03.1 pese a su mensaje Phase 4.3.3. CI 50403331611 exitosa según el propietario. Sin cambios de historial.
+
+F03.2 completada localmente y pendiente de revisión técnica y visual. [Showcase](http://localhost:4200/design-system). F04 solo propuesta.
+
+---
+
+## Historial
+
 # F03.1 · 18-12-2026
 
 F02 aprobada por el propietario en d850f07e180962f3687e3737d1a89259982a5694 con Actions 50396485308 exitosa según su informe. Inicio en main con el PNG original sin seguimiento. Sistema visual implementado y verificado localmente. Pendiente revisión técnica y visual. F03.2 y F04 sin iniciar.

@@ -20,6 +20,7 @@
             "styles": ["src/styles.css"],
             "assets": [
               { "glob": "lsg-logo-original.png", "input": "public/brand", "output": "brand" },
+              { "glob": "lsg-logo-*.webp", "input": "public/brand", "output": "brand" },
               {
                 "glob": "LICENSE",
                 "input": "node_modules/@fontsource-variable/inter",

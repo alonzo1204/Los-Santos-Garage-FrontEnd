@@ -1,4 +1,4 @@
-# Tokens · F03.1
+# Tokens · F03.2
 
 La fuente editable es [tokens.css](../../src/styles/tokens.css). [styles.css](../../src/styles.css) carga Tailwind 4 con Preflight, tokens, base y utilidades generadas desde src/app. [base.css](../../src/styles/base.css) reúne fuentes, foco, estilos elementales y mapeo de tonos. Los componentes consumen variables semánticas. Los valores siguientes son referencia para revisión.
 
@@ -22,3 +22,7 @@ La fuente editable es [tokens.css](../../src/styles/tokens.css). [styles.css](..
 ## Contraste medido
 
 Sobre blanco, carbón 19,44:1, secundario público 16,29:1, rojo 5,52:1, texto atenuado 7,26:1, peligro 8,02:1, foco 6,33:1 y borde de control 4,83:1. Sobre sus fondos, éxito 6,59:1, advertencia 7,34:1, error 7,21:1 e información 7,61:1. Verificar también estados dinámicos y contextos nuevos. Estas mediciones no certifican WCAG.
+
+## Interacción
+
+Se conserva Racing Red #D40101. Hover y active aplican brillo 90 % y 78 % sobre el botón completo. Chromium verificó ambos filtros en Public y Admin. Se comprueba el contraste calculado de texto y bordes en reposo, también con controles deshabilitados. Revisar visualmente las composiciones de filtros y el anillo de foco con zoom y alto contraste. El indicador de carga usa currentColor y se detiene con movimiento reducido.

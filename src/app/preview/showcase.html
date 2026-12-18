@@ -1,9 +1,15 @@
 <header>
   <div class="wrap bar">
     <div class="brand">
-      <img src="/brand/lsg-logo-original.png" width="48" height="59" alt="" /><span
-        >LOS SANTOS GARAGE</span
-      >
+      <img
+        src="/brand/lsg-logo-96.webp"
+        srcset="/brand/lsg-logo-96.webp 96w, /brand/lsg-logo-192.webp 192w"
+        sizes="48px"
+        width="48"
+        height="59"
+        loading="eager"
+        alt=""
+      /><span>LOS SANTOS GARAGE</span>
     </div>
     <div class="toggle" role="group" aria-label="Tema">
       <button type="button" [attr.aria-pressed]="theme()==='public'" (click)="theme.set('public')">
@@ -80,25 +86,41 @@
     </lsg-card>
   </div>
   <lsg-card
-    ><h2><span>04</span>Campos de texto</h2>
-    <div class="grid gap-6 md:grid-cols-3">
-      <lsg-input
-        fieldId="example"
-        label="Nombre"
-        help="Escribe al menos tres caracteres."
-        placeholder="Escribe aquí"
-        [(value)]="entry"
-        [required]="true"
-        [error]="entry() && entry().trim().length<3?'Faltan caracteres.':''"
-      />
-      <lsg-input fieldId="invalid" label="Referencia" error="Revisa el formato." value="A–" />
-      <lsg-input
-        fieldId="disabled"
-        label="Solo consulta"
-        [disabled]="true"
-        value="Desactivado"
-      /></div
-  ></lsg-card>
+    ><h2><span>04</span>Formulario reactivo</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()" (reset)="message.set('')">
+      <div class="grid gap-6 md:grid-cols-3">
+        <lsg-input
+          fieldId="example"
+          label="Nombre"
+          help="Escribe al menos tres caracteres."
+          placeholder="Escribe aquí"
+          formControlName="name"
+          [required]="true"
+          [error]="controls.name.touched && controls.name.hasError('required')?'Escribe un nombre.':controls.name.hasError('minlength')?'Faltan caracteres.':''"
+        />
+        <lsg-input
+          fieldId="invalid"
+          label="Referencia"
+          help="Letras mayúsculas y números."
+          [error]="controls.reference.invalid?'Usa solo A–Z y números.':''"
+          formControlName="reference"
+        />
+        <lsg-input fieldId="disabled" label="Solo consulta" formControlName="locked" />
+      </div>
+      <hr />
+      <div class="row">
+        <button lsgButton type="submit" [loading]="pending()">
+          {{pending()?'Procesando':'Validar'}}
+        </button>
+        <button lsgButton variant="outline" type="reset" [disabled]="pending()">Restablecer</button>
+        <small
+          >Nombre · {{controls.name.touched?'Visitado':'Sin visitar'}} ·
+          {{controls.name.dirty?'Modificado':'Sin cambios'}}</small
+        >
+      </div>
+      <p role="status">{{message()}}</p>
+    </form>
+  </lsg-card>
   <div class="pair" id="estados">
     <lsg-card
       ><h2><span>05</span>Insignias</h2>
@@ -124,4 +146,24 @@
       >}
     </div></lsg-card
   >
+  <lsg-card>
+    <h2><span>08</span>Emblema web</h2>
+    <div class="pair">
+      @for(background of ['Claro','Carbón'];track background){
+      <figure class="proof">
+        <img
+          src="/brand/lsg-logo-192.webp"
+          srcset="/brand/lsg-logo-192.webp 192w, /brand/lsg-logo-384.webp 384w"
+          sizes="144px"
+          width="144"
+          height="177"
+          alt="Los Santos Garage"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{{background}} · WebP</figcaption>
+      </figure>
+      }
+    </div>
+  </lsg-card>
 </div>

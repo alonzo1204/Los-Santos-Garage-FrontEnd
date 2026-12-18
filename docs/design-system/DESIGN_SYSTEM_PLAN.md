@@ -4,9 +4,9 @@
 
 Logo recibido. Consultar [marca](BRAND_GUIDELINES.md), [tokens](DESIGN_TOKENS.md) y [componentes](COMPONENT_GUIDELINES.md) para las decisiones vigentes. La propuesta inicial queda como antecedente. La referencia roja actual es #D40101. Siete componentes y una demostración exclusiva de desarrollo permiten comparar los temas.
 
-## Propuesta F03.2 sin iniciar
+## F03.2 · Pendiente de aprobación
 
-Revisar la paleta con el propietario y confirmar tamaños y derivados autorizados del logo. Evaluar accesibilidad manual, zoom nativo, lectores de pantalla y navegadores adicionales. Ajustar solo después de revisión y acordar integración futura con formularios. Mantener las páginas comerciales fuera de esta revisión.
+Se integraron WebP, formularios tipados, botones con carga y axe-core en la página interna. Validar visualmente el emblema y los estados de formulario, realizar revisión manual con lector de pantalla y zoom y confirmar CI de esta revisión. Ver [propuesta de layouts](../architecture/LAYOUT_ARCHITECTURE.md). No iniciar F04 sin autorización.
 
 ## Historial de planificación
 
