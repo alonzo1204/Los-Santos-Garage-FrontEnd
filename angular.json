@@ -18,6 +18,19 @@
             "index": "src/index.html",
             "tsConfig": "tsconfig.app.json",
             "styles": ["src/styles.css"],
+            "assets": [
+              { "glob": "lsg-logo-original.png", "input": "public/brand", "output": "brand" },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource-variable/inter",
+                "output": "licenses/inter"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource/barlow-condensed",
+                "output": "licenses/barlow-condensed"
+              }
+            ],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "ssr": { "entry": "src/server.ts" }
@@ -30,7 +43,14 @@
               ],
               "outputHashing": "all"
             },
-            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+            "development": {
+              "fileReplacements": [
+                { "replace": "src/app/preview.routes.ts", "with": "src/app/preview.routes.dev.ts" }
+              ],
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
           },
           "defaultConfiguration": "production"
         },

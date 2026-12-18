@@ -1,3 +1,11 @@
+# F03.1 · Identidad y componentes
+
+Configuración PostCSS y Tailwind 4, fuentes WOFF2 locales OFL y copia estática del PNG intacto y licencias. Variables semánticas y temas en src/styles. Siete componentes standalone en src/app/shared/ui. Showcase diferido mediante reemplazo de rutas solo en desarrollo y verificación Vitest y Chromium. README, stack, pruebas y guías de diseño actualizados. Sin cambios de backend ni pantallas comerciales.
+
+---
+
+## Historial
+
 # F02.2 · Estabilización
 
 .npmrc, package.json y lockfile generado por npm establecen política estricta y Playwright. src/server.ts valida Host antes de estáticos y controla el arranque local. tests/server.mjs comparte el servidor de prueba entre smoke.test.mjs y navigation.e2e.mjs. Se actualizaron playwright.config.mjs, ESLint, exclusiones Git, CI, README, arquitectura, pruebas, stack y plan de diseño. Sin cambios comerciales, de backend, autenticación o despliegue.

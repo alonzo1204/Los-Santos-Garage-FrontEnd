@@ -1,3 +1,22 @@
+# F03.1 · Windows local · 18-12-2026
+
+Node 24.19.0, npm 11.17.0 y Angular 22.3.4. Se detuvo ng serve para liberar esbuild y se restauró en localhost:4200. Instalación npm con versiones exactas y --package-lock-only. npm ci --engine-strict terminó con 501 paquetes añadidos, 508 auditados y cero vulnerabilidades reportadas. Una consulta prematura de npm ls durante ci marcó common incompleto. Repetida al terminar, 29 directas correctas. npm approve-scripts --allow-scripts-pending sin pendientes. Persiste deprecación transitiva dts-resolver.
+
+| Control | Resultado local |
+|---|---|
+| npm run lint y npm run format:check | Aprobados |
+| npm test -- --watch=false | 10/10 entre navegación y componentes |
+| npm run build | 257,96 kB y 71,14 kB estimados, +9,65 y +2,84 frente a F02. CSS global 9,61 kB, main 248,36 kB. Sin coincidencias del showcase en JS de navegador o servidor. WOFF2 externos al bundle inicial de 48 368 y 22 444 bytes |
+| npm run test:smoke | 5/5 SSR, CSR, 404, Host y configuración |
+| npm run test:e2e | Chromium 3/3. Hidratación, navegación, marca idéntica en desarrollo y SSR, showcase 404 en producción. Dos temas a 320, 768 y 1280 px, controles de al menos 44 px de alto, contraste, teclado, disabled, error, foco y movimiento reducido |
+| git diff --check y git status | Sin errores de espacios. Archivos locales pendientes de revisión, incluidos los nuevos y el PNG original |
+
+El primer E2E detectó desbordamiento a 640 px con tamaño raíz de texto al 200 %. Se eliminó la cuadrícula fija de cinco columnas y se repitió la suite completa con éxito. No equivale a zoom nativo. Verificación adicional de glifos mediante Chromium y ratios en [tokens](../design-system/DESIGN_TOKENS.md). Aviso NG0913 por dimensiones del original en la demo y NO_COLOR del runner. No se ejecutó CI remota F03.1.
+
+---
+
+## Historial
+
 # F02.2 · Windows local · 18-12-2026
 
 Node 24.19.0, npm 11.17.0. Git main limpio al inicio. npm install --save-dev --save-exact @playwright/test@1.66.1 --package-lock-only generó el lockfile. npm ci --engine-strict falló primero con EPERM en esbuild.exe por ng serve. Tras detenerlo se instalaron 487 paquetes, 488 auditados y 0 vulnerabilidades reportadas. Se restauró localhost:4200 con HTTP 200.

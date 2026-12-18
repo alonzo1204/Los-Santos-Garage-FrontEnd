@@ -1,0 +1,127 @@
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <img src="/brand/lsg-logo-original.png" width="48" height="59" alt="" /><span
+        >LOS SANTOS GARAGE</span
+      >
+    </div>
+    <div class="toggle" role="group" aria-label="Tema">
+      <button type="button" [attr.aria-pressed]="theme()==='public'" (click)="theme.set('public')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" /></svg
+        >Público
+      </button>
+      <button type="button" [attr.aria-pressed]="theme()==='admin'" (click)="theme.set('admin')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+        >Admin
+      </button>
+    </div>
+  </div>
+</header>
+<div class="wrap content">
+  <div class="intro">
+    <div>
+      <p class="kicker">LSG &nbsp; / &nbsp; GUÍA INTERNA</p>
+      <h1>Sistema visual</h1>
+    </div>
+    <nav aria-label="Secciones">
+      <a href="/design-system#identidad">Identidad</a
+      ><a href="/design-system#controles">Controles</a><a href="/design-system#estados">Estados</a>
+    </nav>
+  </div>
+  <lsg-card id="identidad" [elevated]="true">
+    <h2><span>01</span>Paleta de marca</h2>
+    <div class="swatches">
+      @for(color of palette;track color.name){
+      <div>
+        <div class="paint" [style.background-color]="color.hex"></div>
+        <strong>{{color.name}}</strong><code>{{color.hex}}</code>
+      </div>
+      }
+    </div>
+  </lsg-card>
+  <div class="pair">
+    <lsg-card
+      ><h2><span>02</span>Tipografía</h2>
+      <div class="sample">
+        <div>
+          <small>Barlow Condensed · 700</small>
+          <p class="display">Mecánica de precisión</p>
+        </div>
+        <div class="specimen" aria-hidden="true">Aa</div>
+      </div>
+      <hr />
+      <small>Inter · 400 / 600</small>
+      <p>Diseño, técnica y rendimiento. <strong>Ñ 0123456789 · S/ $ €</strong></p></lsg-card
+    >
+    <lsg-card id="controles"
+      ><h2><span>03</span>Botones</h2>
+      <div class="row">
+        @for(action of actions; track action;let i=$index){
+        <button lsgButton [variant]="action" (click)="selected.set(action)">
+          {{['Principal','Secundario','Contorno','Texto','Eliminar'][i]}}
+        </button>
+        }<button lsgButton disabled>Desactivado</button>
+      </div>
+      <hr />
+      <div class="row">
+        @for(size of sizes;track size){<button
+          lsgButton
+          variant="outline"
+          [size]="size"
+          (click)="selected.set(size)"
+        >
+          {{size.toUpperCase()}}</button
+        >}<small role="status">{{selected()?'Selección · '+selected():'Prueba un botón'}}</small>
+      </div>
+    </lsg-card>
+  </div>
+  <lsg-card
+    ><h2><span>04</span>Campos de texto</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <lsg-input
+        fieldId="example"
+        label="Nombre"
+        help="Escribe al menos tres caracteres."
+        placeholder="Escribe aquí"
+        [(value)]="entry"
+        [required]="true"
+        [error]="entry() && entry().trim().length<3?'Faltan caracteres.':''"
+      />
+      <lsg-input fieldId="invalid" label="Referencia" error="Revisa el formato." value="A–" />
+      <lsg-input
+        fieldId="disabled"
+        label="Solo consulta"
+        [disabled]="true"
+        value="Desactivado"
+      /></div
+  ></lsg-card>
+  <div class="pair" id="estados">
+    <lsg-card
+      ><h2><span>05</span>Insignias</h2>
+      <div class="row">
+        @for(tone of tones;track tone){<lsg-badge [tone]="tone">{{labels[tone]}}</lsg-badge>}
+      </div></lsg-card
+    >
+    <lsg-card
+      ><h2><span>06</span>Carga</h2>
+      <div class="row">
+        <lsg-spinner size="sm" /><lsg-spinner /><lsg-spinner size="lg" /><lsg-skeleton
+          shape="circle"
+        />
+        <div class="grow grid gap-2"><lsg-skeleton /><lsg-skeleton class="w-2/3" /></div></div
+    ></lsg-card>
+  </div>
+  <lsg-card
+    ><h2><span>07</span>Alertas</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      @for(tone of tones;track tone;let i=$index){<lsg-alert [tone]="tone" [title]="labels[tone]"
+        >{{['Cambios guardados.','Hay una versión disponible.','Quedan cambios sin guardar.','No se
+        pudo guardar. Vuelve a intentarlo.'][i]}}</lsg-alert
+      >}
+    </div></lsg-card
+  >
+</div>

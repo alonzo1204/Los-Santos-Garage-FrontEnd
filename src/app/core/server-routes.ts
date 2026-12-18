@@ -1,6 +1,8 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
+import { previewRoutes } from '../preview.routes';
 
 export const serverRoutes: ServerRoute[] = [
+  ...previewRoutes.map(({ path }): ServerRoute => ({ path, renderMode: RenderMode.Client })),
   { path: 'admin', renderMode: RenderMode.Client },
   { path: 'admin/**', renderMode: RenderMode.Client },
   { path: '', renderMode: RenderMode.Server },

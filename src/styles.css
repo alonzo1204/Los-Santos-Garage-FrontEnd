@@ -1,4 +1,4 @@
-body {
-  font-family: system-ui, sans-serif;
-  margin: 1rem;
-}
+@import 'tailwindcss' source(none);
+@import './styles/tokens.css';
+@import './styles/base.css';
+@source "./app";

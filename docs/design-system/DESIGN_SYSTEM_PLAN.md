@@ -1,5 +1,15 @@
 # Plan del sistema visual
 
+## F03.1 · Revisión técnica y visual
+
+Logo recibido. Consultar [marca](BRAND_GUIDELINES.md), [tokens](DESIGN_TOKENS.md) y [componentes](COMPONENT_GUIDELINES.md) para las decisiones vigentes. La propuesta inicial queda como antecedente. La referencia roja actual es #D40101. Siete componentes y una demostración exclusiva de desarrollo permiten comparar los temas.
+
+## Propuesta F03.2 sin iniciar
+
+Revisar la paleta con el propietario y confirmar tamaños y derivados autorizados del logo. Evaluar accesibilidad manual, zoom nativo, lectores de pantalla y navegadores adicionales. Ajustar solo después de revisión y acordar integración futura con formularios. Mantener las páginas comerciales fuera de esta revisión.
+
+## Historial de planificación
+
 Public debe ayudar a reconocer una pieza y consultar desde el móvil. Admin debe facilitar lectura repetida, comparación y edición con teclado. Compartir semántica y variar densidad y jerarquía por área. Sin componentes definitivos en F01.
 
 ## Tokens para F03

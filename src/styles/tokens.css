@@ -1,0 +1,77 @@
+@theme static {
+  --color-*: initial;
+  --color-racing: #d40101;
+  --color-carbon: #0d0d0d;
+  --color-graphite: #202020;
+  --color-titanium: #a1a1aa;
+  --color-paper: #fff;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', Impact, sans-serif;
+  --spacing: 0.25rem;
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+  --shadow-sm: 0 2px 5px #0000000a;
+}
+:root {
+  --canvas: #f4f4f5;
+  --surface: var(--color-paper);
+  --ink: var(--color-carbon);
+  --muted: #56565f;
+  --line: #dcdce1;
+  --border: #71717a;
+  --primary: var(--color-racing);
+  --secondary: var(--color-graphite);
+  --on-action: var(--surface);
+  --danger: #9f1239;
+  --error: #a20f32;
+  --error-bg: #fff1f2;
+  --success: #11623d;
+  --success-bg: #e1f7eb;
+  --warning: #794200;
+  --warning-bg: #fff3d4;
+  --info: #174999;
+  --info-bg: #eaf2ff;
+  --focus: #005aca;
+  --disabled: #e5e5e8;
+  --disabled-text: var(--muted);
+  --hover: 90%;
+  --active: 78%;
+  --title: var(--font-display);
+  --gap: calc(6 * var(--spacing));
+  --control: 2.875rem;
+  --layer-sticky: 10;
+  --layer-overlay: 20;
+  --duration: 150ms;
+  --ease: ease-out;
+}
+[data-theme='admin'] {
+  --canvas: #edf0f4;
+  --title: var(--font-sans);
+  --gap: calc(4 * var(--spacing));
+  --control: 2.75rem;
+  --secondary: #263448;
+  font-variant-numeric: tabular-nums;
+}
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}

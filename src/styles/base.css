@@ -1,0 +1,71 @@
+@font-face {
+  font-family: Inter;
+  src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2')
+    format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@layer base {
+  body {
+    font: var(--font-weight-normal) 1rem/var(--leading-normal) var(--font-sans);
+    color: var(--ink);
+    background: var(--surface);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--title);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-tight);
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  a {
+    color: var(--info);
+    text-decoration: underline;
+  }
+  button:enabled {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--surface);
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  app-root > main > router-outlet + * {
+    display: block;
+    padding: 1rem;
+  }
+}
+@layer utilities {
+  [data-tone='success'] {
+    --tone: var(--success);
+    --tint: var(--success-bg);
+  }
+  [data-tone='warning'] {
+    --tone: var(--warning);
+    --tint: var(--warning-bg);
+  }
+  [data-tone='error'] {
+    --tone: var(--error);
+    --tint: var(--error-bg);
+  }
+  [data-tone='info'] {
+    --tone: var(--info);
+    --tint: var(--info-bg);
+  }
+}

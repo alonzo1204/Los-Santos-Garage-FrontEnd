@@ -1,3 +1,11 @@
+# F03.1 · Pendientes
+
+Revisar [showcase](http://localhost:4200/design-system) con el propietario, ambos temas, jerarquía, contraste y referencia de rojo muestreada. El PNG aportado está sin seguimiento y debe acompañar los archivos en una futura entrega autorizada para que CI pueda verificarlo. Solicitar tamaños optimizados antes de uso comercial. Revisar foco y anuncios con lector de pantalla, zoom de navegador y matriz adicional. Verificar Actions de F03.1 cuando se autorice publicar. Sin avance automático.
+
+---
+
+## Historial
+
 # Cierre de F02 pendiente
 
 - Revisar diff, confirmar controles locales y validar el workflow actualizado en Linux cuando se autorice publicar. El resultado remoto de F02.1 no cubre estos cambios.

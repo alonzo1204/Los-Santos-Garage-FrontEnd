@@ -1,3 +1,11 @@
+# F03.1 · 18-12-2026
+
+F02 aprobada por el propietario en d850f07e180962f3687e3737d1a89259982a5694 con Actions 50396485308 exitosa según su informe. Inicio en main con el PNG original sin seguimiento. Sistema visual implementado y verificado localmente. Pendiente revisión técnica y visual. F03.2 y F04 sin iniciar.
+
+---
+
+## Historial
+
 # F02.2 · 18-12-2026
 
 Controles locales completos en main sobre 0291e0833f8917dee1ecfcc552d5982b6f39150d. F02.1 aprobada con Actions 50393437269 exitosa según el propietario. La nueva CI aún no se ha ejecutado remotamente. Pendiente revisión técnica de F02.2 y cierre de F02. F03 no iniciada.

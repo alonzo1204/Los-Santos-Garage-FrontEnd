@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
+import { previewRoutes } from './preview.routes';
 
 export const routes: Routes = [
+  ...previewRoutes,
   {
     path: 'admin',
     title: 'Administración | Los Santos Garage',
