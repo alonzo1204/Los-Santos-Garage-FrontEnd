@@ -138,3 +138,5 @@ dist
 # Angular CLI
 .angular/
 out-tsc/
+test-results/
+playwright-report/

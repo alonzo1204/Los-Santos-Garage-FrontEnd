@@ -18,3 +18,11 @@ Separar valores base, alias semánticos y usos de componente. Publicar variables
 ## Criterios de revisión
 
 Medir contraste de cada combinación en ambos temas. Objetivo [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) con 4.5 a 1 en texto normal, 3 a 1 en texto grande y controles relevantes. Reservar rojo para acentos y acciones verificadas. Foco visible sin ocultamiento, etiquetas persistentes, navegación semántica, movimiento reducido y objetivos táctiles preferidos de 44px. Probar a 320px y con zoom. Validar primero buscador, selector de moto, llamada a WhatsApp y formulario administrativo con errores.
+
+## Entrada a F03.1 pendiente de aprobación
+
+1. Recibir logo original LSG, confirmar variantes, derechos, tamaños y fondos. Verificar colores con el archivo fuente antes de fijar tokens.
+2. Revisar licencia, legibilidad y carga de fuentes. Mapear tokens CSS semánticos a Tailwind 4 en F03 y medir contraste, foco y peso antes de aceptar la paleta.
+3. Definir contratos de botón, campo, enlace y mensajes compartidos. Probar teclado, etiquetas y estados en ambas áreas. Public prioriza fotografía y consulta móvil, Admin prioriza jerarquía, densidad y precisión. Evaluar CDK solo para una necesidad concreta de interacción.
+
+F02.2 deja esta secuencia documentada. No incorpora activos, Tailwind, CDK ni componentes visuales.

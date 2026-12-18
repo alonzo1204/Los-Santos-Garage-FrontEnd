@@ -1,3 +1,11 @@
+# F02.2 · 18-12-2026
+
+Controles locales completos en main sobre 0291e0833f8917dee1ecfcc552d5982b6f39150d. F02.1 aprobada con Actions 50393437269 exitosa según el propietario. La nueva CI aún no se ha ejecutado remotamente. Pendiente revisión técnica de F02.2 y cierre de F02. F03 no iniciada.
+
+---
+
+## Historial
+
 # F02.1 · 18-12-2026
 
 F01.1 aprobada. Workspace Angular 22 inicializado en main con CI configurada y controles locales aprobados. Sin conexión al backend, catálogo, autenticación ni despliegue. Detenido para revisión técnica antes de F02.2. F03 requiere el logo original.

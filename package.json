@@ -4,15 +4,24 @@
   "private": true,
   "engines": {
     "node": "^24.15.0",
-    "npm": "^11.0.0"
+    "npm": "^11.17.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "esbuild": false,
+    "lmdb": false,
+    "msgpackr-extract": false,
+    "fsevents": false
   },
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
     "serve:ssr": "node dist/lsg/server/server.mjs",
     "test": "ng test",
-    "lint": "eslint src",
-    "format:check": "prettier --check \"src/**/*\" \"*.json\" \"*.mjs\" \".github/workflows/*.yml\""
+    "test:smoke": "node --test tests/smoke.test.mjs",
+    "test:e2e": "playwright test",
+    "lint": "eslint src tests playwright.config.mjs",
+    "format:check": "prettier --check \"src/**/*\" \"tests/**/*.mjs\" \"*.json\" \"*.mjs\" \".github/workflows/*.yml\""
   },
   "dependencies": {
     "@angular/common": "22.3.4",
@@ -31,6 +40,7 @@
     "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
     "@types/express": "5.0.6",
     "@types/node": "24.10.1",
     "angular-eslint": "22.8.0",

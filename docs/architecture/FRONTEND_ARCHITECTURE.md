@@ -22,3 +22,9 @@ Estado efímero en componente, filtros compartibles en URL, lista de cotización
 Angular SSR y Express escuchan en loopback para pruebas. Solo se admiten localhost y 127.0.0.1. La raíz usa SSR con hidratación y repetición de eventos. Admin usa CSR sin información privada. El comodín público devuelve 404. Reservar RenderMode.Prerender para rutas estables explícitas antes del comodín. Hoy no existen candidatas.
 
 Evaluar un proceso Node persistente tras proxy TLS (control de caché y operación propia), contenedor administrado con Node (escalado y arranques en frío) o funciones con adaptador compatible con Angular SSR (verificar límites de tiempo y tamaño). Un alojamiento solo estático requiere separar el runtime SSR o revisar la estrategia. Antes de publicar definir interfaz de escucha, hosts exactos, proxy, secretos, invalidación y observabilidad. No hay proveedor elegido.
+
+## Configuración F02.2
+
+En el servidor compilado HOST admite 127.0.0.1 por defecto o su alias localhost. Ambos se enlazan a loopback IPv4. PORT decimal de 1 a 65535, por defecto 4000. Valores inválidos terminan con código 1. Express valida Host antes de servir estáticos y Angular conserva security.allowedHosts en angular.json. Mantener ambas listas sincronizadas. Para otro entorno definir hosts exactos por configuración de build y replicar la validación del proxy y Express después de elegir infraestructura. No confiar en cabeceras reenviadas sin validar el proxy.
+
+El Router carga inicio, marcador /admin y fallback diferido. El servidor reserva /admin y su subárbol a CSR, con no-store y noindex. Hoy una subruta administrativa desconocida recibe la shell CSR y el fallback del cliente. Las rutas públicas desconocidas reciben 404 SSR. Revisar correspondencia al añadir rutas.

@@ -2,9 +2,9 @@
 
 Portal comercial de un taller de motocicletas multimarca y panel privado para gestionar su oferta. El recorrido principal va desde la selección de una moto hasta una consulta por WhatsApp.
 
-**F02.1 · Workspace en revisión.** Usar Node 24.19.0 y npm 11.17.0. Desde la raíz ejecutar `npm ci` y `npm start` para desarrollo en http://localhost:4200. En Windows se puede usar npm.cmd.
+**F02.2 · Controles locales verificados.** Usar Node 24.19.0 y npm 11.17.0. Desde la raíz detener ng serve antes de reinstalar, ejecutar `npm ci --engine-strict` y `npm start` para desarrollo en http://localhost:4200. En Windows se puede usar npm.cmd.
 
-Ejecutar `npm run lint`, `npm run format:check`, `npm test -- --watch=false` y `npm run build`. Tras compilar, `npm run serve:ssr` sirve el resultado en http://127.0.0.1:4000. Detener con Ctrl+C. No se necesita backend.
+Ejecutar `npm run lint`, `npm run format:check`, `npm test -- --watch=false` y `npm run build`. Tras compilar, ejecutar `npm run test:smoke`. Instalar Chromium una vez por versión con `npm exec -- playwright install chromium --only-shell` y verificar con `npm run test:e2e`. Las pruebas usan puertos efímeros y cierran sus servidores. Para revisión manual, `npm run serve:ssr` sirve el resultado en http://127.0.0.1:4000. Detener con Ctrl+C. No se necesita backend.
 
 La raíz muestra la marca y /admin únicamente informa que el panel no está disponible. No existe autenticación. No publicar esta base como panel privado.
 

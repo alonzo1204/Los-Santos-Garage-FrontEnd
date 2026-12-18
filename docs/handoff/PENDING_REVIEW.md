@@ -1,3 +1,14 @@
+# Cierre de F02 pendiente
+
+- Revisar diff, confirmar controles locales y validar el workflow actualizado en Linux cuando se autorice publicar. El resultado remoto de F02.1 no cubre estos cambios.
+- Vigilar migración de dts-resolver y binarios opcionales en plataformas adicionales. Mantener scripts nuevos bloqueados hasta revisar.
+- Antes de F03.1 recibir logo original y aprobación. Seguir el [plan visual](../design-system/DESIGN_SYSTEM_PLAN.md).
+- Hosting SSR, contratos backend y autenticación siguen pendientes. Ampliar E2E a Firefox y WebKit posteriormente.
+
+---
+
+## Historial
+
 # Revisión de F02.1
 
 - F02.2 sugerida tras aprobación técnica. Revisar avisos de scripts npm y dependencia obsoleta, reproducibilidad Linux y CI cuando se autorice publicar. Automatizar smoke HTTP y verificar hidratación en navegador real.

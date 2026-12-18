@@ -1,3 +1,23 @@
+# F02.2 · Windows local · 18-12-2026
+
+Node 24.19.0, npm 11.17.0. Git main limpio al inicio. npm install --save-dev --save-exact @playwright/test@1.66.1 --package-lock-only generó el lockfile. npm ci --engine-strict falló primero con EPERM en esbuild.exe por ng serve. Tras detenerlo se instalaron 487 paquetes, 488 auditados y 0 vulnerabilidades reportadas. Se restauró localhost:4200 con HTTP 200.
+
+| Comando | Evidencia final |
+|---|---|
+| npm ls | 24 directas sin conflictos. npm approve-scripts --allow-scripts-pending sin pendientes |
+| npm run lint y npm run format:check | Correctos tras declarar los globals del navegador en la prueba |
+| npm test -- --watch=false | 3/3 Vitest |
+| npm run build | 248,31 kB iniciales, transferencia estimada 68,30 kB, diferencia 0 en ambas. Límites intactos 500/750 y 6/10 kB. server.mjs 992,00 kB frente a 991,64 por validaciones de servidor |
+| npm run test:smoke | 5/5. Inicio 200 con h1, Admin 200 vacío con no-store y noindex, 404, Host ajeno 400 y arranque inválido. El proceso inicialmente devolvía 0 al lanzar error. Se corrigió y verificó código 1 con HOST ajeno y PORT 0, 65536 y 1e3 |
+| playwright install chromium --only-shell y npm run test:e2e | Chromium 161.0.8219.4, 1/1, hidratación y navegación sin errores inesperados. Aviso del runner por NO_COLOR y FORCE_COLOR simultáneos |
+| git diff --check y git status | Sin errores de espacios. Cambios locales sin commit. Avisos LF/CRLF de Git en Windows |
+
+Persiste deprecación transitiva de dts-resolver 3.0.0. No se ejecutó la nueva CI remota ni la matriz completa de navegadores.
+
+---
+
+## Historial
+
 # F02.1 · 18-12-2026
 
 Inicio en main...origin/main limpio. Node 24.19.0 y npm 11.17.0. Tras EACCES de npm view se consultaron engines y peers directamente en registry.npmjs.org con acceso autorizado.

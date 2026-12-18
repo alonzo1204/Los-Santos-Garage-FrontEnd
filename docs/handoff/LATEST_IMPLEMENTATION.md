@@ -1,3 +1,11 @@
+# F02.2 · Estabilización
+
+.npmrc, package.json y lockfile generado por npm establecen política estricta y Playwright. src/server.ts valida Host antes de estáticos y controla el arranque local. tests/server.mjs comparte el servidor de prueba entre smoke.test.mjs y navigation.e2e.mjs. Se actualizaron playwright.config.mjs, ESLint, exclusiones Git, CI, README, arquitectura, pruebas, stack y plan de diseño. Sin cambios comerciales, de backend, autenticación o despliegue.
+
+---
+
+## Historial
+
 # F02.1 · Inicialización
 
 Configuración manual en raíz para preservar documentación y Git. Añadidos package.json, package-lock.json, angular.json, tres tsconfig, configuración ESLint y Prettier, workflow de CI, entradas web y servidor, estilos, rutas, tres páginas mínimas y pruebas. Ajustados .gitignore para cachés y .gitattributes para LF reproducible en Windows.

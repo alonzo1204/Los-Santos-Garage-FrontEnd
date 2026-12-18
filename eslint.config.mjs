@@ -4,6 +4,7 @@ import ts from 'typescript-eslint';
 import angular from 'angular-eslint';
 
 export default defineConfig(
+  { files: ['tests/**/*.mjs', 'playwright.config.mjs'], extends: [js.configs.recommended] },
   {
     files: ['src/**/*.ts'],
     extends: [js.configs.recommended, ...ts.configs.recommended, ...angular.configs.tsRecommended],
