@@ -1,12 +1,12 @@
 # Roadmap por dependencias
 
-La numeración identifica áreas de entrega. Para lanzar primero el MVP, ejecutar el mínimo de F13 y F14 antes de cerrar calidad. F12, F15 y ampliaciones quedan para después. Toda integración depende del [contrato correspondiente](api-contracts/BACKEND_DEPENDENCIES.md).
+La numeración identifica áreas de entrega. Para lanzar primero el MVP, ejecutar el mínimo de F13 y F14 antes de cerrar calidad. F12 se entrega por etapas tras F13 mínimo y antes del lanzamiento comercial. F15 y ampliaciones quedan para después. Toda integración depende del [contrato correspondiente](api-contracts/BACKEND_DEPENDENCIES.md).
 
 | Fase y objetivo | Entregable | Depende de | Aceptación verificable | Riesgo principal |
 |---|---|---|---|---|
 | F01 Definir alcance y arquitectura | Plan, reglas y handoff | Inspección inicial | 16 documentos enlazados y decisiones abiertas explícitas | Confundir hipótesis con contratos |
 | F02 Inicializar Angular | Workspace estricto, lockfile y CI | Aprobación F01 | Instalación limpia, lint, formato, test y build pasan | Peers incompatibles |
-| F03 Unificar diseño | Tokens y controles base | F02, marca | Contraste AA y teclado comprobados en ambos temas | Rojo ilegible |
+| F03 Unificar diseño | Tokens y controles base | F02, logo original LSG | Contraste AA y teclado comprobados en ambos temas | Rojo ilegible |
 | F04 Separar layouts | Shells y navegación adaptable | F03 | Visitar inicio no descarga Admin y el acceso privado queda cerrado | Precarga involuntaria |
 | F05 Proteger Admin | Sesión, guards y permisos | F04, auth | Recarga, expiración, denegación y salida probadas | Cookies bloqueadas |
 | F06 Administrar motos | Editores jerárquicos | F05, API motos | Guardar y releer variante bajo generación correcta | Relaciones inválidas |
@@ -25,6 +25,6 @@ La numeración identifica áreas de entrega. Para lanzar primero el MVP, ejecuta
 
 ## Camino crítico previsto
 
-F01 → F02 → F03 → F04 → F05 → F06 → F07 → F08 → F09 → F10 → F16 → F17 → F18. Sin estimaciones es una secuencia lógica. Iniciar F13 mínimo tras F05 para desbloquear F10 y F11, y F14 mínimo tras F07. F11 y F14 mínimo también convergen en F16. Si la publicación de productos requiere precio o disponibilidad, adelantar ese tramo de F14 antes de F08.
+F01 → F02 → F03 → F04 → F05 → F06 → F07 → F08 → F09 → F10 → F16 → F17 → F18. Sin estimaciones es una secuencia lógica. Iniciar F13 mínimo tras F05 para desbloquear F10 y F11, y F14 mínimo tras F07. F11, F12 (proyectos y blog) y F14 mínimo también convergen en F16. F18 requiere esta rama editorial completa. Si la publicación de productos requiere precio o disponibilidad, adelantar ese tramo de F14 antes de F08.
 
 Validar contratos en paralelo desde F02. Sin lectura pública, permisos efectivos, edición comercial o destino oficial, los mocks permiten desarrollar pero bloquean el lanzamiento. Aplicar pruebas, seguridad, SEO y accesibilidad desde cada fase y repetir F16–F18 en ampliaciones.

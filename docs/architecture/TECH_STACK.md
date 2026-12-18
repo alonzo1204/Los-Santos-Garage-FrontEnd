@@ -1,6 +1,6 @@
-# Stack recomendado para F02
+# Stack de F02.1
 
-Líneas estables propuestas al 18-12-2026. Elegir el último parche estable compatible de cada línea al inicializar y conservar las resoluciones exactas en package-lock.json. No se ha resuelto el árbol de dependencias.
+Instalación comprobada el 18-12-2026. Versiones directas exactas en [package.json](../../package.json) y árbol en package-lock.json. Angular 22.3.4, CLI/build/SSR 22.3.2, Express 5.3.0, TS 6.0.3, RxJS 7.8.2, Vitest 4.1.12 y jsdom 29.1.1. ESLint 10.17.0, angular-eslint 22.8.0, typescript-eslint 8.76.0 y Prettier 3.10.3. Forms, CDK, Tailwind y Playwright se difieren hasta su primer uso.
 
 | Selección | Motivo y comprobación |
 |---|---|
@@ -14,4 +14,4 @@ Líneas estables propuestas al 18-12-2026. Elegir el último parche estable comp
 | [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) | Propuesta de intercambio por soporte de esquemas. Adoptar la versión publicada por backend si difiere. Sin generador hasta contar con contrato. |
 | GitHub Actions, [checkout](https://github.com/actions/checkout) y [setup-node](https://github.com/actions/setup-node) v7 | Fijar SHA de release estable verificada, permisos mínimos de lectura y misma versión Node en CI y desarrollo. Confirmar runner compatible. |
 
-En F02 consultar engines y peerDependencies de las versiones exactas con npm view, verificar parches de seguridad, resolver sin force ni legacy-peer-deps y comprobar npm ls, npm ci, pruebas y compilación limpia. Replantear la combinación ante incompatibilidades. Excluir previews, RC, nightly y paquetes sin uso.
+Para actualizaciones consultar engines y peerDependencies de las versiones exactas con npm view, verificar parches de seguridad, resolver sin force ni legacy-peer-deps y comprobar npm ls, npm ci, pruebas y compilación limpia. Replantear la combinación ante incompatibilidades. Excluir previews, RC, nightly y paquetes sin uso.

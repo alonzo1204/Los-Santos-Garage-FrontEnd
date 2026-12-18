@@ -1,3 +1,15 @@
+# Revisión de F02.1
+
+- F02.2 sugerida tras aprobación técnica. Revisar avisos de scripts npm y dependencia obsoleta, reproducibilidad Linux y CI cuando se autorice publicar. Automatizar smoke HTTP y verificar hidratación en navegador real.
+- Infraestructura pendiente según [opciones SSR](../architecture/FRONTEND_ARCHITECTURE.md). Confirmar dominios, runtime y navegadores.
+- F03 requiere logo original LSG y validación de paleta. No iniciada.
+- Backend pendiente de verificar, incluidos permisos, cookies, publicación y contratos de proyectos y blog. /admin es un marcador público sin datos ni protección.
+- F10 debe resolver almacenamiento temporal, caducidad y número oficial. F12 debe completar proyectos y blog antes de F18.
+
+---
+
+## Historial
+
 # Decisiones pendientes
 
 | Momento | Responsable propuesto | Resolver |

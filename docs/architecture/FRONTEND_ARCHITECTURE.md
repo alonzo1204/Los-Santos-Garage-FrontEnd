@@ -1,6 +1,6 @@
-# Decisión propuesta · Una aplicación standalone
+# Decisión aprobada · Una aplicación standalone
 
-Un workspace y una aplicación reducen duplicación de tokens, contratos, herramientas y CI para un equipo con entregas coordinadas. El Router resuelve primero /admin y luego la raíz pública. Cada área carga su propio árbol con loadChildren y sus páginas con loadComponent. Mantener acceso fuera del grupo privado, fallback por área y 404 público con estado HTTP correcto. Evitar precargar Admin e importar sus módulos desde el arranque.
+Un workspace y una aplicación reducen duplicación de tokens, contratos, herramientas y CI para un equipo con entregas coordinadas. El Router resuelve primero /admin y luego la raíz pública. F02.1 carga cada página con loadComponent. Al crecer, cada área cargará su propio árbol con loadChildren y sus páginas con loadComponent. Mantener acceso fuera del grupo privado, fallback por área y 404 público con estado HTTP correcto. Evitar precargar Admin e importar sus módulos desde el arranque.
 
 El coste es compartir origen, dependencias, ciclo de despliegue y posible impacto de una vulnerabilidad. Lazy loading limita descarga, no otorga aislamiento de seguridad. Dos aplicaciones permitirían CSP, dominios, escalado y despliegues separados con más coordinación de librerías y pipelines. Revisar si se exige aislamiento del panel, equipos autónomos o releases independientes.
 
@@ -16,3 +16,9 @@ Estado efímero en componente, filtros compartibles en URL, lista de cotización
 - Prerender para páginas estables independientes del CMS. No congelar horarios, precios ni contacto al compilar. Partir sin caché compartida de datos mutables hasta acordar invalidación por publicación y plazo de actualización.
 - CSR para Admin y cotización. No leer almacenamiento web en servidor. Sin runtime SSR, evaluar alojamiento alternativo antes de reducir cobertura SEO.
 - Medir chunks por ruta y cargas de imágenes según [pruebas](TESTING_STRATEGY.md). Dimensionar medios, diferir los secundarios y priorizar la imagen principal.
+
+## Ejecución local y hosting pendiente
+
+Angular SSR y Express escuchan en loopback para pruebas. Solo se admiten localhost y 127.0.0.1. La raíz usa SSR con hidratación y repetición de eventos. Admin usa CSR sin información privada. El comodín público devuelve 404. Reservar RenderMode.Prerender para rutas estables explícitas antes del comodín. Hoy no existen candidatas.
+
+Evaluar un proceso Node persistente tras proxy TLS (control de caché y operación propia), contenedor administrado con Node (escalado y arranques en frío) o funciones con adaptador compatible con Angular SSR (verificar límites de tiempo y tamaño). Un alojamiento solo estático requiere separar el runtime SSR o revisar la estrategia. Antes de publicar definir interfaz de escucha, hosts exactos, proxy, secretos, invalidación y observabilidad. No hay proveedor elegido.

@@ -1,14 +1,16 @@
 # Estructura propuesta
 
-Mapa futuro, crear carpetas únicamente con su primer consumidor.
+F02.1 contiene main.ts, main.server.ts, server.ts, app.ts, app.config.ts, app.routes.ts y app.spec.ts. Las áreas iniciales contienen public/home-page.ts, admin/admin-page.ts, shared/not-found-page.ts y core/server-routes.ts.
+
+Mapa de crecimiento, crear carpetas únicamente con su primer consumidor.
 
 ```text
 src/
   app/
     app.config.ts
     app.routes.ts
-    app.routes.server.ts
     core/
+      server-routes.ts
       config/
       http/
     shared/

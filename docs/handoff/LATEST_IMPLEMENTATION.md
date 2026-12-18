@@ -1,3 +1,13 @@
+# F02.1 · Inicialización
+
+Configuración manual en raíz para preservar documentación y Git. Añadidos package.json, package-lock.json, angular.json, tres tsconfig, configuración ESLint y Prettier, workflow de CI, entradas web y servidor, estilos, rutas, tres páginas mínimas y pruebas. Ajustados .gitignore para cachés y .gitattributes para LF reproducible en Windows.
+
+SSR local con hidratación pública, CSR administrativo y 404 público. Sin prerender hasta disponer de contenido estable. Actualizados README, alcance, roadmap, arquitectura, versiones y pruebas. El lanzamiento comercial incluye F12 y la persistencia de cotización queda abierta.
+
+---
+
+## Historial
+
 # F01.1 · Entrega documental
 
 Se añadieron los 16 Markdown del [índice](../../README.md), incluido el propio README. Cubren reglas permanentes, MVP, secuencia F01–F18, cinco documentos de arquitectura, dos de integración, plan visual y cuatro informes.
