@@ -1,19 +1,15 @@
-# Estado · Macroprompt 01 · 19 de diciembre de 2026
+# Estado · Macroprompt 02 · 19 de diciembre de 2026
 
-Rama main del frontend sobre 319601c6047d79c68571202e394652030f78805d. Cambios locales para revisión, sin commit, push ni despliegue. [CI de la base F04.1](https://github.com/alonzo1204/Los-Santos-Garage-FrontEnd/actions/runs/50418169287) completada con éxito. Sin ejecución remota de los cambios locales.
+Frontend main sobre 8ac3e86ad28dce2ca0665b70dd97670d34ea9a49. Backend main revisado en 3e07753dc3cdd37766cb0d35cb3c31df96db5a1a. [CI de la base](https://github.com/alonzo1204/Los-Santos-Garage-FrontEnd/actions/runs/50504519141) exitosa. Cambios locales sin commit, push ni despliegue.
 
-Backend contrastado con main y referencia local en f3592c2e834fdfc755619a52752d4c20a9a7bc35. [Matriz de contratos](../api-contracts/ADMIN_MATRIX.md). Se mantuvieron SSR público e hidratación, 404, protección de host, no-store y noindex en Admin CSR y showcase de desarrollo.
-
-| Fase y módulo | Estado efectivo |
+| Área | Clasificación |
 |---|---|
-| F04.2 y F04.3 · layout, navegación, errores y permisos | Implementado y verificado mediante contratos simulados y servidor Angular local |
-| F05 · login, renovación, restauración, salida y dashboard | Implementado y verificado mediante contratos simulados |
-| F06 · marcas, segmentos, modelos, generaciones, variantes y selector | Implementado y verificado mediante contratos simulados |
-| F07 · marcas, categorías y productos | Implementado y verificado mediante contratos simulados |
-| F07 · identificadores y atributos | Implementado y verificado mediante contratos simulados |
-| F07 · listings, información comercial y publicación | Implementado y verificado mediante contratos simulados. Activación comercial externa pendiente |
-| F07 · imágenes por URL y metadatos | Implementado y verificado mediante contratos simulados |
-| F07 · compatibilidades y revisión | Implementado y verificado mediante contratos simulados |
-| Transporte de archivos Firebase | Pendiente de implementación externa. Solo se preparó ImageTransport |
+| F08 · catálogo, búsqueda, paginación, filtros y selector | Implementado y verificado mediante contratos simulados |
+| F09 · ficha, galería, atributos, compatibilidades y relacionados | Implementado con contratos simulados. Pendiente contrastar contenido e imágenes reales |
+| F10 · lista, persistencia, cantidades, subtotales y revalidación | Implementado y verificado mediante contratos simulados |
+| F10 · preparación WhatsApp | Implementado con dependencia externa pendiente. Destino sintético probado sin abrir ni enviar mensajes |
+| F11 · adelanto de inicio, navegación y marca | Implementado con contratos simulados y arte autorizado. Pendientes fotografías y publicaciones del taller |
+| SEO y servidor | SSR, hidratación y HTTP 404 verificados localmente. Canonical pendiente del origen definitivo |
+| Administración anterior | Regresión automatizada con API simulada. El propietario reportó conexión al backend. No certifica todos los módulos ni la persistencia |
 
-Ningún módulo está certificado contra backend real. La siguiente acción permitida es la revisión consolidada. No avanzar de fase automáticamente. Consultar [pruebas](TEST_RESULTS.md) y [pendientes](PENDING_REVIEW.md).
+La API local no respondió en 127.0.0.1 puerto 3000. Ningún flujo nuevo se clasifica como verificado contra backend real. [Contratos](../api-contracts/PUBLIC_MATRIX.md) y [resultados](TEST_RESULTS.md). Siguiente paso permitido, revisión consolidada por el propietario. Mantener fuera del alcance publicación, pagos, cuentas públicas, modificaciones del backend y avance automático al siguiente macroprompt.

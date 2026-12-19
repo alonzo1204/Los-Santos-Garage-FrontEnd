@@ -13,12 +13,12 @@ interface NavigationItem {
 }
 export const navigation: readonly NavigationItem[] = [
   { path: '/', label: 'Inicio', status: 'live' },
-  { path: '/catalogo', label: 'Catálogo', status: 'planned' },
+  { path: '/catalogo', label: 'Catálogo', status: 'live' },
   { path: '/servicios', label: 'Servicios', status: 'planned' },
   { path: '/proyectos', label: 'Proyectos', status: 'planned' },
   { path: '/nosotros', label: 'Nosotros', status: 'planned' },
   { path: '/blog', label: 'Blog', status: 'planned' },
   { path: '/contacto', label: 'Contacto', status: 'planned' },
-  { path: '/cotizacion', label: 'Cotización', status: 'planned' },
+  { path: '/cotizacion', label: 'Cotización', status: 'live' },
 ];
 export const liveLinks = navigation.filter((link) => link.status === 'live');

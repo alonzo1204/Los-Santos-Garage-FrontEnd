@@ -18,6 +18,33 @@ app.use((req, res, next) => {
   }
   next();
 });
+// Keep browser reads on the same origin. Never forward cookies, bearer headers or redirects.
+app.get(
+  /^\/api\/v1\/public\/(?:products|motorcycles|media|demo-images)(?:\/[a-zA-Z0-9_-]+)*(?:\.webp)?$/,
+  async (req, res) => {
+    const base = process.env['LSG_PUBLIC_API'] || 'http://127.0.0.1:3000/api/v1';
+    try {
+      const reply = await fetch(base + req.originalUrl.slice('/api/v1'.length), {
+        redirect: 'error',
+        credentials: 'omit',
+        signal: AbortSignal.timeout(5000),
+      });
+      const mime = reply.headers.get('content-type')?.split(';')[0];
+      if (mime !== 'application/json' && mime !== 'image/webp') throw Error();
+      const body = Buffer.from(await reply.arrayBuffer());
+      res
+        .status(reply.status)
+        .set({
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+          'Content-Type': mime,
+        })
+        .send(body);
+    } catch {
+      res.status(503).json({ success: false });
+    }
+  },
+);
 app.use('/admin', (_req, res, next) => {
   res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
   next();

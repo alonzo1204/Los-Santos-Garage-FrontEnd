@@ -24,10 +24,12 @@
     "format:check": "prettier --check \"src/**/*\" \"tests/**/*.mjs\" \"*.json\" \"*.mjs\" \".github/workflows/*.yml\""
   },
   "dependencies": {
+    "@angular/cdk": "22.3.4",
     "@angular/common": "22.3.4",
     "@angular/compiler": "22.3.4",
     "@angular/core": "22.3.4",
     "@angular/forms": "22.3.4",
+    "@angular/material": "22.3.4",
     "@angular/platform-browser": "22.3.4",
     "@angular/platform-server": "22.3.4",
     "@angular/router": "22.3.4",

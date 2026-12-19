@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
@@ -78,4 +79,13 @@ test('Rutas privadas profundas comparten el shell CSR protegido', async () => {
     assert.match(html, /<app-root[^>]*>\s*<\/app-root>/);
     assert.doesNotMatch(html, /accessToken|refreshToken|X-LSG-Client/);
   }
+});
+
+test('El servidor Angular conserva destino y proxy de desarrollo', () => {
+  const workspace = JSON.parse(readFileSync('angular.json', 'utf8'));
+  const options = workspace.projects.lsg.architect.serve.options;
+  assert.equal(options.buildTarget, 'lsg:build:development');
+  assert.equal(options.proxyConfig, 'proxy.conf.json');
+  const proxy = JSON.parse(readFileSync(options.proxyConfig, 'utf8'));
+  assert.equal(proxy['/api/v1/**'].target, 'http://127.0.0.1:3000');
 });

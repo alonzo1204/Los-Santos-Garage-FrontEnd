@@ -1,0 +1,86 @@
+<header>
+  <div class="bar">
+    <a class="brand" routerLink="/" aria-label="Los Santos Garage · Inicio"
+      ><img src="/brand/lsg-logo-96.webp" width="48" height="59" alt="" /><span
+        >Los Santos Garage</span
+      ></a
+    >
+    <lsg-mobile-navigation class="md:hidden" />
+    <form
+      role="search"
+      (submit)="$event.preventDefault();go()"
+      (focusout)="close()"
+      (keydown.escape)="$event.preventDefault();close()"
+    >
+      <input
+        #term
+        aria-label="Buscar repuestos"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="suggest"
+        [attr.aria-expanded]="expanded()"
+        [attr.aria-activedescendant]="active()>=0?'result-'+active():null"
+        type="search"
+        maxlength="100"
+        placeholder="Nombre, SKU, OEM o MPN"
+        (input)="find(term.value)"
+        (keydown.arrowdown)="move($event,1)"
+        (keydown.arrowup)="move($event,-1)"
+      />
+      <button aria-label="Buscar" type="submit">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="M15 15L22 22" />
+        </svg>
+      </button>
+      <div class="suggest" [hidden]="!expanded()">
+        <p role="status">{{hint()}}</p>
+        <div role="listbox" aria-label="Sugerencias" id="suggest">
+          @for(p of hits();track p.id;let i=$index){<button
+            type="button"
+            role="option"
+            tabindex="-1"
+            [id]="'result-'+i"
+            [attr.aria-selected]="active()===i"
+            (mousedown)="$event.preventDefault()"
+            (click)="go(p.slug)"
+          >
+            {{p.title}} · {{p.sku}}</button
+          >}
+        </div>
+      </div>
+    </form>
+    <div class="tools">
+      <button
+        (click)="show.set(true);motor.showModal()"
+        [title]="q.name()||'Mi moto'"
+        [attr.aria-label]="q.bike()?'Cambiar moto':'Mi moto'"
+      >
+        <svg viewBox="0 0 24 24">
+          <circle cx="5" cy="16" r="4" />
+          <circle cx="19" cy="16" r="4" />
+          <path d="M5 16l5-7h6l-4 7H5m14 0L15 4h-4M10 9H4" /></svg
+        ><span>{{q.bike()?'Cambiar moto':'Mi moto'}}</span>
+      </button>
+      <button (click)="q.mini.set(true)">
+        <svg viewBox="0 0 24 24"><path d="M5 4h14v18H5zM9 2h6v4H9zM8 11h8m-8 5h6" /></svg
+        ><span aria-hidden="true">Cotizar</span><i class="sr-only">Cotizar </i><b>{{q.count()}}</b>
+      </button>
+    </div>
+  </div>
+  <nav class="hidden md:flex" aria-label="Principal">
+    @for(link of links;track link.path){<a
+      [routerLink]="link.path"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{exact:true}"
+      ariaCurrentWhenActive="page"
+      >{{link.label}}</a
+    >} @if(q.general){<a [href]="q.general" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a
+    >}
+  </nav>
+</header>
+<dialog #motor aria-label="Mi motocicleta" (close)="show.set(false)">
+  <button class="plain" (click)="motor.close()">Cerrar ×</button>@if(show()){<lsg-bike
+    (picked)="picked($event)"
+  />}
+</dialog>

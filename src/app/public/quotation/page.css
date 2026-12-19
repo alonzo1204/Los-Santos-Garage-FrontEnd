@@ -1,0 +1,45 @@
+.basket {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+aside {
+  background: var(--canvas);
+  padding: 1.35rem;
+  align-self: start;
+}
+article {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+article div {
+  flex: 1;
+  min-width: min(100%, 12rem);
+}
+article label {
+  width: 6rem;
+}
+article img {
+  object-fit: contain;
+}
+article a {
+  font-weight: 650;
+}
+p,
+label {
+  margin-block: 0.8rem;
+}
+aside button,
+aside a {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+@media (min-width: 60rem) {
+  .basket {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+  }
+}

@@ -1,4 +1,5 @@
 @import 'tailwindcss' source(none);
 @import './styles/tokens.css';
 @import './styles/base.css';
+@import './app/public/shop.css';
 @source "./app";

@@ -25,3 +25,7 @@ Elegir un solo propietario del valor. Usar [(value)] para texto independiente o 
 Usar FormControl<string> no anulable para restaurar el valor inicial o FormControl<string | null> para permitir null, presentado como vacío. Conservar Validators.required y el indicador required, asociar mensajes mediante error y help. Tipos admitidos text, email, password, search y tel. Reservar number para un contrato numérico separado con política de null, decimales y formato local.
 
 En la demo probar nombre de tres caracteres y referencia en mayúsculas y números, por ejemplo ABC. Validar simula una espera local de 1,2 segundos sin peticiones. Restablecer devuelve el ejemplo inicial con referencia intencionalmente inválida.
+
+## Macroprompt 02
+
+ProductCard conserva proporción de imagen, texto alternativo, precio publicado, ajuste y acción de cotizar. BikePicker reinicia los niveles dependientes. El buscador mantiene foco en el cuadro combinado y permite flechas, Enter y Escape. Galería, filtros y resumen usan dialog nativo. Se mantiene la UI administrativa con cambios acotados de espaciado, lectura de filas y estados. Ver [guía comercial](COMMERCIAL_UX_GUIDELINES.md).

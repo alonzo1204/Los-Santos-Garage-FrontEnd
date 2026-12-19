@@ -1,0 +1,68 @@
+<section class="hero">
+  <div class="stage">
+    <div class="copy">
+      <p class="eyebrow">Taller multimarca / Moto Store</p>
+      <h1>Los Santos <span>Garage</span></h1>
+      <p>Repuestos, accesorios y asesoría técnica para tu moto.</p>
+      <a class="action" routerLink="/catalogo"
+        >Explorar catálogo <span aria-hidden="true">↗</span></a
+      >
+    </div>
+    <div class="art">
+      <img src="/art/motorcycle.svg" width="700" height="480" alt="" fetchpriority="high" />
+    </div>
+  </div>
+</section>
+<section class="fit flexline">
+  <div>
+    <p class="kicker">Mi motocicleta</p>
+    <h2>{{q.name()||'Encuentra piezas para tu moto'}}</h2>
+    <p>Consulta el ajuste por marca, modelo, generación y variante.</p>
+  </div>
+  <button class="action" (click)="q.picker.set(true)">
+    {{q.name()?'Cambiar moto':'Seleccionar moto'}} →
+  </button>
+</section>
+<div class="wrap">
+  @if(categories()?.length){
+  <h2>Explora por categoría</h2>
+  <div class="links">
+    @for(c of categories();track c.id){<a
+      [routerLink]="['/catalogo']"
+      [queryParams]="{categoryId:c.id}"
+      >{{c.name}} ↗</a
+    >}
+  </div>
+  }
+  <div class="flexline">
+    <h2>Destacados</h2>
+    <a routerLink="/catalogo">Todo el catálogo →</a>
+  </div>
+  @if(featured();as result){@if(result.data.length){
+  <div class="products">@for(p of result.data;track p.id){<lsg-card [product]="p" />}</div>
+  }@else{
+  <p>Aún no hay destacados publicados.</p>
+  }} @else{
+  <p class="waiting">
+    {{featured()===null?'No pudimos cargar los destacados. Consulta el catálogo para
+    reintentar.':'Buscando destacados…'}}
+  </p>
+  } @if(brands()?.length){
+  <h2>Marcas disponibles</h2>
+  <div class="links">
+    @for(b of brands();track b.id){<a routerLink="/catalogo" [queryParams]="{brandId:b.id}"
+      >{{b.name}}</a
+    >}
+  </div>
+  }
+</div>
+<section class="pillars">
+  <div class="wrap">
+    @for(item of pillars;track item[0]){
+    <div>
+      <h2>LSG {{item[0]}}</h2>
+      <p>{{item[1]}}</p>
+    </div>
+    }
+  </div>
+</section>

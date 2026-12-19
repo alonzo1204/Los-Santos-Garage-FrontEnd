@@ -58,7 +58,7 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": { "buildTarget": "lsg:build:development" }
+          "options": { "proxyConfig": "proxy.conf.json", "buildTarget": "lsg:build:development" }
         },
         "test": {
           "builder": "@angular/build:unit-test",

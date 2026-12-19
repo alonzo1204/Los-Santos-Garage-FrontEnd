@@ -1,0 +1,143 @@
+header {
+  background: #111113;
+  color: white;
+  position: relative;
+  z-index: 10;
+}
+.bar,
+.tools,
+.brand,
+button,
+form {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.bar,
+nav {
+  width: var(--page-width);
+  margin: auto;
+}
+.bar {
+  padding: 0.8rem 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+a {
+  min-height: 44px;
+  font-weight: 600;
+}
+.brand {
+  font: 700 clamp(1.25rem, 2vw, 1.8rem)/1 var(--font-display);
+  text-transform: uppercase;
+}
+img {
+  width: 44px;
+  height: auto;
+}
+svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+form {
+  flex: 1;
+  position: relative;
+  background: white;
+  color: #171719;
+  min-width: 12rem;
+  border-radius: 4px;
+}
+form input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+}
+form button {
+  justify-content: center;
+  width: 46px;
+}
+.tools button {
+  padding: 0 0.5rem;
+  font-size: 0.88rem;
+}
+b {
+  background: var(--primary);
+  padding: 0.18rem 0.45rem;
+  border-radius: 1rem;
+}
+nav {
+  gap: 2rem;
+  border-top: 1px solid #444;
+}
+nav a {
+  display: grid;
+  align-items: center;
+  font-size: 0.87rem;
+  border-bottom: 3px solid transparent;
+}
+nav a:hover,
+.active {
+  border-color: #ff3232;
+}
+.suggest {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  background: white;
+  box-shadow: 0 10px 20px #0003;
+  z-index: 3;
+}
+.suggest button,
+.suggest p:not(:empty) {
+  width: 100%;
+  padding: 0.7rem;
+  text-align: left;
+}
+[aria-selected='true'],
+.suggest button:hover {
+  background: #eee;
+}
+@media (max-width: 64rem) {
+  .tools span {
+    display: none;
+  }
+}
+@media (max-width: 48rem) {
+  form {
+    order: 5;
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  .brand span {
+    display: none;
+  }
+  .tools {
+    margin-left: auto;
+  }
+  .tools button {
+    padding: 0;
+    min-width: 42px;
+  }
+  .bar {
+    gap: 0.4rem;
+  }
+  .brand img {
+    width: 38px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .bar {
+    gap: 2.5rem;
+  }
+}

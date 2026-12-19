@@ -1,102 +1,133 @@
-:host {
-  display: grid;
-  align-items: center;
-  overflow: clip;
+.hero,
+.pillars {
+  background: #101012;
+  color: white;
+  overflow: hidden;
 }
-.hero {
-  overflow-wrap: anywhere;
+.stage,
+.fit {
   width: var(--page-width);
   margin: auto;
+  position: relative;
+}
+.stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
+  grid-template-columns: 45% 55%;
   align-items: center;
-  padding-block: clamp(2.5rem, 5vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 5rem);
+}
+.copy {
+  z-index: 1;
 }
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: clamp(0.75rem, 1.1vw, 0.9375rem);
-  line-height: 1.4;
-  letter-spacing: 0.12em;
+  font-size: 0.76rem;
   text-transform: uppercase;
-  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-weight: 650;
 }
 .eyebrow:before {
   content: '';
-  width: 2.5rem;
-  height: 3px;
-  flex: none;
-  background: var(--primary);
+  width: 2.6rem;
+  height: 4px;
+  background: #ff2727;
 }
 h1 {
-  font: 700 clamp(min(2.75rem, 24vw), 16.5vw, 7.75rem)/0.89 var(--font-display);
+  font: 700 clamp(3rem, 8.3vw, 8.3rem)/0.86 var(--font-display);
   text-transform: uppercase;
   letter-spacing: -0.025em;
-  margin-block: 1.5rem;
-  margin-inline-end: 0.2em;
-  transform: skew(-6deg);
-  padding-left: 0.05em;
+  margin: 1.25rem 0;
 }
 h1 span {
   display: block;
-  color: var(--primary);
+  color: #ff3737;
 }
-.detail {
-  font-size: clamp(1rem, 1.45vw, 1.25rem);
-  line-height: 1.6;
-  max-width: 33ch;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
+.copy p:not(.eyebrow) {
+  font-size: clamp(1rem, 1.4vw, 1.28rem);
+  color: #dedee0;
+  max-width: 24rem;
 }
-lsg-badge {
-  --tone: var(--secondary);
-  --tint: var(--disabled);
-  padding: 0.5rem 0.875rem;
-}
-lsg-badge::before {
-  color: var(--primary);
+.copy a {
+  margin-top: 1.6rem;
 }
 .art {
   position: relative;
   isolation: isolate;
 }
-.art:before {
-  content: '';
-  position: absolute;
-  inset: -9% -12%;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 2.75rem 2.75rem;
-  mask-image: radial-gradient(ellipse, black 20%, transparent 70%);
-  z-index: -2;
-}
+.art:before,
 .art:after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 21%;
-  width: 58%;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  inset: -50% 0 -50% 31%;
   background: var(--primary);
+  transform: skew(-21deg);
   z-index: -1;
 }
-img {
-  width: 100%;
-  height: auto;
+.art:after {
+  left: 23%;
+  width: 4%;
 }
-@media (min-width: 48rem) {
-  .hero {
-    grid-template-columns: 43% 57%;
-    gap: 0;
-  }
-  h1 {
-    font-size: clamp(3rem, 8.4vw, 8rem);
+.art img {
+  width: 100%;
+  filter: drop-shadow(0 16px 12px #0007);
+}
+.fit {
+  background: white;
+  padding: 1.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.fit h2 {
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  margin: 0.3rem 0;
+}
+.links,
+.pillars .wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.links {
+  margin: 1.4rem 0 3rem;
+}
+.links a {
+  background: var(--canvas);
+  color: var(--ink);
+  text-decoration: none;
+  border-left: 4px solid var(--primary);
+  padding: 1.2rem;
+  font-weight: 650;
+}
+.links a:hover {
+  background: #ddd;
+}
+.pillars h2 {
+  text-transform: uppercase;
+}
+.pillars p {
+  color: #ccc;
+  max-width: 24rem;
+}
+.pillars .wrap > div {
+  border-top: 3px solid var(--primary);
+}
+@media (max-width: 46rem) {
+  .stage {
+    grid-template-columns: 100%;
+    padding-bottom: 0;
   }
   .art {
-    margin-right: -6%;
+    margin-top: 1rem;
+  }
+  .art:before,
+  .art:after {
+    top: 0;
+  }
+  .art:before {
+    right: -40%;
+  }
+  h1 {
+    font-size: clamp(3rem, 15vw, 6rem);
   }
 }

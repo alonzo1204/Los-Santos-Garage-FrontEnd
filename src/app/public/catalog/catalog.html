@@ -1,0 +1,110 @@
+<div class="wrap">
+  <nav class="crumb" aria-label="Ruta"><a routerLink="/">Inicio</a> / Catálogo</nav>
+  <div class="flexline">
+    <h1>Catálogo</h1>
+    <button class="plain" (click)="q.picker.set(true)">{{q.name()||'Seleccionar mi moto'}}</button>
+  </div>
+  @if(q.bike()){<button class="plain" (click)="bike(true)">Filtrar por mi moto</button>}
+  @if(bikeActive()){<button class="plain" (click)="bike(false)">Quitar filtro de moto ×</button>}
+  <ng-template #filters let-modal>
+    <form [formGroup]="form" (ngSubmit)="apply()&&modal?.close()">
+      <label
+        >Buscar en el catálogo<input formControlName="search" maxlength="100" type="search"
+      /></label>
+      @for(ref of refs;track ref.key){<label
+        >{{ref.name}}<select [formControlName]="ref.key">
+          <option value="">Todas</option>
+          @for(item of ref.items();track item.id){
+          <option [value]="item.id">{{item.name}}</option>
+          }
+        </select></label
+      >@if(ref.items()===null){<small>Opciones no disponibles</small>}} @for(f of options;track
+      f.key){<label
+        >{{f.name}}<select [formControlName]="f.key">
+          <option value="">Sin filtro</option>
+          @for(item of f.items;track item[0]){
+          <option [value]="item[0]">{{item[1]}}</option>
+          }
+        </select></label
+      >}
+      <div class="prices">
+        <label>Precio mín.<input inputmode="decimal" formControlName="minPrice" /></label
+        ><label>Precio máx.<input inputmode="decimal" formControlName="maxPrice" /></label>
+      </div>
+      @if(bikeActive()){<label
+        >Universales<select formControlName="includeUniversal">
+          <option value="">Solo coincidencias</option>
+          <option value="true">Incluir universales</option>
+        </select></label
+      >} @if(issue()&&modal){
+      <p role="alert">{{issue()}}</p>
+      }
+      <div class="filter-actions">
+        <button class="action" type="submit">Aplicar filtros</button>
+        <button class="plain" type="button" (click)="clear();modal?.close()">
+          Limpiar filtros
+        </button>
+      </div>
+    </form>
+  </ng-template>
+  <dialog #drawer aria-label="Filtros de catálogo">
+    <button class="plain" (click)="drawer.close()">Cerrar ×</button>
+    <h2>Filtros</h2>
+    <ng-container [ngTemplateOutlet]="filters" [ngTemplateOutletContext]="{$implicit:drawer}" />
+  </dialog>
+  <div class="layout">
+    <aside>
+      <h2>Filtros</h2>
+      <ng-container [ngTemplateOutlet]="filters" />
+    </aside>
+    <section>
+      <div class="flexline">
+        <button class="plain mobile" (click)="drawer.showModal()">Filtros ({{count()}})</button>
+        @if(result();as page){<strong>{{page.pagination.total}} resultados</strong>}
+        <label
+          >Ordenar por<select [formControl]="form.controls['sortBy']" (change)="apply()">
+            <option value="">Recomendado</option>
+            <option value="commercial">Comercial</option>
+            <option value="newest">Novedades</option>
+            <option value="name">Nombre</option>
+            <option value="price_asc">Menor precio</option>
+            <option value="price_desc">Mayor precio</option>
+            @if(params()['search']){
+            <option value="relevance">Relevancia</option>
+            }
+          </select></label
+        >
+      </div>
+      @if(issue()){
+      <p role="alert">{{issue()}}</p>
+      <button class="plain" (click)="reload.next()">Reintentar</button>} @if(result();as page){
+      <div class="products">
+        @for(product of page.data;track product.id){<lsg-card [product]="product" />}@empty{
+        <p>Sin resultados. Prueba con otro código o elimina filtros.</p>
+        }
+      </div>
+      @if(page.pagination.totalPages>1){
+      <nav class="flexline" aria-label="Páginas">
+        <button
+          class="plain"
+          [disabled]="!page.pagination.hasPreviousPage"
+          (click)="paginate(page.pagination.page-1)"
+        >
+          Anterior</button
+        >{{page.pagination.page}} / {{page.pagination.totalPages}}<button
+          class="plain"
+          [disabled]="!page.pagination.hasNextPage"
+          (click)="paginate(page.pagination.page+1)"
+        >
+          Siguiente
+        </button>
+      </nav>
+      } }@else if(!issue()){<mat-progress-bar
+        mode="indeterminate"
+        aria-label="Buscando productos"
+      />
+      <div class="waiting">Cargando catálogo…</div>
+      }
+    </section>
+  </div>
+</div>

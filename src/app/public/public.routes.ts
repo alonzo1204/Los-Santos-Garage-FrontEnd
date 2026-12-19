@@ -1,15 +1,33 @@
+import { provideHttpClient } from '@angular/common/http';
+import { StoreApi } from './store-api';
+import { Quote } from './quote';
 import type { Routes } from '@angular/router';
 import { PublicLayout } from './layout/public-layout/public-layout';
 export const publicRoutes: Routes = [
   {
     path: '',
     component: PublicLayout,
+    providers: [provideHttpClient(), StoreApi, Quote],
     children: [
       {
         path: '',
         pathMatch: 'full',
         title: 'Los Santos Garage',
         loadComponent: () => import('./pages/home/home-page').then((m) => m.HomePage),
+      },
+      {
+        path: 'catalogo',
+        title: 'Catálogo | Los Santos Garage',
+        loadComponent: () => import('./catalog/catalog').then((m) => m.Catalog),
+      },
+      {
+        path: 'catalogo/:slug',
+        loadComponent: () => import('./detail/detail').then((m) => m.DetailPage),
+      },
+      {
+        path: 'cotizacion',
+        title: 'Mi cotización | Los Santos Garage',
+        loadComponent: () => import('./quotation/page').then((m) => m.QuotePage),
       },
       {
         path: '**',

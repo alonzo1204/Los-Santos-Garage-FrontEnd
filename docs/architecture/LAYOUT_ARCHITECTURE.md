@@ -28,3 +28,7 @@ Sidebar oscura con grupos de enlaces, topbar con acceso a navegación e identida
 ## Criterios de revisión
 
 Comprobar teclado, lector de pantalla, 320 px, zoom, objetivos táctiles, foco no oculto por barras fijas y movimiento reducido. Verificar URLs profundas, historial, fallback 404, hidratación, separación de chunks, ausencia de datos privados y variación de presupuestos. Revisar ambos temas sin introducir catálogo ni autenticación en F04.1.
+
+## Macroprompt 02
+
+El layout comercial sustituye la portada provisional. Inicio, Catálogo y Cotización están activos. El buscador accesible muestra resultados reales con debounce y cancelación. La selección de moto se comparte entre listado, ficha y cotización. La navegación móvil conserva el salto a main y devuelve el foco al cerrar. Los destinos futuros continúan ocultos. Ver [guía comercial](../design-system/COMMERCIAL_UX_GUIDELINES.md).

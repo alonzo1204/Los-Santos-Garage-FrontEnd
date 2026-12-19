@@ -1,0 +1,145 @@
+<div class="wrap">
+  <nav class="crumb" aria-label="Ruta">
+    <a routerLink="/">Inicio</a> / <a routerLink="/catalogo">Catálogo</a> /
+    {{product()?.title||'Detalle'}}
+  </nav>
+  @if(issue()){
+  <h1>{{issue()}}</h1>
+  <button class="plain" (click)="retry.next()">Reintentar</button>} @else if(product();as p){
+  <div class="detail">
+    <section aria-label="Galería">
+      @if(images()[index()];as photo){
+      <button
+        class="main-photo"
+        (click)="zoom.showModal()"
+        [disabled]="failed()"
+        aria-label="Ampliar imagen"
+      >
+        @if(!failed()){<img
+          width="720"
+          height="600"
+          [src]="photo.url"
+          [alt]="photo.altText||p.title"
+          referrerpolicy="no-referrer"
+          (error)="failed.set(true)"
+        />}@else{Imagen no disponible}
+      </button>
+      <dialog #zoom aria-label="Ampliación">
+        <button class="plain" (click)="zoom.close()">Cerrar ×</button
+        ><img [src]="photo.url" [alt]="photo.altText||p.title" referrerpolicy="no-referrer" />
+      </dialog>
+      @if(images().length>1){
+      <div class="thumbs">
+        @for(image of images();track $index){<button
+          (click)="choose($index)"
+          [attr.aria-label]="'Ver imagen '+($index+1)"
+          [attr.aria-pressed]="index()===$index"
+        >
+          <img
+            [src]="image.url"
+            alt=""
+            loading="lazy"
+            width="80"
+            height="80"
+            referrerpolicy="no-referrer"
+          /></button
+        >}
+      </div>
+      } }@else{
+      <div class="main-photo">Sin fotografía disponible</div>
+      }
+    </section>
+    <section>
+      <p class="kicker">{{p.brand?.name}} {{p.category.name}}</p>
+      <h1>{{p.title}}</h1>
+      <small>SKU {{p.sku}} · {{available[p.availability]}}</small>
+      <p>{{p.shortDescription}}</p>
+      <p class="amount">
+        {{price(p)}} @if(p.salePrice&&!p.priceOnRequest){<del>{{p.regularPrice}}</del>}
+      </p>
+      <label
+        >Cantidad<input
+          #amount
+          type="number"
+          min="1"
+          max="999"
+          [value]="qty()"
+          (input)="qty.set(+amount.value)"
+      /></label>
+      <button class="action" [disabled]="!quantity(qty())||q.loading()" (click)="q.add(p,qty())">
+        Agregar a cotización
+      </button>
+      @if(update()){
+      <p role="status">{{update()}}</p>
+      } @if(direct()&&direct().length<=1800&&checked()===direct()){<a
+        (click)="checked.set('')"
+        class="plain"
+        [href]="direct()"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Consultar por WhatsApp ↗</a
+      >} @else if(q.general&&direct().length<=1800){<button
+        class="plain"
+        [disabled]="checking()||!quantity(qty())||q.loading()"
+        (click)="prepare(p)"
+      >
+        {{checking()?'Comprobando…':'Preparar consulta por WhatsApp'}}</button
+      >}@else if(q.general){
+      <p>Usa la cotización para copiar este mensaje largo.</p>
+      } @else if(!q.general){
+      <p>WhatsApp aún no está configurado. Puedes copiar tu consulta desde la cotización.</p>
+      }
+      <div class="check">
+        <strong>{{q.bike()?fitLabel(p,fits()?.data):fitLabel(p)}}</strong>
+        <p>{{q.name()||'Elige tu moto para comprobar el ajuste.'}}</p>
+        <button class="plain" (click)="q.picker.set(true)">
+          {{q.name()?'Cambiar moto':'Mi moto'}}
+        </button>
+      </div>
+    </section>
+  </div>
+  @if(p.description){
+  <details open>
+    <summary>Descripción</summary>
+    <p>{{p.description}}</p>
+  </details>
+  }
+  <details open>
+    <summary>Ficha técnica</summary>
+    <dl>
+      <dt>Condición</dt>
+      <dd>{{p.condition==='NEW'?'Nuevo':p.condition==='USED'?'Usado':'Reacondicionado'}}</dd>
+      @for(attr of p.attributes;track attr.key){
+      <dt>{{attr.label}}</dt>
+      <dd>{{format(attr.value)}} {{attr.unit}}</dd>
+      }
+    </dl>
+  </details>
+  <details open>
+    <summary>Compatibilidades</summary>
+    @if(fitError()){
+    <p>No pudimos comprobar los ajustes.</p>
+    <button class="plain" (click)="retry.next()">Reintentar</button>} @else if(fits();as
+    rows){@for(f of rows.data;track $index){@if(f.verificationStatus==='VERIFIED'){
+    <p>
+      {{f.motorcycleBrand}} {{f.motorcycleModel}} · {{f.generation}} {{f.variant}} ·
+      {{f.yearFrom}}–{{f.yearTo||'…'}} · {{f.fitmentType==='DIRECT'?'Directa':'Requiere
+      adaptación'}}
+    </p>
+    }}@empty{
+    <p>Sin coincidencias verificadas. Consulta al taller.</p>
+    } @if(rows.pagination.hasPreviousPage){<button class="plain" (click)="fitPage.set(fitPage()-1)">
+      Anteriores</button
+    >} @if(rows.pagination.hasNextPage){<button class="plain" (click)="fitPage.set(fitPage()+1)">
+      Siguientes</button
+    >}} @else{
+    <p>{{p.compatibilityType==='SPECIFIC'?'Consultando ajustes…':fitLabel(p)}}</p>
+    }
+  </details>
+  @if(related().length){
+  <h2>También te puede interesar</h2>
+  <div class="products">@for(r of related();track r.id){<lsg-card [product]="r" />}</div>
+  } }@else{
+  <p class="waiting">Consultando producto…</p>
+  }
+</div>

@@ -26,3 +26,7 @@ Sobre blanco, carbón 19,44:1, secundario público 16,29:1, rojo 5,52:1, texto a
 ## Interacción
 
 Se conserva Racing Red #D40101. Hover y active aplican brillo 90 % y 78 % sobre el botón completo. Chromium verificó ambos filtros en Public y Admin. Se comprueba el contraste calculado de texto y bordes en reposo, también con controles deshabilitados. Revisar visualmente las composiciones de filtros y el anillo de foco con zoom y alto contraste. El indicador de carga usa currentColor y se detiene con movimiento reducido.
+
+## Macroprompt 02
+
+Mantener #D40101 como acción e identidad. Usar rojo más luminoso para texto sobre carbón, superficies neutras y Barlow Condensed para títulos. Inter se reserva para lectura y controles. El catálogo carga MatProgressBar con progress-bar-overrides de Angular Material 22.3.4 y variables --primary y --line. CDK de la misma versión acompaña al componente. No se aplican resets Material globales ni selectores MDC internos.

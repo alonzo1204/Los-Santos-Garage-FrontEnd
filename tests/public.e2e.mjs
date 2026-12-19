@@ -9,7 +9,7 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   await server?.close();
 });
-const sizes = [320, 375, 768, 1024, 1440];
+const sizes = [320, 375, 390, 768, 1024, 1440, 1920];
 test('Portada SSR, accesibilidad, tamaños y separación de áreas', async ({ page }) => {
   const requests = new Set(),
     errors = [];
@@ -37,7 +37,9 @@ test('Portada SSR, accesibilidad, tamaños y separación de áreas', async ({ pa
   await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core/axe.min.js') });
   for (const width of sizes) {
     await page.setViewportSize({ width, height: 850 });
-    await expect(page.getByRole('button')).toHaveCount(width < 768 ? 1 : 0);
+    await expect(page.locator('lsg-mobile-navigation button:visible')).toHaveCount(
+      width < 768 ? 1 : 0,
+    );
     await expect(page.getByRole('navigation', { name: 'Principal', exact: true })).toHaveCount(
       width >= 768 ? 1 : 0,
     );
@@ -60,7 +62,7 @@ test('Portada SSR, accesibilidad, tamaños y separación de áreas', async ({ pa
       document.documentElement.style.fontSize = '';
     });
     if (width === 320 || width === 1440) {
-      if (width === 320) await page.getByRole('button').click();
+      if (width === 320) await page.locator('lsg-mobile-navigation button:visible').click();
       const violations = await page.evaluate(async () =>
         (
           await window.axe.run(document, {
@@ -76,13 +78,23 @@ test('Portada SSR, accesibilidad, tamaños y separación de áreas', async ({ pa
     }
   }
   await expect(
-    page.getByRole('navigation', { name: 'Principal', exact: true }).getByRole('link'),
+    page
+      .getByRole('navigation', { name: 'Principal', exact: true })
+      .getByRole('link', { name: 'Inicio' }),
   ).toHaveAttribute('aria-current', 'page');
   expect(
     await page
       .locator('a')
       .evaluateAll((links) =>
-        links.map((a) => a.getAttribute('href')).every((url) => ['/', '#contenido'].includes(url)),
+        links
+          .map((a) => a.getAttribute('href'))
+          .every(
+            (url) =>
+              ['/', '#contenido', '/catalogo', '/cotizacion'].includes(url) ||
+              url.startsWith('/catalogo?') ||
+              url.startsWith('/catalogo/') ||
+              url.startsWith('https://wa.me/'),
+          ),
       ),
   ).toBe(true);
   expect([...requests].some((url) => url.endsWith('.webp'))).toBe(true);
@@ -117,28 +129,33 @@ test('Salto, teclado, Escape y cierre al navegar desde el 404', async ({ page })
   await page.keyboard.press('Tab');
   await expect(page.locator('header .brand')).toBeFocused();
   await page.keyboard.press('Tab');
-  const button = page.getByRole('button');
+  const button = page.locator('lsg-mobile-navigation button:visible');
   await expect(button).toBeFocused();
   await expect(button).toHaveAttribute('aria-controls', 'mobile-links');
   await expect(button).toHaveAttribute('aria-expanded', 'false');
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('combobox')).toBeFocused();
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Volver al inicio' })).toBeFocused();
   await button.focus();
   await page.keyboard.press('Enter');
   await expect(button).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('Tab');
-  await expect(page.locator('#mobile-links a')).toBeFocused();
+  await expect(page.locator('#mobile-links a').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(button).toBeFocused();
   await expect(page.locator('#mobile-links')).toBeHidden();
   await page.keyboard.press('Space');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#mobile-links')).toBeVisible();
   await page.keyboard.press('Tab');
+  await expect(page.locator('#mobile-links a').first()).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveTitle('Los Santos Garage');
   await expect(page.getByRole('main')).toBeFocused();
   await expect(button).toHaveAttribute('aria-expanded', 'false');
   await button.click();
-  await expect(page.locator('#mobile-links a')).toHaveAttribute('aria-current', 'page');
-  await page.locator('#mobile-links a').click();
+  await expect(page.locator('#mobile-links a').first()).toHaveAttribute('aria-current', 'page');
+  await page.locator('#mobile-links a').first().click();
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 });

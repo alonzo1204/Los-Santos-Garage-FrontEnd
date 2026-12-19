@@ -1,0 +1,66 @@
+@use '@angular/material' as mat;
+:host {
+  @include mat.progress-bar-overrides(
+    (
+      active-indicator-color: var(--primary),
+      track-color: var(--line),
+    )
+  );
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+aside {
+  display: none;
+}
+form {
+  display: grid;
+  gap: 1rem;
+}
+.prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+section {
+  min-width: 0;
+}
+.waiting {
+  min-height: 24rem;
+}
+@media (min-width: 58rem) {
+  .layout {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+  aside {
+    display: block;
+    border-right: 1px solid var(--line);
+    padding-right: 1.5rem;
+  }
+  .layout .mobile {
+    display: none;
+  }
+}
+
+.filter-actions {
+  display: grid;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.65rem 0;
+}
+dialog .filter-actions {
+  position: sticky;
+  bottom: -1rem;
+  grid-template-columns: 1fr 1fr;
+}
+dialog .filter-actions button {
+  padding: 0.6rem 0.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  mat-progress-bar {
+    display: none;
+  }
+}

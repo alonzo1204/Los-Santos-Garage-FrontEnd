@@ -66,3 +66,7 @@ docs/
 - Colocar pruebas *.spec.ts junto a su unidad. Ejemplo de nombres futuros en catálogo, catalog-page.ts y catalog-api.ts. Revisar ciclos e importaciones privadas en cada PR.
 
 El catálogo administrativo agrupa motocicletas y productos en un único módulo de carga diferida. navigation.ts registra destinos y permisos. Los formularios tipados consumen una lista explícita de campos de cada recurso. La tabla, los filtros y los selectores reutilizan el mismo cliente HTTP privado. Los componentes públicos no importan ese cliente. El selector separa la selección jerárquica de las opciones paginadas. Para llevarlo a Public habrá que adaptar su fuente y permisos a los contratos públicos.
+
+## Macroprompt 02
+
+src/app/public agrupa public.routes.ts, models.ts, store-api.ts, seo.ts, quote.ts, bike-picker.ts y card.ts. layout/header coordina búsqueda y navegación. pages/home, catalog, detail y quotation separan la portada, los filtros, la ficha y la preparación de mensajes. shop.css se limita al host público. El tema Material del catálogo se compila en catalog.scss. src/main.server.ts aporta configuración de lectura y src/server.ts permite GET públicos de mismo origen. Las pruebas comerciales viven en store.spec.ts y tests/store.e2e.mjs.

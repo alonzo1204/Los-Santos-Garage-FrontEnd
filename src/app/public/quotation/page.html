@@ -1,0 +1,87 @@
+<div class="wrap">
+  <nav aria-label="Ruta" class="crumb"><a routerLink="/">Inicio</a> / Cotización</nav>
+  <div class="flexline">
+    <h1>Mi cotización</h1>
+    <button class="plain" (click)="q.picker.set(true)">{{q.name()||'Seleccionar moto'}}</button>
+  </div>
+  <p role="status">{{q.loading()?'Comprobando productos…':q.notice()}}</p>
+  @if(q.lines().length){
+  <div class="basket">
+    <section aria-label="Productos">
+      @for(line of q.lines();track line.id){
+      <article>
+        @if(line.product;as p){@if(p.image){<img
+          width="120"
+          height="100"
+          loading="lazy"
+          [src]="p.image.url"
+          [alt]="p.image.altText||p.title"
+          referrerpolicy="no-referrer"
+        />}
+        <div>
+          <a [routerLink]="['/catalogo',line.slug]">{{p.title}}</a>
+          <p>{{price(p)}} · {{available[p.availability]}}</p>
+          <small>{{line.fit||fit(p)}}</small>
+        </div>
+        }@else{
+        <p>{{line.slug}} · {{line.issue}}</p>
+        }
+        <label
+          >Cantidad<input
+            #amount
+            type="number"
+            min="1"
+            max="999"
+            [disabled]="q.loading()"
+            [value]="line.qty"
+            (change)="q.change(line.id,+amount.value||-1);amount.value=qty(+amount.value)?amount.value:''+line.qty"
+        /></label>
+        <button class="plain" [disabled]="q.loading()" (click)="q.change(line.id,0)">
+          Eliminar
+        </button>
+      </article>
+      }
+      <button class="plain" [disabled]="q.loading()" (click)="q.clear()">Vaciar cotización</button>
+    </section>
+    <aside>
+      <h2>Resumen</h2>
+      <p>{{q.count()}} unidades</p>
+      @if(q.total()){<strong>Subtotal referencial · {{q.total()}}</strong>}
+      <p>
+        Solo incluye precios publicados. El taller confirma precios y disponibilidad. Esta consulta
+        no reserva stock.
+      </p>
+      <label
+        >Comentario opcional<textarea
+          maxlength="800"
+          rows="3"
+          #note
+          (input)="comment.set(note.value);q.checked.set(false)"
+        ></textarea>
+      </label>
+      @if(!q.general){
+      <p>WhatsApp sin configurar. Puedes preparar y copiar tu consulta.</p>
+      }
+      <button class="action" [disabled]="q.loading()" (click)="q.verify()">
+        Actualizar y preparar consulta
+      </button>
+      @if(q.checked()){
+      <label>Mensaje<textarea readonly rows="8" [value]="message()"></textarea></label>
+      @if(url()&&url().length<=1800){<a
+        class="action"
+        [href]="url()"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="q.checked.set(false)"
+        >Abrir WhatsApp ↗</a
+      >} @else if(url()){
+      <p>Mensaje largo. Copia el texto y pégalo en WhatsApp.</p>
+      } <button class="plain" (click)="copy()">Copiar mensaje</button>
+      <p role="status">{{copied()}}</p>
+      }
+    </aside>
+  </div>
+  }@else{
+  <p class="waiting">Tu cotización está vacía. Agrega un producto para consultar al taller.</p>
+  } <a class="plain" routerLink="/catalogo">← Continuar explorando</a>
+</div>

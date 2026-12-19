@@ -1,12 +1,14 @@
-# Revisión consolidada pendiente
+# Revisión posterior al Macroprompt 02
 
-| Responsable propuesto | Acción | Evidencia necesaria |
-|---|---|---|
-| Propietario y QA | Revisar el administrador en escritorio y móvil, campos técnicos JSON y claridad de errores | Aceptación visual, lector de pantalla, zoom y navegadores adicionales |
-| Backend y seguridad | Facilitar entorno de integración autorizado y cuentas aisladas con perfiles distintos | Orígenes, CSRF, SameSite, Secure, rotación, revocación, cambio de permisos y concurrencia entre pestañas |
-| Backend y QA | Confirmar activación comercial y permisos de listings, productos y revisión | 403, conflictos de dependencias, precios, rangos, dictámenes opuestos, conservación y reinicio de revisión, lectura tras persistir |
-| Infraestructura | Definir proxy de mismo origen, hosting SSR, política de medios y CSP | Confirmar cachés, hosts, HTTPS, cookies y dominios de imagen autorizados |
-| Responsable de medios | Acordar almacenamiento Firebase, transporte y reglas | No hay bucket, claves ni carga binaria en esta entrega |
-| Frontend | Revisar incremento del paquete inicial y comportamiento en red lenta | Perfilado antes de publicación. Confirmar estado remoto antes de repetir escrituras inciertas |
+| Responsable | Pendiente |
+|---|---|
+| Propietario | Confirmar teléfono internacional de WhatsApp, dominio HTTPS y textos comerciales. Proporcionar fotografías autorizadas de taller y productos |
+| Backend y QA | Facilitar API local disponible y publicaciones reales autorizadas. Contrastar filtros, precios, medios, 404, relacionados, intersección de años, retiro y cambios de disponibilidad |
+| Operación | Confirmar reglas de asesoría, precio, entrega o instalación antes de habilitar el canal. No prometer stock ni ajuste sin evidencia |
+| Infraestructura | Configurar host, HTTPS, proxy, límite y optimización de medios, caché y políticas de contenido. Los destinos locales no son configuración de producción |
+| QA y frontend | Contrastar lector de pantalla, WebKit, Firefox y métricas de campo. Revisar volumen de categorías, marcas y latencia de revalidación con datos reales |
+| Seguridad y backend | Verificar aparte expiración, permisos y persistencia del administrador reportado como conectado por el propietario |
 
-No se autorizó integración real, ni siquiera por la presencia de instrucciones de instalación del backend. Mantener separada la verificación de contratos de la validación persistente. Si se aprueba un siguiente macroprompt, contrastar nuevamente los SHA y revisar primero la nueva API pública de productos y el adaptador público del selector. Sin avances automáticos.
+No hay dictamen negativo público explícito. La ausencia de ajustes se muestra sin verificar. Los recursos de contacto, servicios, proyectos, nosotros y blog siguen fuera de la navegación hasta contar con destino real.
+
+Para el Macroprompt 03 se recomienda validar de extremo a extremo con datos autorizados, cerrar la configuración comercial y completar F11 según priorización del propietario. No ejecutar automáticamente.

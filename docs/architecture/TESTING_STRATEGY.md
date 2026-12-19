@@ -32,3 +32,7 @@ Comprobar 320, 375, 768, 1024 y 1440 px y texto al 200 %. axe-core se ejecuta en
 Vitest cubre componentes, router, permisos y cliente HTTP con HttpTestingController. Playwright usa Chromium con el handler compilado y page.route para /api/v1. Incluye autenticación, cambios de permiso, renovación, conflictos, CRUD, revisión, precios, navegación móvil y axe. Los PNG de revisión están en .angular/review y contienen datos sintéticos. CI ya descubre los nuevos spec.ts y e2e.mjs. No se añaden servicios, secretos ni trabajo de persistencia a CI.
 
 La evidencia contractual no valida un servidor vivo. El plan posterior exige cuentas aisladas de lectura, gestión, publicación y verificación, comprobar expiración de cookie, datos tras recarga, conflictos simultáneos y reversión controlada por el responsable del entorno. Repetir con teclado, lector de pantalla y navegadores adicionales.
+
+## Macroprompt 02
+
+Usar HttpTestingController para controlar la lectura anónima, los alias, la cancelación y la revalidación. Playwright combina un servidor de contrato efímero para SSR con respuestas de navegador interceptadas para comprobar búsqueda, filtros compartibles, selección, ficha, precio, retirada, expiración, galería y enlaces sin envío. Las pruebas de la portada conservan la identidad del nodo hidratado y la separación de Admin. Probar 320, 375, 390, 768, 1024, 1440 y 1920 px. Revisar .angular/review/store-qa-*.png. La CI existente incluye los nuevos tests por patrón. Las medidas de tamaño no sustituyen LCP, CLS e INP reales.

@@ -1,0 +1,130 @@
+lsg-public-layout .wrap {
+  width: var(--page-width);
+  margin: auto;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  overflow-wrap: anywhere;
+}
+lsg-public-layout :is(.action, .plain) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.92rem;
+  min-height: 46px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+lsg-public-layout .plain {
+  background: white;
+  border-color: #aaa;
+  color: var(--ink);
+}
+lsg-public-layout .action:hover {
+  background: #a50000;
+}
+lsg-public-layout .plain:hover {
+  background: #eee;
+}
+lsg-public-layout button:disabled {
+  background: #ddd;
+  color: #555;
+}
+lsg-public-layout .flexline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+lsg-public-layout .products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.4rem;
+  margin-block: 1.8rem;
+}
+lsg-public-layout :is(label, small) {
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+lsg-public-layout label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+lsg-public-layout :is(select, input:not([role='combobox']), textarea) {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  color: var(--ink);
+  font-size: 1rem;
+  min-height: 44px;
+  border: 1px solid #777;
+  padding: 0.6rem;
+  border-radius: 3px;
+}
+lsg-public-layout dialog {
+  margin: auto;
+  width: min(92vw, 44rem);
+  max-height: 90dvh;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: white;
+  color: var(--ink);
+  overflow: auto;
+}
+lsg-public-layout dialog::backdrop {
+  background: #080808aa;
+}
+lsg-public-layout dialog > .plain:first-child {
+  float: right;
+}
+lsg-public-layout .kicker {
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  color: var(--primary);
+}
+lsg-public-layout .wrap h1 {
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  margin-block: 0.5rem 1rem;
+}
+lsg-public-layout .wrap h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin-block: 0.8rem;
+}
+lsg-public-layout .crumb {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+lsg-public-layout .waiting {
+  padding: 2rem;
+  background: var(--canvas);
+  min-height: 9rem;
+  margin-block: 1rem;
+}
+lsg-public-layout [role='alert'] {
+  color: var(--error);
+  background: var(--error-bg);
+  padding: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  lsg-public-layout * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+lsg-public-layout del {
+  margin-left: 0.65rem;
+}
+lsg-public-layout .photo img {
+  min-height: 0;
+  aspect-ratio: 1.2;
+}

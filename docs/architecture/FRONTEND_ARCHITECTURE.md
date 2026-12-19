@@ -14,7 +14,7 @@ Estado efímero en componente, filtros compartibles en URL, lista de cotización
 
 - SSR para fichas, listados indexables y contenido editable. Resolver por solicitud, hidratar con datos públicos equivalentes y marcar filtros no canónicos con política de indexación acordada. Incluir título, descripción, canonical y sitemap solo de publicaciones.
 - Prerender para páginas estables independientes del CMS. No congelar horarios, precios ni contacto al compilar. Partir sin caché compartida de datos mutables hasta acordar invalidación por publicación y plazo de actualización.
-- CSR para Admin y cotización. No leer almacenamiento web en servidor. Sin runtime SSR, evaluar alojamiento alternativo antes de reducir cobertura SEO.
+- CSR para Admin. La cotización genera un estado vacío SSR y recupera la lista en el navegador. No leer almacenamiento web en servidor. Sin runtime SSR, evaluar alojamiento alternativo antes de reducir cobertura SEO.
 - Medir chunks por ruta y cargas de imágenes según [pruebas](TESTING_STRATEGY.md). Dimensionar medios, diferir los secundarios y priorizar la imagen principal.
 
 ## Ejecución local y hosting pendiente
@@ -27,4 +27,10 @@ Evaluar un proceso Node persistente tras proxy TLS (control de caché y operaci�
 
 En el servidor compilado HOST admite 127.0.0.1 por defecto o su alias localhost. Ambos se enlazan a loopback IPv4. PORT decimal de 1 a 65535, por defecto 4000. Valores inválidos terminan con código 1. Express valida Host antes de servir estáticos y Angular conserva security.allowedHosts en angular.json. Mantener ambas listas sincronizadas. Para otro entorno definir hosts exactos por configuración de build y replicar la validación del proxy y Express después de elegir infraestructura. No confiar en cabeceras reenviadas sin validar el proxy.
 
-El Router carga inicio, marcador /admin y fallback diferido. El servidor reserva /admin y su subárbol a CSR, con no-store y noindex. Hoy una subruta administrativa desconocida recibe la shell CSR y el fallback del cliente. Las rutas públicas desconocidas reciben 404 SSR. Revisar correspondencia al añadir rutas.
+El Router separa las rutas comerciales y el panel privado con carga diferida. El servidor reserva /admin y su subárbol a CSR, con no-store y noindex. Hoy una subruta administrativa desconocida recibe la shell CSR y el fallback del cliente. Las rutas públicas desconocidas reciben 404 SSR. Revisar correspondencia al añadir rutas.
+
+## Tienda pública
+
+StoreApi y Quote se proveen en el árbol público, sin interceptor privado. Las rutas /, /catalogo y /catalogo/:slug usan SSR. La página /cotizacion se marca noindex. El servidor usa un origen de API controlado por configuración y entrega por TransferState lecturas públicas o códigos de error para evitar diferencias al hidratar. No se reenvían cabeceras de sesión. La navegación posterior consulta el prefijo de mismo origen.
+
+Seo gestiona título, descripción, Open Graph y canonical condicional, limpia las etiquetas al salir y emite Product y Offer solo con datos suficientes. Los enlaces filtrados llevan noindex. Se difieren LocalBusiness y Organization hasta confirmar información comercial. Hay migas visibles y se difiere BreadcrumbList hasta disponer de origen definitivo. Los detalles ausentes usan 404, los fallos de servicio devuelven 503 en ficha. El estado de filtros vive en la URL. Ver [cotización](QUOTATION_ARCHITECTURE.md).

@@ -105,3 +105,24 @@
   max-height: 92dvh;
   overflow: auto;
 }
+
+.desk tbody tr:hover {
+  background: #f6f8fb;
+}
+.desk .sheet caption {
+  font-weight: 600;
+}
+.desk .pager {
+  background: #fafbfc;
+}
+.desk .toolbar button:enabled:hover {
+  box-shadow: var(--shadow-sm);
+}
+.desk dialog {
+  box-shadow: 0 12px 56px #0003;
+}
+.desk .empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 3rem 1rem;
+}
