@@ -2,9 +2,9 @@
 
 ## Composición implementada
 
-App expone un router-outlet raíz. La ruta de desarrollo /design-system, habilitada mediante reemplazo de archivo, se evalúa antes de /admin y de la ruta vacía. loadChildren carga cada área independientemente. PublicLayout contiene el enlace de salto, PublicHeader con MobileNavigation, una sola región main con el outlet hijo y PublicFooter. El marcador administrativo define su propia región principal y el showcase usa role main. El layout público no importa Admin.
+App expone un router-outlet raíz. La ruta de desarrollo /design-system, habilitada mediante reemplazo de archivo, se evalúa antes de /admin y de la ruta vacía. loadChildren carga cada área independientemente. PublicLayout contiene el enlace de salto, PublicHeader con MobileNavigation, una sola región main con el outlet hijo y PublicFooter. La aplicación administrativa define su propia región principal y el showcase usa role main. El layout público no importa Admin.
 
-La raíz y el fallback público usan SSR, hidratación y loadComponent con título por página. El fallback devuelve HTTP 404. Admin conserva CSR, no-store y noindex. Sus subrutas no implementadas vuelven al marcador /admin. El showcase devuelve 404 en producción. No se precargan las rutas administrativas.
+La raíz y el fallback público usan SSR, hidratación y loadComponent con título por página. El fallback devuelve HTTP 404. Admin conserva CSR, no-store y noindex. Sus subrutas no implementadas tienen un 404 visual privado tras autenticar. El showcase devuelve 404 en producción. No se precargan las rutas administrativas.
 
 ## Navegación y accesibilidad
 
@@ -16,7 +16,12 @@ El encabezado y el pie reutilizan los destinos activos con RouterLink, RouterLin
 
 La portada usa una ilustración vectorial original y el emblema WebP con dimensiones reservadas. El contenido definitivo se planifica para F11. Reservar una futura fila de herramientas para búsqueda y selector, y acciones de cotización y WhatsApp solo al estar disponibles sus módulos y destino oficial. En el pie añadir grupos de servicios, contacto, ubicación, horarios, redes y legales únicamente con datos confirmados desde configuración o CMS.
 
-## F04.2 · Admin Layout propuesto
+## F04.2 y F04.3 · Administración implementada
+
+/admin/login queda separado del shell. /admin selecciona dashboard o el primer destino autorizado. /admin/403 y el comodín privado conservan el menú. Los títulos y la ruta visible salen de datos del router. El menú agrupa /admin/dashboard, /admin/motos/{marcas,segmentos,modelos,generaciones,variantes}, /admin/{productos,marcas,categorias,listings}. La ficha usa /admin/productos/:id/{identificadores,listings,imagenes,atributos,compatibilidades}. Información general y estado pertenecen al producto. Publicación pertenece al listing.
+
+Se usa dialog nativo para menú móvil y editores, con Escape, foco modal y confirmación nativa ante descartes y operaciones sensibles. Evita una dependencia CDK para estos casos. La tabla cambia a presentación por registro en pantallas estrechas. Los estados usan texto además de color. Las acciones futuras sin destino no se muestran.
+
 
 Sidebar oscura con grupos de enlaces, topbar con acceso a navegación e identidad del usuario cuando haya sesión verificada. Breadcrumbs en nav etiquetado con elemento actual y área clara para formularios, filtros y tablas. Diferenciar activo, expandido, foco, carga, error y acceso denegado. El menú colapsable conserva los nombres accesibles y pasa a panel móvil con cierre por teclado. No renderizar identidades o permisos en HTML público ni precargar datos administrativos.
 

@@ -1,0 +1,75 @@
+<dialog #modal aria-labelledby="editor-name" (cancel)="$event.preventDefault();cancel()">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <h2 id="editor-name">{{initial()?'Editar':'Crear'}} · {{entry().title}}</h2>
+    <small>* Obligatorio. Cada sección se guarda por separado.</small>
+    @switch(entry().key){ @case('products'){
+    <p>Información general · Gestiona las demás secciones después de guardar.</p>
+    } @case('compatibilities'){
+    <p>
+      Cambiar años, ajuste o fuente devuelve la revisión a pendiente. Las notas conservan el
+      dictamen.
+    </p>
+    } @case('images'){
+    <p>Registra una URL HTTPS pública autorizada. El archivo debe existir previamente.</p>
+    } @case('listings'){
+    <p>Usa punto decimal. El precio a consultar elimina ambos importes al guardar.</p>
+    } } @if(initial();as current){
+    @if(current.variantId||current.modelId||current.generationId||current.productId||entry().key==='models'){
+    <small
+      >Vínculo fijo ·
+      {{current.variant?.name||current.motorcycleModel?.name||current.generation?.name||current.product?.name||current.brand?.name||current.variantId||current.modelId||current.generationId||current.productId||current.brandId}}</small
+    >}}
+    <fieldset [disabled]="busy()" class="fields">
+      @for(f of fields;track f.key){ @if(f.group){
+      <h3>{{f.group}}</h3>
+      } @let c=form.controls[f.key]; @if(f.lookup){<lsg-picker
+        [field]="f"
+        [control]="c"
+        [exclude]="f.key==='parentId'?initial()?.id||'':''"
+      />} @else{
+      <label [for]="'edit-'+f.key" [class.wide]="f.kind==='long'||f.kind==='json'"
+        >{{f.label}}{{f.required?' *':''}} @if(f.choices||f.kind==='flag'){
+        <select [id]="'edit-'+f.key" [formControl]="c">
+          <option value="" [disabled]="!!initial()&&f.key!=='hasAbs'">
+            {{initial()?'Sin especificar':'Por defecto'}}
+          </option>
+          @for(v of f.choices||['true','false'];track v){
+          <option [value]="v">{{labels[v]||v}}</option>
+          }
+        </select>
+        }@else if(f.kind==='long'||f.kind==='json'){<textarea
+          [id]="'edit-'+f.key"
+          [formControl]="c"
+          rows="3"
+          [attr.maxlength]="f.max??null"
+        ></textarea>
+        @if(f.kind==='json'){<small>Formato JSON válido. Escribe los textos entre comillas.</small
+        >}} @else{<input
+          [id]="'edit-'+f.key"
+          [formControl]="c"
+          [attr.inputmode]="f.kind==='integer'?'numeric':f.kind==='money'||f.kind==='decimal'?'decimal':null"
+          [attr.maxlength]="f.kind==='integer'?null:f.max??null"
+          [readOnly]="f.kind==='money'&&form.controls['priceOnRequest'].value==='true'"
+        />
+        @if(f.key==='url'&&safeImage(c.value)){<img
+          [src]="c.value"
+          referrerpolicy="no-referrer"
+          alt="Vista previa"
+          (error)="previewFailure.hidden=false"
+          (load)="previewFailure.hidden=true"
+        /><small #previewFailure hidden>Vista previa no disponible</small>}} </label
+      >} @if(c.invalid&&c.touched){<span class="invalid"
+        >{{f.label}} · {{!c.value?'Campo obligatorio':'Formato o rango incorrecto'}}</span
+      >} }
+    </fieldset>
+    @if(issue()){
+    <p role="alert">{{issue()}}</p>
+    }
+    <footer class="row">
+      <button type="button" (click)="cancel()" [disabled]="busy()">Cancelar</button
+      ><button type="submit" class="primary" [disabled]="busy()">
+        {{busy()?'Guardando…':'Guardar'}}
+      </button>
+    </footer>
+  </form>
+</dialog>

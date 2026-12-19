@@ -1,5 +1,10 @@
 # Roadmap por dependencias
 
+## Corte administrativo F04.2–F07
+
+Implementados layout, navegación, sesión, dashboard operativo, motocicletas y productos con sus recursos relacionados. La [matriz](api-contracts/ADMIN_MATRIX.md) documenta el contrato inspeccionado. La aprobación integral requiere validar cookies, roles, operaciones persistentes y conflictos en un entorno autorizado. Firebase sigue pendiente y las imágenes se registran por URL autorizada. No activar operaciones, contenido, seguridad avanzada ni F08 sin revisión del propietario. El dashboard analítico permanece en F15.
+
+
 La numeración identifica áreas de entrega. Para lanzar primero el MVP, ejecutar el mínimo de F13 y F14 antes de cerrar calidad. F12 se entrega por etapas tras F13 mínimo y antes del lanzamiento comercial. F15 y ampliaciones quedan para después. Toda integración depende del [contrato correspondiente](api-contracts/BACKEND_DEPENDENCIES.md).
 
 | Fase y objetivo | Entregable | Depende de | Aceptación verificable | Riesgo principal |

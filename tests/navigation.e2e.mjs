@@ -15,6 +15,8 @@ test('Hidratación pública, acceso administrativo y 404', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     const text = message.text();
+    if (message.location().url === server.url + '/api/v1/auth/refresh' && text.includes('401'))
+      return;
     if (
       message.location().url === server.url + '/missing' &&
       text.includes('Failed to load resource') &&
@@ -43,8 +45,11 @@ test('Hidratación pública, acceso administrativo y 404', async ({ page }) => {
   expect(await page.evaluate(() => window.initialHeading === document.querySelector('h1'))).toBe(
     true,
   );
+  await page.route('**/api/v1/auth/refresh', (r) =>
+    r.fulfill({ status: 401, json: { success: false } }),
+  );
   await page.goto(server.url + '/admin');
-  await expect(page.getByRole('heading')).toHaveText('Administración no disponible');
+  await expect(page.getByRole('heading')).toHaveText('Iniciar sesión');
   await page.getByRole('link', { name: 'Volver al inicio' }).click();
   await expect(page).toHaveURL(server.url + '/');
   await expect(page.getByRole('heading')).toHaveText('Los Santos Garage');

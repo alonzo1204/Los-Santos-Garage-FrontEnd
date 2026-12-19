@@ -17,3 +17,7 @@ LSG convierte visitas al taller multimarca en consultas por WhatsApp. Public es 
 | LATEST_IMPLEMENTATION.md | Alcance, archivos, motivos y exclusiones |
 | TEST_RESULTS.md | Comandos, resultados reales, fallos y omisiones |
 | PENDING_REVIEW.md | Decisiones, dependencias, riesgos y responsables propuestos |
+
+## Entregas agrupadas
+
+Cuando el propietario autorice varias fases, ejecutarlas en secuencia con comprobaciones internas tras cada módulo. Continuar el trabajo independiente si otra operación depende de seguridad, permisos, integridad de datos o infraestructura. Detener solo la operación afectada y registrar su motivo. Resolver las decisiones menores reversibles sin pausar, anotando decisiones y supuestos. Diferenciar código implementado, evidencia contractual simulada y verificación real. Actualizar los cuatro handoffs antes de la revisión consolidada.

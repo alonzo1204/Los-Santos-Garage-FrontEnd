@@ -68,3 +68,14 @@ test('Host ajeno rechazado antes de servir HTML o archivos', async () => {
   for (const path of ['/', '/index.csr.html'])
     assert.equal((await request(path, 'untrusted.invalid')).status, 400);
 });
+
+test('Rutas privadas profundas comparten el shell CSR protegido', async () => {
+  for (const path of ['/admin/login', '/admin/productos', '/admin/motos/variantes']) {
+    const { status, headers, html } = await request(path);
+    assert.equal(status, 200);
+    assert.equal(headers['cache-control'], 'no-store');
+    assert.equal(headers['x-robots-tag'], 'noindex');
+    assert.match(html, /<app-root[^>]*>\s*<\/app-root>/);
+    assert.doesNotMatch(html, /accessToken|refreshToken|X-LSG-Client/);
+  }
+});

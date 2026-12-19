@@ -1,3 +1,6 @@
+import { vi } from 'vitest';
+import { of } from 'rxjs';
+import { Session } from '../core/auth/session';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -5,6 +8,7 @@ import { it, expect } from 'vitest';
 import { routes } from '../app.routes';
 import { navigation } from './navigation';
 async function render(path = '/') {
+  vi.spyOn(Session.prototype, 'restore').mockReturnValue(of(false));
   TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   const harness = await RouterTestingHarness.create(path);
   return { harness, root: harness.routeNativeElement! };

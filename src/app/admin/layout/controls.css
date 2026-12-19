@@ -1,0 +1,107 @@
+.desk h1 {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  letter-spacing: -0.035em;
+  font-weight: 750;
+  margin-bottom: 1rem;
+}
+.desk h2 {
+  font-size: 1.17rem;
+  font-weight: 700;
+}
+.desk :is(main, header) a {
+  color: var(--info);
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+}
+.desk :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0.48rem;
+  min-height: 2.75rem;
+  padding: 0.54rem 0.8rem;
+  max-width: 100%;
+}
+.desk :is(input, select, textarea) {
+  width: 100%;
+}
+.desk label {
+  font-size: 0.87rem;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+.desk :is(input, select, textarea) {
+  font-weight: 400;
+  font-size: 1rem;
+}
+.desk button {
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.86rem;
+}
+.desk button.primary {
+  background: var(--primary);
+  color: white;
+  border-color: transparent;
+}
+.desk button:hover {
+  filter: brightness(0.93);
+}
+.desk button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.desk :focus-visible {
+  outline: 3px solid #488af7;
+  outline-offset: 2px;
+}
+.desk .card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 1.3rem;
+  border-radius: 0.8rem;
+  box-shadow: var(--shadow-sm);
+  margin-block: 1rem;
+}
+.desk .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.desk :is([role='alert'], [role='status']) {
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--info-bg);
+  color: var(--info);
+  margin-block: 0.8rem;
+}
+.desk [role='alert'] {
+  background: var(--error-bg);
+  color: var(--error);
+  border-left: 4px solid currentColor;
+}
+.desk small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.815rem;
+}
+.desk .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+.desk dialog {
+  color: var(--ink);
+  background: white;
+  margin: auto;
+  border-radius: 0.85rem;
+  padding: 1.5rem;
+  width: min(46rem, 95vw);
+  max-height: 92dvh;
+  overflow: auto;
+}

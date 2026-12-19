@@ -1,0 +1,249 @@
+@if(session.has(entry.read)&&(!parent||session.has(products.read))){ @if(parent){<a
+  routerLink="/admin/productos"
+  >← Productos</a
+>
+@if(product();as p){
+<section class="card">
+  <small
+    >{{p.sku}} · {{p.isActive?'Activo':'Inactivo'}} · {{labels[p.compatibilityType||'']}}</small
+  >
+  <h2>{{p.name}}</h2>
+  <p>{{p.category?.name}} · {{p.brand?.name}} {{labels[p.productType||'']}}</p>
+  <div class="row overview">
+    @if(session.has(products.update)){<button
+      [disabled]="busy()||loading()"
+      (click)="editProduct(p)"
+    >
+      Información general</button
+    >} @if(session.has(p.isActive?products.remove:products.update)){<button
+      [disabled]="busy()||loading()"
+      (click)="run(p,{type:'status',active:!p.isActive},p.isActive?'Desactivar producto':'Activar producto',true)"
+    >
+      {{p.isActive?'Desactivar producto':'Activar producto'}}</button
+    >}
+  </div>
+  <nav class="row" aria-label="Ficha del producto">
+    @for(tab of sections;track tab.key){@if(session.has(tab.read)){<a
+      [routerLink]="['/admin/productos',parent,tab.path]"
+      [attr.aria-current]="key===tab.key?'page':null"
+      >{{tab.title}}</a
+    >}}
+  </nav>
+</section>
+}}
+<div class="row toolbar">
+  @if(form.controls['search'];as search){<label
+    >Buscar<input
+      type="search"
+      placeholder="Buscar en la lista"
+      [formControl]="search"
+      maxlength="100" /></label
+  >} @if(filterList.length){<button
+    [attr.aria-expanded]="!panel.hidden"
+    (click)="panel.hidden=!panel.hidden"
+  >
+    Filtros @if(activeFilters()){ ({{activeFilters()}}) }</button
+  ><button (click)="reset()">Limpiar</button>}
+  @if(session.has(entry.create)&&(!parent||product())&&!(key==='compatibilities'&&product()?.compatibilityType==='UNIVERSAL')){<button
+    class="primary"
+    [disabled]="busy()"
+    (click)="open()"
+  >
+    + Crear</button
+  >}
+</div>
+<section #panel hidden class="card">
+  @if(!panel.hidden){
+  <div class="fields">
+    @for(f of filterList;track f.key){@if(f.key!=='search'){ @if(f.field){<lsg-picker
+      [field]="f.field"
+      [control]="form.controls[f.key]"
+      [active]="false"
+    />} @else{<label [for]="'filter-'+f.key"
+      >{{f.label}} @if(f.choices){<select
+        [id]="'filter-'+f.key"
+        [formControl]="form.controls[f.key]"
+      >
+        <option value="">Todos</option>
+        @for(choice of f.choices;track choice){
+        <option [value]="choice">{{labels[choice]||choice}}</option>
+        }</select
+      >} @else{<input [id]="'filter-'+f.key" [formControl]="form.controls[f.key]" />} </label
+    >} }}
+  </div>
+  }
+</section>
+@if(key==='compatibilities'){
+<p>
+  Solo se verifican vínculos activos de productos específicos activos. El servidor comprueba los
+  rangos y dictámenes contradictorios.
+</p>
+} @if(key==='listings'){<small
+  >Estado y publicación · Activar un producto no publica su ficha.</small
+>} @if(success()){
+<p role="status">{{success()}}</p>
+} @if(created();as saved){<a [routerLink]="['/admin/productos',saved.id,'identificadores']"
+  >Continuar con la ficha de {{saved.sku||saved.name}}</a
+>} @if(issue()){
+<p role="alert">{{issue()}}</p>
+<button (click)="retry()">Actualizar lista</button>} @if(loading()||busy()){
+<p role="status">Procesando…</p>
+} @if(page();as result){
+<div class="sheet">
+  @if(result.data.length){
+  <table>
+    <caption>
+      {{entry.title}} · {{result.pagination.total}}
+      {{result.pagination.total===1?'registro':'registros'}}
+    </caption>
+    <thead>
+      <tr>
+        @for(col of columns;track col){
+        <th scope="col">{{col}}</th>
+        }
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(row of result.data;track row.id){
+      <tr>
+        @switch(key){ @case('products'){
+        <td data-label="SKU">{{row.sku}}</td>
+        <td data-label="Nombre"><strong>{{row.name}}</strong></td>
+        <td data-label="Marca">{{row.brand?.name||'—'}}</td>
+        <td data-label="Categoría">{{row.category?.name}}</td>
+        <td data-label="Tipo">{{labels[row.productType||'']}}</td>
+        <td data-label="Estado">
+          <span class="badge" [class.on]="row.isActive">{{row.isActive?'Activo':'Inactivo'}}</span>
+        </td>
+        <td data-label="Actualizado">{{row.updatedAt|date:'dd/MM/yyyy'}}</td>
+        } @case('listings'){
+        <td data-label="Título">{{row.title}}</td>
+        <td data-label="Producto">{{row.product?.sku}} {{row.product?.name||row.productId}}</td>
+        <td data-label="Precio">
+          {{row.priceOnRequest?'A consultar':row.currency+'
+          '+(row.regularPrice??'—')}}@if(row.salePrice){<small>Oferta {{row.salePrice}}</small>}
+        </td>
+        <td data-label="Disponibilidad">{{labels[row.availability||'']}}</td>
+        <td data-label="Estado">
+          <span class="badge" [class.on]="row.status==='PUBLISHED'"
+            >{{labels[row.status||'']}}</span
+          >
+        </td>
+        <td data-label="Publicación">{{(row.publishedAt|date:'dd/MM/yyyy HH:mm')||'—'}}</td>
+        } @default{
+        <td data-label="Registro">
+          @if(key==='images'&&safeImage(row.url)){<img
+            [src]="row.url"
+            [alt]="row.altText||'Imagen de producto'"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            (error)="broken.hidden=false"
+          /><small #broken hidden>Vista previa no disponible</small>}
+          <strong
+            >{{row.name||row.identifierType||row.label||row.altText||row.variant?.name||row.variantId}}</strong
+          >
+          @if(row.isPrimary){<span class="badge on">Principal</span>}
+          @if(row.attributeKey){<small>{{row.attributeKey}}</small>}
+        </td>
+        <td data-label="Detalle">
+          {{row.brand?.name}} {{row.segment?.name}} {{row.motorcycleModel?.name}}
+          {{row.generation?.name}} {{row.manufacturer}} {{display(row)}} {{row.unit}}
+          @if(row.variant;as v){<small
+            >{{v.generation?.motorcycleModel?.brand?.name}} {{v.generation?.motorcycleModel?.name}}
+            {{v.generation?.name}}</small
+          >} @if(row.yearFrom){<small
+            >{{row.yearFrom}} – {{row.yearTo||'…'}} {{row.market}}
+            {{labels[row.fitmentType||'']}}</small
+          >} @if(row.sortOrder!==undefined){<small>Orden {{row.sortOrder}}</small>}
+          {{row.countryCode}} {{row.sourceReference}} {{row.notes}} {{row.parent?.name}}
+        </td>
+        <td data-label="Estado">
+          @if(row.isActive!==undefined){<span class="badge" [class.on]="row.isActive"
+            >{{row.isActive?'Activo':'Inactivo'}}</span
+          >} @if(row.verificationStatus){<span
+            class="badge"
+            [class.on]="row.verificationStatus==='VERIFIED'"
+            >{{labels[row.verificationStatus]}}</span
+          ><small>{{row.verifiedAt|date:'dd/MM/yyyy'}}</small>} @if(key==='attributes'){
+          {{row.isPublic?'Público':'Interno'}} } @if(key==='identifiers'){
+          {{row.isPrimary?'Principal':'Secundario'}} }
+        </td>
+        }}
+        <td data-label="Acciones">
+          <fieldset class="row" [disabled]="busy()">
+            @if(key==='products'){<a [routerLink]="['/admin/productos',row.id,'identificadores']"
+              >Ficha</a
+            >} @if(session.has(entry.update)&&row.status!=='ARCHIVED'){<button (click)="open(row)">
+              Editar</button
+            >}
+            @if(row.isActive!==undefined&&session.has(row.isActive?entry.remove:entry.update)&&!(key==='compatibilities'&&!row.isActive&&product()?.compatibilityType==='UNIVERSAL')){
+            <button
+              (click)="run(row,{type:'status',active:!row.isActive},row.isActive?'Desactivar':'Activar')"
+            >
+              {{row.isActive?'Desactivar':'Activar'}}</button
+            >} @if(key==='listings'){ @if(session.has('listings.publish')){
+            @if(row.status==='DRAFT'){<button
+              (click)="run(row,{type:'transition',action:'PUBLISH'},'Publicar')"
+            >
+              Publicar</button
+            >} @if(row.status==='PUBLISHED'){<button
+              (click)="run(row,{type:'transition',action:'UNPUBLISH'},'Despublicar')"
+            >
+              Despublicar</button
+            >}} @if(session.has('listings.archive')){<button
+              (click)="run(row,{type:'transition',action:row.status==='ARCHIVED'?'RESTORE':'ARCHIVE'},row.status==='ARCHIVED'?'Restaurar':'Archivar')"
+            >
+              {{row.status==='ARCHIVED'?'Restaurar':'Archivar'}}</button
+            >}} @if(key==='images'&&row.isActive&&session.has('products.update')){<button
+              (click)="run(row,{type:'primary',primary:!row.isPrimary},'Cambiar imagen principal')"
+            >
+              {{row.isPrimary?'Quitar principal':'Hacer principal'}}</button
+            >} @if(key==='compatibilities'&&session.has('products.update','motorcycles.manage')){
+            @if(product()?.compatibilityType==='SPECIFIC'&&product()?.isActive&&row.isActive&&row.verificationStatus!=='VERIFIED'){<button
+              (click)="run(row,{type:'verification',review:'VERIFIED'},'Verificar')"
+            >
+              Verificar</button
+            >} @if(row.verificationStatus!=='REJECTED'){<button
+              (click)="run(row,{type:'verification',review:'REJECTED'},'Rechazar')"
+            >
+              Rechazar</button
+            >} @if(row.verificationStatus!=='PENDING'){<button
+              (click)="run(row,{type:'verification',review:'PENDING'},'Reabrir revisión')"
+            >
+              Reabrir revisión</button
+            >}} @if(parent&&key!=='listings'&&session.has(entry.remove)){<button
+              class="danger"
+              (click)="run(row,{type:'delete'},'Eliminar definitivamente')"
+            >
+              Eliminar</button
+            >}
+          </fieldset>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }@else{
+  <p class="empty">No hay registros para mostrar.</p>
+  }
+  <nav aria-label="Paginación" class="row pager">
+    <button [disabled]="!result.pagination.hasPreviousPage" (click)="go(result.pagination.page-1)">
+      Anterior
+    </button>
+    {{result.pagination.page}} / {{result.pagination.totalPages||1}}
+    <button [disabled]="!result.pagination.hasNextPage" (click)="go(result.pagination.page+1)">
+      Siguiente
+    </button>
+  </nav>
+</div>
+} @if(editing()!==undefined){<lsg-editor
+  [entry]="general()?products:entry"
+  [parent]="parent"
+  [initial]="editing()??null"
+  [universal]="!general()&&key==='compatibilities'&&product()?.compatibilityType==='UNIVERSAL'"
+  (closed)="close()"
+  (saved)="saved($event)"
+/>} }@else{
+<p role="alert">Ya no tienes acceso a este módulo.</p>
+}

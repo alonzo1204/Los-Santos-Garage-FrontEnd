@@ -1,0 +1,110 @@
+.toolbar {
+  align-items: end;
+  margin-bottom: 1rem;
+}
+.toolbar label {
+  flex: 1;
+  max-width: 25rem;
+  min-width: min(100%, 14rem);
+}
+.toolbar .primary {
+  margin-left: auto;
+}
+.sheet {
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+}
+table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.86rem;
+}
+caption,
+.empty,
+.pager {
+  padding: 1rem;
+  text-align: left;
+}
+.pager {
+  justify-content: end;
+  border-top: 1px solid var(--line);
+}
+thead {
+  background: #e4e8ef;
+}
+td,
+th {
+  padding: 0.82rem;
+  vertical-align: middle;
+}
+td {
+  border-top: 1px solid var(--line);
+  max-width: 19rem;
+}
+img {
+  width: 8rem;
+  height: 6rem;
+  object-fit: contain;
+}
+.badge {
+  display: inline-block;
+  border-radius: 2rem;
+  background: var(--canvas);
+  padding: 0.22rem 0.58rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+.on {
+  color: var(--success);
+  background: var(--success-bg);
+}
+.danger {
+  color: var(--danger);
+}
+fieldset {
+  min-width: 0;
+}
+nav a {
+  padding: 0.65rem;
+}
+nav [aria-current] {
+  background: var(--info-bg);
+  border-radius: 0.4rem;
+}
+@media (max-width: 76rem) {
+  thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    overflow: hidden;
+  }
+  table,
+  tbody,
+  tr,
+  td,
+  caption {
+    display: block;
+  }
+  td {
+    max-width: none;
+    padding: 0.35rem 0.9rem;
+    border: none;
+  }
+  td:before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  tr {
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.overview {
+  margin-block: 0.75rem;
+}

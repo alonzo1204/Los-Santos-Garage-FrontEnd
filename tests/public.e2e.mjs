@@ -88,8 +88,17 @@ test('Portada SSR, accesibilidad, tamaños y separación de áreas', async ({ pa
   expect([...requests].some((url) => url.endsWith('.webp'))).toBe(true);
   expect([...requests].some((url) => url.endsWith('.png'))).toBe(false);
   const initial = new Set(requests);
+  expect([...initial].some((url) => url.includes('/api/v1/'))).toBe(false);
+  for (const url of initial)
+    if (url.endsWith('.js'))
+      expect(await (await page.request.get(url)).text()).not.toMatch(
+        /X-LSG-Client|catalog.html|mot[o]rcycles.manage|Acceso privado|Ficha del producto/i,
+      );
+  await page.route('**/api/v1/auth/refresh', (r) =>
+    r.fulfill({ status: 401, json: { success: false } }),
+  );
   await page.goto(server.url + '/admin');
-  await expect(page.getByRole('heading')).toHaveText('Administración no disponible');
+  await expect(page.getByRole('heading')).toHaveText('Iniciar sesión');
   expect([...requests].some((url) => url.endsWith('.js') && !initial.has(url))).toBe(true);
   await expect(page.getByRole('banner')).toHaveCount(0);
   expect(errors).toEqual([]);

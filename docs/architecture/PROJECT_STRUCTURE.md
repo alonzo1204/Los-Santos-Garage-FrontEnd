@@ -1,6 +1,6 @@
 # Estructura del frontend
 
-En F04.1 el arranque permanece en src/main.ts, main.server.ts y server.ts. app.ts conserva el outlet raíz. app.routes.ts separa Public y Admin y preview.routes.dev.ts habilita la demostración solo en desarrollo. public/brand y public/art en la raíz del repositorio contienen los recursos estáticos.
+En F04.2–F07 el arranque permanece en src/main.ts, main.server.ts y server.ts. app.ts conserva el outlet raíz. app.routes.ts separa Public y Admin y preview.routes.dev.ts habilita la demostración solo en desarrollo. public/brand y public/art en la raíz del repositorio contienen los recursos estáticos.
 
 Mapa de crecimiento, crear carpetas únicamente con su primer consumidor.
 
@@ -11,8 +11,8 @@ src/
     app.routes.ts
     core/
       server-routes.ts
-      config/
-      http/
+      api/config.ts
+      auth/
     shared/
       ui/
       util/
@@ -38,15 +38,21 @@ src/
         workshop/
     admin/
       admin.routes.ts
+      navigation.ts
       layout/
-      auth/
-      features/
-        motorcycles/
-        products/
-        content/
+      login/
+      dashboard/
+      catalog/
+        api.ts
+        fields.ts
+        filters.ts
+        picker.ts
+        catalog.ts
+        editor.ts
   styles/
     tokens.css
 tests/
+  admin.e2e.mjs
   navigation.e2e.mjs
   public.e2e.mjs
   showcase.e2e.mjs
@@ -58,3 +64,5 @@ docs/
 - Cada área depende de core y shared. Evitar dependencias entre áreas y entre detalles internos de funcionalidades. Compartir una capacidad de dominio explícita solo ante reutilización comprobada.
 - pages coordina navegación y estado. ui recibe modelos y emite eventos. data-access contiene cliente, DTO y mapeos. models define tipos de dominio si aportan semántica. Mantener contratos generados separados del código manual.
 - Colocar pruebas *.spec.ts junto a su unidad. Ejemplo de nombres futuros en catálogo, catalog-page.ts y catalog-api.ts. Revisar ciclos e importaciones privadas en cada PR.
+
+El catálogo administrativo agrupa motocicletas y productos en un único módulo de carga diferida. navigation.ts registra destinos y permisos. Los formularios tipados consumen una lista explícita de campos de cada recurso. La tabla, los filtros y los selectores reutilizan el mismo cliente HTTP privado. Los componentes públicos no importan ese cliente. El selector separa la selección jerárquica de las opciones paginadas. Para llevarlo a Public habrá que adaptar su fuente y permisos a los contratos públicos.

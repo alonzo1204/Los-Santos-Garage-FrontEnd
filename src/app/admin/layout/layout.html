@@ -1,0 +1,83 @@
+@if(session.user();as user){
+<ng-template #navigation>
+  <div class="signature">
+    <img src="/brand/lsg-logo-96.webp" width="40" height="49" alt="LSG" /><strong
+      >Los Santos Garage</strong
+    >
+  </div>
+  <nav aria-label="Administración">
+    @if(session.has('dashboard.read')){
+    <h2>General</h2>
+    <a
+      routerLink="/admin/dashboard"
+      routerLinkActive="here"
+      ariaCurrentWhenActive="page"
+      title="Dashboard"
+      ><svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+      ><span>Dashboard</span></a
+    >} @for(group of groups;track group.name){
+    @if(session.has(group.items[0].read)||group.name==='Productos'&&(session.has('categories.read')||session.has('listings.read'))){
+    <h2>{{group.name}}</h2>
+    @for(item of group.items;track item.key){@if(session.has(item.read)){
+    <a
+      [routerLink]="'/admin/'+item.path"
+      routerLinkActive="here"
+      ariaCurrentWhenActive="page"
+      [title]="item.title"
+      ><svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="icons[item.key]" /></svg
+      ><span>{{item.title}}</span></a
+    >
+    }}}}
+  </nav></ng-template
+>
+<a href="#workspace" class="jump">Saltar al contenido</a>
+<div class="shell" [class.narrow]="compact()">
+  <aside>
+    <ng-container [ngTemplateOutlet]="navigation" /><button
+      type="button"
+      (click)="compact.set(!compact())"
+      [attr.aria-expanded]="!compact()"
+      [attr.aria-label]="compact()?'Expandir menú':'Contraer menú'"
+    >
+      {{compact()?'»':'« Contraer menú'}}
+    </button>
+  </aside>
+  <dialog
+    #drawer
+    class="drawer"
+    aria-label="Menú administrativo"
+    (click)="drawer.close()"
+    (keydown.escape)="drawer.close()"
+    tabindex="-1"
+  >
+    <button type="button" (click)="drawer.close()">Cerrar menú ×</button
+    ><ng-container [ngTemplateOutlet]="navigation" />
+  </dialog>
+  <div class="work">
+    <header>
+      <button class="mobile" (click)="drawer.showModal()" aria-label="Abrir menú">☰</button>
+      <nav aria-label="Ruta">
+        <a routerLink="/admin">Admin</a> / @if(section()){ {{section()}} / }{{label()}}
+      </nav>
+      <details tabindex="-1" #userMenu (keydown.escape)="userMenu.open=false">
+        <summary>{{user.firstName}} ▾</summary>
+        <div>
+          <strong>{{user.firstName}} {{user.lastName}}</strong>
+          <p>{{user.role.name}}</p>
+          <button (click)="signOut()">Cerrar sesión</button>
+        </div>
+      </details>
+    </header>
+    @if(router.currentNavigation()){<progress aria-label="Navegando"></progress>}
+    <main id="workspace" tabindex="-1">
+      <h1>{{label()}}</h1>
+      @if(error()){
+      <p role="alert">Falló la navegación. Vuelve a intentarlo.</p>
+      } <router-outlet />
+    </main>
+  </div>
+</div>
+}@else{
+<p role="status">Cerrando sesión…</p>
+}

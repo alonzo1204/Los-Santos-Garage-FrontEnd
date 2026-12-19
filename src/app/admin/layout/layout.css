@@ -1,0 +1,164 @@
+.desk {
+  display: block;
+  background: var(--canvas);
+  min-height: 100dvh;
+  font: normal 0.915rem/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.desk .shell {
+  display: flex;
+}
+.desk .work {
+  flex: 1;
+  min-width: 0;
+}
+.desk aside,
+.desk .drawer {
+  background: #141c29;
+  color: #f3f5fc;
+  height: 100dvh;
+  overflow: auto;
+  padding: 1rem;
+  width: 17rem;
+  max-height: none;
+}
+.desk aside {
+  display: none;
+  position: sticky;
+  top: 0;
+}
+.desk .drawer {
+  margin: 0;
+}
+.desk dialog::backdrop {
+  background: #08121db3;
+}
+.desk .signature {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font: 700 1.28rem var(--font-display);
+  text-transform: uppercase;
+}
+.desk :is(aside, .drawer) h2 {
+  margin: 1.6rem 0.5rem 0.5rem;
+  color: #aab7cb;
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.desk :is(aside, .drawer) a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem;
+  border-radius: 0.5rem;
+  min-height: 44px;
+}
+
+.desk :is(aside, .drawer) a:hover {
+  background: #2a3648;
+}
+.desk a.here {
+  background: #334359;
+  box-shadow: inset 3px 0 #ff414b;
+}
+.desk :is(aside, .drawer) button {
+  margin-block: 1rem;
+  background: #283447;
+  color: white;
+  width: 100%;
+}
+.desk header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: white;
+  padding: 0.8rem 4%;
+  border-bottom: 1px solid var(--line);
+  min-height: 4.3rem;
+  font-size: 0.85rem;
+}
+.desk details {
+  margin-left: auto;
+  position: relative;
+}
+.desk summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 0.65rem;
+}
+.desk details div {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  background: white;
+  width: min(15rem, 80vw);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 40px #0002;
+  border-radius: 0.6rem;
+}
+.desk details p {
+  margin: 0.3rem 0 1rem;
+}
+.desk main {
+  padding: 2rem 4%;
+  max-width: 96rem;
+  margin: auto;
+}
+.desk .jump {
+  position: fixed;
+  left: -100vw;
+}
+.desk .jump:focus {
+  left: 0;
+  background: white;
+  padding: 1rem;
+  z-index: 10;
+}
+@media (min-width: 62rem) {
+  .desk aside {
+    display: block;
+  }
+  .desk .mobile {
+    display: none;
+  }
+  .desk .narrow aside {
+    width: 5rem;
+  }
+  .desk .narrow aside :is(span, strong, h2) {
+    display: none;
+  }
+  .desk .narrow nav {
+    margin-top: 1rem;
+  }
+}
+
+.desk :is(aside, .drawer) nav a {
+  color: #f3f5fc;
+  text-decoration: none;
+}
+.desk :is(aside, .drawer) svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.desk .drawer {
+  background: #141c29;
+  color: #f3f5fc;
+  margin: 0;
+  max-width: 90%;
+  border-radius: 0;
+  width: 18rem;
+  max-height: 100dvh;
+}
+.desk :is(aside, .drawer) a:focus-visible {
+  outline-color: #9cd3ff;
+}

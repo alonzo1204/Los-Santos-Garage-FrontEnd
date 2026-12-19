@@ -14,3 +14,7 @@
 - Modelar estados idle, loading, success, empty y error. Diferenciar filtro sin resultados de fallo de red. Conservar filtros al reintentar y anunciar cambios accesibles.
 - Normalizar status, código, errores de campo y referencia de correlación si existen. Para 400/422 mostrar validación, 404 ausencia, 409 conflicto con relectura y 429 respetar Retry-After si está presente. Limitar reintentos de lecturas transitorias con espera incremental. No repetir mutaciones de resultado incierto. [401 y 403](../architecture/SECURITY_STRATEGY.md).
 - En SSR transferir solo lecturas públicas seguras por solicitud. Verificar equivalencia de claves entre servidor y navegador, límites de espera y estado de error real si falla la fuente.
+
+## Implementación administrativa
+
+Ver [matriz vigente](ADMIN_MATRIX.md) y [ejecución local](../../README.md). El cliente usa el mismo origen, prefijo configurable y proxy opcional en desarrollo. La restauración de sesión comparte la renovación. CatalogApi limita las rutas a recursos conocidos y UUID. Los filtros por URL se limitan a campos admitidos, con debounce, paginación y cancelación mediante switchMap. Los montos se transmiten como cadenas. Formularios y estados se guardan por operación. Las confirmaciones se muestran separadas de un posible fallo de relectura. Tras una caída de conexión comprobar el estado persistido antes de repetir una escritura. No se cachean datos administrativos en SSR.
