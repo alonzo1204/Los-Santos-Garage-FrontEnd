@@ -1,3 +1,13 @@
+# F04.1 · Revisión
+
+Validar visualmente la portada y menú, lector de pantalla, zoom nativo y otros navegadores. Capturas locales ignoradas por Git en .angular/review con anchos 320, 375 y 1440. Confirmar cierre visual de F03 y futura CI de F04.1. No confundir la CI de base con esta entrega.
+
+F04.2 propuesta tras aprobación: shell Admin CSR, sidebar accesible, topbar, breadcrumbs y contenido adaptable. Mantener separación de recursos y reservar identidad y permisos para el contrato de autenticación. Los destinos comerciales y grupos adicionales de pie dependen de funcionalidades y datos posteriores.
+
+---
+
+## Historial
+
 # F03.2 · Revisión de cierre
 
 Confirmar diseño del emblema y controles en ambos temas. Probar lector de pantalla, foco, anuncios, zoom nativo y navegadores adicionales. Esperar CI de la revisión F03.2 y aprobación del propietario. Favicon pendiente de variante oficial. Reservar número para un control tipado propio cuando haga falta. No avanzar a F04 sin aprobación.

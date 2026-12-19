@@ -1,3 +1,23 @@
+# F04.1 · Windows local · 18-12-2026
+
+| Comando | Resultado |
+|---|---|
+| npm ci --engine-strict y npm ls | 503 paquetes añadidos, 510 auditados, 0 vulnerabilidades reportadas, 31 dependencias directas. Persiste aviso de dts-resolver |
+| npm run lint y npm run format:check | Aprobados |
+| npm test -- --watch=false | 19/19 en 4 archivos. Nuevas pruebas de composición, navegación, Escape y separación |
+| npm run build | 279,57 kB iniciales (+21,38), 76,83 kB estimados (+5,67), CSS 9,92 kB (+0,09). Principal 269,64 kB. Public routes 11,03 kB y Home 3,50 kB diferidos. Presupuestos sin cambios |
+| npm run test:smoke | 5/5 con SSR, Admin CSR sin caché ni indexación, 404, validación de hosts y arranque |
+| npm run test:e2e | 6/6 Chromium. Hidratación, foco, teclado, menú y navegación, título, rutas, WebP, formularios y showcase. axe-core sin infracciones en las reglas evaluadas del menú abierto a 320 y escritorio a 1440. Sin NG0913. Texto 100 y 200 % en 320, 375, 768, 1024 y 1440 sin desbordamiento horizontal de página |
+| git diff --check y git status | Sin errores de espacios. Cambios locales sin commit y avisos de conversión LF/CRLF |
+
+La primera suite detectó una referencia al componente Button en vez del elemento nativo al devolver foco. Se solicitó ElementRef explícitamente. El título inclinado excedía su caja interna sin ensanchar la página y se reservó margen. La caché Vite compartida generó EPERM y HTTP 504 en desarrollo. Se aisló la preoptimización de Playwright y se repitieron los controles. Servidores restaurados y verificados en localhost:4200 y 49327, el segundo sin prebundle. Advertencia de colores del runner.
+
+En producción local la raíz solicitó JS principal, public-routes y home-page, sin los dos chunks de Admin. /admin cargó sus dos chunks separados. Se verificaron siete URL planificadas con respuesta 404. El showcase devuelve 404 en producción. Recursos aparte del inicial: ilustración de 6479 bytes, logo de 10 764 bytes en la visita medida y fuentes de 70 812 bytes. PNG original intacto. Las capturas no están en dist. Sin certificación WCAG ni ejecución remota F04.1.
+
+---
+
+## Historial
+
 # F03.2 · Windows local · 18-12-2026
 
 Se detuvo ng serve para liberar esbuild y se restauró en localhost:4200 con HTTP 200 en /design-system. El hash SHA-256 del PNG antes y después fue 3E753924140CB9399E3D06CFA47ECB48D1665054AB92CDF0F8A354009329D721. [Comparación WebP](../design-system/BRAND_GUIDELINES.md).

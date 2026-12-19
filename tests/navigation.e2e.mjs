@@ -36,7 +36,7 @@ test('Hidratación pública, acceso administrativo y 404', async ({ page }) => {
     observer.observe(document, { childList: true, subtree: true });
   });
   const home = await page.goto(server.url);
-  expect(await home.text()).toContain('<h1>Los Santos Garage</h1>');
+  expect(await home.text()).toMatch(/<h1[^>]*>Los Santos <span[^>]*>Garage<\/span><\/h1>/);
   await expect(page.locator('app-root')).toHaveAttribute('ng-version', /^22\./);
   await expect(page.locator('app-root')).not.toHaveAttribute('ngh', /.*/);
   await expect(page.getByRole('heading')).toHaveText('Los Santos Garage');

@@ -20,3 +20,9 @@ Presupuestos de Angular CLI para initial de 500 kB aviso y 750 kB error, anyComp
 ## F03.1
 
 Vitest añade siete pruebas de componentes. Playwright inicia una aplicación de desarrollo temporal en 127.0.0.1:4281 y conserva SSR compilado en loopback efímero. Verifica identidad binaria del logo, 404 de la demostración en producción, fuentes locales, controles, contraste, teclado, reducción de movimiento, temas y dimensiones. [Guía](../design-system/COMPONENT_GUIDELINES.md).
+
+## F04.1 · Layout y rutas
+
+Vitest usa RouterTestingHarness para composición, destinos activos, Escape y separación de áreas. El smoke de Node comprueba la nueva estructura del encabezado h1 en el HTML. Playwright usa el build SSR para el portal, mantiene la prueba de identidad del nodo hidratado y abre el showcase en desarrollo separado. El servidor de pruebas desactiva la preoptimización de Vite para evitar conflictos de caché con otros ng serve.
+
+Comprobar 320, 375, 768, 1024 y 1440 px y texto al 200 %. axe-core se ejecuta en el menú móvil abierto y escritorio. Recorrer Tab, Enter, Espacio y Escape desde una URL inexistente. Verificar título, foco, enlaces, recursos y carga diferida. La ampliación CSS no sustituye zoom nativo ni revisión con lector de pantalla. Guardar capturas locales fuera de public y dist.

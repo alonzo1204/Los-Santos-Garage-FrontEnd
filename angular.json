@@ -19,6 +19,7 @@
             "tsConfig": "tsconfig.app.json",
             "styles": ["src/styles.css"],
             "assets": [
+              { "glob": "motorcycle.svg", "input": "public/art", "output": "art" },
               { "glob": "lsg-logo-original.png", "input": "public/brand", "output": "brand" },
               { "glob": "lsg-logo-*.webp", "input": "public/brand", "output": "brand" },
               {

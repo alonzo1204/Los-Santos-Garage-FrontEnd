@@ -54,7 +54,7 @@ function request(path, host) {
 test('Inicio SSR', async () => {
   const { status, html } = await request('/');
   assert.equal(status, 200);
-  assert.match(html, /<h1>Los Santos Garage<\/h1>/);
+  assert.match(html, /<h1[^>]*>Los Santos <span[^>]*>Garage<\/span><\/h1>/);
 });
 test('Admin CSR sin contenido ni caché', async () => {
   const { status, headers, html } = await request('/admin');

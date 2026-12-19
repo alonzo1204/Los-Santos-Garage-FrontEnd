@@ -21,7 +21,7 @@ import { SkeletonComponent } from '../shared/ui/skeleton';
   ],
   templateUrl: './showcase.html',
   styleUrl: './showcase.css',
-  host: { '[attr.data-theme]': 'theme()' },
+  host: { role: 'main', '[attr.data-theme]': 'theme()' },
 })
 export class Showcase {
   readonly theme = signal<'public' | 'admin'>('public');

@@ -1,18 +1,22 @@
-# Propuesta para F04 · Sin implementar
+# Layout público · F04.1
 
-## Composición
+## Composición implementada
 
-App mantiene el outlet raíz. Declarar primero /admin y después el árbol público, con loadChildren por área y loadComponent para páginas. Cada layout posee su navegación y un outlet. Evitar importaciones de Admin desde Public, compartir solo primitivas y mantener separados los proveedores. Conservar el 404 público con estado HTTP real, SSR e hidratación. Admin seguirá en CSR con no-store y noindex. Las futuras rutas protegidas requerirán autorización del servidor.
+App expone un router-outlet raíz. La ruta de desarrollo /design-system, habilitada mediante reemplazo de archivo, se evalúa antes de /admin y de la ruta vacía. loadChildren carga cada área independientemente. PublicLayout contiene el enlace de salto, PublicHeader con MobileNavigation, una sola región main con el outlet hijo y PublicFooter. El marcador administrativo define su propia región principal y el showcase usa role main. El layout público no importa Admin.
 
-## F04.1 · Public Layout
+La raíz y el fallback público usan SSR, hidratación y loadComponent con título por página. El fallback devuelve HTTP 404. Admin conserva CSR, no-store y noindex. Sus subrutas no implementadas vuelven al marcador /admin. El showcase devuelve 404 en producción. No se precargan las rutas administrativas.
 
-Empezar por el enlace de salto, header, logo WebP con nombre accesible, navegación principal y footer. Una sola región main, reutilizando o trasladando la actual sin anidarla. El enlace de marca lleva al inicio. Reservar anchura y altura para evitar saltos. Mantener visibles las acciones más importantes sin duplicar controles enfocables a distintas resoluciones.
+## Navegación y accesibilidad
 
-Planificar espacios para buscador de productos con etiqueta, selector de motocicleta con estado textual, acceso a cotización y WhatsApp. Activar solo destinos reales en sus fases y con datos confirmados. El destino comercial se obtendrá de configuración validada. No introducir enlaces ficticios ni controles sin acción.
+src/app/public/navigation.ts distingue destinos live y planned. Solo / está activo. /catalogo, /servicios, /proyectos, /nosotros, /blog, /contacto y /cotizacion carecen de páginas y devuelven 404. Activar cada entrada cuando exista un destino verificado y probar URL directa, título, retorno, foco y estado de enlace. No crear elementos vacíos para simular regiones.
 
-Menú móvil mediante botón con aria-expanded y aria-controls. Cerrar con Escape y tras navegar. Restituir foco al disparador al cancelar. Si el menú es modal, aislar el fondo y contener el foco. Usar enlaces con aria-current para la navegación. Tras cambiar de página, actualizar título y foco. Resolver la adaptación por CSS con DOM coherente entre SSR y cliente.
+El encabezado y el pie reutilizan los destinos activos con RouterLink, RouterLinkActive exacto y aria-current. El salto enfoca main con tabindex negativo. Tras navegación interna se enfoca main después del render, sin robar foco al entrar directamente. El límite md separa navegación de escritorio y móvil por CSS. El desplegable no modal usa botón nativo, aria-expanded, aria-controls y hidden. Escape devuelve foco al botón, la navegación lo cierra y Tab puede abandonarlo. No hay animaciones obligatorias ni bloqueo de foco.
 
-## Admin Layout posterior
+## Crecimiento previsto
+
+La portada usa una ilustración vectorial original y el emblema WebP con dimensiones reservadas. El contenido definitivo se planifica para F11. Reservar una futura fila de herramientas para búsqueda y selector, y acciones de cotización y WhatsApp solo al estar disponibles sus módulos y destino oficial. En el pie añadir grupos de servicios, contacto, ubicación, horarios, redes y legales únicamente con datos confirmados desde configuración o CMS.
+
+## F04.2 · Admin Layout propuesto
 
 Sidebar oscura con grupos de enlaces, topbar con acceso a navegación e identidad del usuario cuando haya sesión verificada. Breadcrumbs en nav etiquetado con elemento actual y área clara para formularios, filtros y tablas. Diferenciar activo, expandido, foco, carga, error y acceso denegado. El menú colapsable conserva los nombres accesibles y pasa a panel móvil con cierre por teclado. No renderizar identidades o permisos en HTML público ni precargar datos administrativos.
 

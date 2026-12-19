@@ -1,6 +1,6 @@
-# Estructura propuesta
+# Estructura del frontend
 
-F02.1 contiene main.ts, main.server.ts, server.ts, app.ts, app.config.ts, app.routes.ts y app.spec.ts. Las áreas iniciales contienen public/home-page.ts, admin/admin-page.ts, shared/not-found-page.ts y core/server-routes.ts.
+En F04.1 el arranque permanece en src/main.ts, main.server.ts y server.ts. app.ts conserva el outlet raíz. app.routes.ts separa Public y Admin y preview.routes.dev.ts habilita la demostración solo en desarrollo. public/brand y public/art en la raíz del repositorio contienen los recursos estáticos.
 
 Mapa de crecimiento, crear carpetas únicamente con su primer consumidor.
 
@@ -18,7 +18,16 @@ src/
       util/
     public/
       public.routes.ts
+      navigation.ts
+      public-layout.spec.ts
+      pages/
+        home/
+        not-found/
       layout/
+        public-layout/
+        header/
+        mobile-navigation/
+        footer/
       features/
         catalog/
           pages/
@@ -37,9 +46,11 @@ src/
         content/
   styles/
     tokens.css
-e2e/
-  public/
-  admin/
+tests/
+  navigation.e2e.mjs
+  public.e2e.mjs
+  showcase.e2e.mjs
+  smoke.test.mjs
 docs/
 ```
 

@@ -46,10 +46,6 @@
   :disabled {
     cursor: not-allowed;
   }
-  app-root > main > router-outlet + * {
-    display: block;
-    padding: 1rem;
-  }
 }
 @layer utilities {
   [data-tone='success'] {

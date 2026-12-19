@@ -1,3 +1,13 @@
+# F04.1 · Navegación pública
+
+Áreas diferidas con loadChildren, páginas con loadComponent, outlet raíz y outlet público. Se trasladaron inicio y 404 a public/pages. PublicLayout reúne enlace de salto, cabecera, menú móvil no modal, contenido y pie. Solo Inicio está activo. Se mantiene el marcador Admin independiente y el showcase de desarrollo.
+
+Portada provisional con Barlow Condensed, Inter, Badge, botón nativo del sistema, WebP sin cambios e ilustración original public/art/motorcycle.svg. Sin fotografías externas ni datos ficticios. Actualizados README, tres guías de arquitectura, pruebas y configuración Playwright. No se modificaron dependencias, backend o historial Git. No hubo despliegue.
+
+---
+
+## Historial
+
 # F03.2 · Recursos y formularios
 
 Se generaron tres WebP desde el PNG intacto con Sharp temporal y se añadió su publicación en angular.json. Forms 22.3.4 para Input mediante ControlValueAccessor y estado de carga en Button. Demostración reactiva local y comparación del emblema sobre dos fondos. Pruebas de integración y axe-core 4.14.1 en desarrollo. Actualizados README, stack, cuatro guías de diseño y [arquitectura futura](../architecture/LAYOUT_ARCHITECTURE.md). Sin backend, funciones comerciales, commit, push ni despliegue.
