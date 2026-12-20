@@ -2,6 +2,7 @@ import { Seo } from '../../seo';
 import { Mini } from '../../quotation/mini';
 import { Quote } from '../../quote';
 import {
+  isDevMode,
   OnDestroy,
   Component,
   inject,
@@ -22,8 +23,22 @@ import { PublicFooter } from '../footer/footer';
       >Saltar al contenido</a
     >
     <lsg-public-header />
+    @if (dev) {
+      <p class="demo">
+        Desarrollo · En publicaciones DEMO, precios, disponibilidad y fotos son simulados.
+      </p>
+    }
     <main tabindex="-1" id="contenido" #content><router-outlet /></main>
     <lsg-public-footer />
+    @if (quote.general && !quote.mini() && home) {
+      <a
+        class="float"
+        [href]="quote.general"
+        rel="noreferrer"
+        aria-label="WhatsApp de Los Santos Garage"
+        >WhatsApp ↗</a
+      >
+    }
     @if (quote.mini()) {
       <lsg-mini />
     }`,
@@ -33,6 +48,30 @@ import { PublicFooter } from '../footer/footer';
       flex-direction: column;
       min-height: 100svh;
       --page-width: min(92%, 86rem);
+    }
+    .demo {
+      padding: 0.5rem;
+      text-align: center;
+      color: white;
+      background: var(--color-graphite);
+      font-size: 0.8rem;
+    }
+    .float {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.8rem;
+      background: var(--color-graphite);
+      color: white;
+      border-left: 4px solid var(--primary);
+    }
+    @media (max-width: 60rem) {
+      .float {
+        display: none;
+      }
+    }
+    body:has(dialog[open]) .float {
+      display: none;
     }
     main {
       display: grid;
@@ -61,6 +100,11 @@ import { PublicFooter } from '../footer/footer';
 export class PublicLayout implements OnDestroy {
   private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
   readonly quote = inject(Quote);
+  readonly dev = isDevMode();
+  get home() {
+    return this.router.url === '/';
+  }
+  private router = inject(Router);
   private seo = inject(Seo);
   ngOnDestroy() {
     this.seo.clear();

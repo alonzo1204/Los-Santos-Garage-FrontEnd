@@ -108,3 +108,17 @@ nav [aria-current] {
 .overview {
   margin-block: 0.75rem;
 }
+dialog {
+  width: min(92vw, 48rem);
+  margin: auto;
+  padding: 1rem;
+}
+dialog::backdrop {
+  background: #000a;
+}
+dialog img.zoom {
+  width: 100%;
+  height: auto;
+  max-height: 70dvh;
+  object-fit: contain;
+}

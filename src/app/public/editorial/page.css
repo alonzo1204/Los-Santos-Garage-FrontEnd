@@ -1,0 +1,81 @@
+.crumb {
+  font-size: 0.875rem;
+  margin-bottom: 1.6rem;
+}
+.mast,
+.columns {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1.3rem, 5vw, 5rem);
+}
+.mast {
+  background: var(--color-carbon, #0d0d0d);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 5px solid var(--primary);
+}
+.mast:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52%;
+  width: 2%;
+  transform: skew(-20deg);
+  background: var(--primary);
+  border-left: 6px solid #111;
+  box-shadow: -4px 0 var(--primary);
+}
+.mast[data-page='proyectos'] {
+  background: var(--primary);
+}
+.mast[data-page='proyectos']:after {
+  background: white;
+  box-shadow: -4px 0 white;
+}
+.mast[data-page='blog'] {
+  background: var(--color-graphite);
+}
+.mast div p {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 650;
+  font-size: 0.8rem;
+}
+.mast > p {
+  max-width: 34ch;
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+}
+h1 {
+  font: 700 clamp(2.4rem, 7vw, 7rem)/1 var(--font-display);
+  text-transform: uppercase;
+}
+h2 {
+  margin: 0.5rem 0;
+}
+.columns {
+  background: var(--canvas);
+  align-items: start;
+}
+.columns a {
+  display: flex;
+  width: fit-content;
+  margin-top: 1rem;
+  min-height: 44px;
+  align-items: center;
+}
+@media (max-width: 60rem) {
+  .columns,
+  .mast {
+    grid-template-columns: 1fr;
+  }
+  .mast:after {
+    display: none;
+  }
+  .mast {
+    border-left: 6px solid var(--primary);
+  }
+}

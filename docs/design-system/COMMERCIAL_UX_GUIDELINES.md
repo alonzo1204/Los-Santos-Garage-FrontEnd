@@ -20,3 +20,7 @@ Solicitar fotografías con autorización de fachada e interior sin personas iden
 ## Control de calidad
 
 Revisar 320, 375, 390, 768, 1024, 1440 y 1920 px, zoom de texto, teclado y axe. Las capturas locales de Playwright con prefijo store-qa son evidencia de pruebas. La validación automática no certifica accesibilidad completa.
+
+## Páginas comerciales
+
+Ofrecer catálogo y servicios desde el primer plano y selección de moto a continuación. Limitar categorías visibles en inicio y conservar todos los filtros en tienda. Sin contenido publicado ofrecer contacto o catálogo. Sin teléfono válido no abrir WhatsApp. El usuario revisa el mensaje antes de enviarlo. No almacenar consultas. Usar [LSG Signature](LSG_SIGNATURE.md).

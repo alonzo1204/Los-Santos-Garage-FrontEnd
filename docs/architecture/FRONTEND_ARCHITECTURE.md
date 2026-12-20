@@ -34,3 +34,9 @@ El Router separa las rutas comerciales y el panel privado con carga diferida. El
 StoreApi y Quote se proveen en el árbol público, sin interceptor privado. Las rutas /, /catalogo y /catalogo/:slug usan SSR. La página /cotizacion se marca noindex. El servidor usa un origen de API controlado por configuración y entrega por TransferState lecturas públicas o códigos de error para evitar diferencias al hidratar. No se reenvían cabeceras de sesión. La navegación posterior consulta el prefijo de mismo origen.
 
 Seo gestiona título, descripción, Open Graph y canonical condicional, limpia las etiquetas al salir y emite Product y Offer solo con datos suficientes. Los enlaces filtrados llevan noindex. Se difieren LocalBusiness y Organization hasta confirmar información comercial. Hay migas visibles y se difiere BreadcrumbList hasta disponer de origen definitivo. Los detalles ausentes usan 404, los fallos de servicio devuelven 503 en ficha. El estado de filtros vive en la URL. Ver [cotización](QUOTATION_ARCHITECTURE.md).
+
+## Renderizado comercial
+
+Servicios, proyectos, blog, contacto y nosotros usan SSR diferido por ruta con hidratación. Las tres familias editoriales resuelven únicamente slugs publicados y devuelven 404 para ausencias. Admin y el laboratorio de desarrollo permanecen en CSR. Ver [CMS](CMS_ARCHITECTURE.md) y [media](MEDIA_ARCHITECTURE.md).
+
+Seo reemplaza metadatos al navegar, escapa JSON-LD e incluye Organization, Product y Offer según los datos. Los esquemas de artículo, servicio y proyecto requieren publicación. BreadcrumbList y canonical necesitan origen confirmado. Posponer LocalBusiness hasta verificar ubicación. El servidor compilado bloquea rastreo e indexación locales por robots.txt y X-Robots-Tag. Revisar ambos al definir entorno público. No hay sitemap sin dominio y fuente de publicaciones.

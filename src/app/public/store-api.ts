@@ -1,3 +1,24 @@
+import { mediaUrl } from '../core/media';
+import { isDevMode } from '@angular/core';
+import type { Photo } from './models';
+export function publicProduct(p: Card & { status?: string }, dev = isDevMode()) {
+  return (
+    (!p.status || p.status === 'PUBLISHED') &&
+    (dev ||
+      (!/^lsg-demo-/i.test(p.slug) && !/^LSG-DEMO-/i.test(p.sku) && !/^\[DEMO\]/i.test(p.title)))
+  );
+}
+function cleanProduct(p: Detail, base: string) {
+  function photo(i: Photo) {
+    const url = mediaUrl(i.url, base);
+    return url ? [{ url, altText: i.altText }] : [];
+  }
+  return {
+    ...p,
+    image: p.image ? (photo(p.image)[0] ?? null) : null,
+    ...(p.images ? { images: p.images.flatMap(photo) } : {}),
+  };
+}
 import {
   inject,
   Injectable,
@@ -35,6 +56,7 @@ export function errorText(e: HttpErrorResponse) {
 }
 @Injectable()
 export class StoreApi {
+  private prefix = inject(API_BASE);
   private http = inject(HttpClient);
   private transfer = inject(TransferState);
   private server = isPlatformServer(inject(PLATFORM_ID));
@@ -68,6 +90,22 @@ export class StoreApi {
             !('data' in r)
           )
             throw new HttpErrorResponse({ status: 502 });
+          if (
+            path.startsWith('products') &&
+            !['products/brands', 'products/categories'].includes(path) &&
+            !/^products\/[^/]+\/compatibilities$/.test(path)
+          ) {
+            if (Array.isArray(r.data)) {
+              const data = (r.data as Detail[])
+                .filter((p) => publicProduct(p))
+                .map((p) => cleanProduct(p, this.prefix));
+              if (data.length !== r.data.length) throw new HttpErrorResponse({ status: 502 });
+              return { ...r, data } as T;
+            }
+            const product = r.data as Detail;
+            if (!publicProduct(product)) throw new HttpErrorResponse({ status: 404 });
+            return { ...r, data: cleanProduct(product, this.prefix) } as T;
+          }
           return r as T;
         }),
         tap({

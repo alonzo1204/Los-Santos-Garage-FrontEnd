@@ -2,7 +2,7 @@
 
 Portal comercial de un taller de motocicletas multimarca y panel privado para gestionar su oferta. El recorrido principal va desde la selección de una moto hasta una consulta por WhatsApp.
 
-**Macroprompt 02 · Tienda, compatibilidad y cotización en revisión.** Usar Node 24.19.0 y npm 11.17.0. Desde la raíz detener ng serve antes de reinstalar, ejecutar `npm ci --engine-strict` y `npm start` para desarrollo en http://localhost:4200. En Windows se puede usar npm.cmd.
+**Macroprompt 03 · LSG Signature, portal editorial y medios en revisión.** Usar Node 24.19.0 y npm 11.17.0. Desde la raíz detener ng serve antes de reinstalar, ejecutar `npm ci --engine-strict` y `npm start` para desarrollo en http://localhost:4200. En Windows se puede usar npm.cmd.
 
 Ejecutar `npm run lint`, `npm run format:check`, `npm test -- --watch=false` y `npm run build`. Tras compilar, ejecutar `npm run test:smoke`. Instalar Chromium una vez por versión con `npm exec -- playwright install chromium --only-shell` y verificar con `npm run test:e2e`. Las pruebas usan puertos efímeros para SSR y 4281 para desarrollo y cierran sus servidores. Para revisión manual, `npm run serve:ssr` sirve el resultado en http://127.0.0.1:4000. Detener con Ctrl+C. Las pruebas contractuales funcionan sin datos reales. El portal requiere la API para mostrar inventario publicado.
 
@@ -13,6 +13,14 @@ Visita [Inicio](http://localhost:4200/), [Catálogo](http://localhost:4200/catal
 - npm start usa proxy.conf.json por defecto en desarrollo. SSR lee LSG_PUBLIC_API en el proceso del servidor, con valor local predeterminado http://127.0.0.1:3000/api/v1. El handler compilado incluye exclusivamente un puente GET público de mismo origen para productos, motocicletas y medios. No despliegues la configuración local sin revisar el host y el proxy.
 - Antes de compilar, el propietario puede configurar en src/index.html etiquetas meta con name igual a lsg-whatsapp para el número internacional autorizado, lsg-origin para el origen HTTPS definitivo sin barra final y lsg-quote-hours para la caducidad en horas. Sin número no se genera enlace de contacto y se conserva la copia manual. Sin dominio no se emite canonical.
 - Consulta la [matriz pública](docs/api-contracts/PUBLIC_MATRIX.md), [arquitectura de cotización](docs/architecture/QUOTATION_ARCHITECTURE.md) y [guía comercial](docs/design-system/COMMERCIAL_UX_GUIDELINES.md). Los datos de QA y las capturas locales no son inventario.
+
+## Experiencia comercial
+
+También están disponibles /servicios, /proyectos, /blog, /nosotros y /contacto. Sin contenido aprobado se omiten las fichas. Abrir [vista previa CMS](http://localhost:4200/cms-preview) con npm start para probar entradas y configuración en memoria. La versión compilada de producción excluye este editor y rechaza las publicaciones marcadas DEMO. El servidor local bloquea la indexación.
+
+Con la API de desarrollo autorizada en 3000 y el repositorio hermano, ejecutar `node tests/catalog-read.mjs` para comprobar la muestra de diciembre mediante GET. Para capturas y tiempos locales usar `node tests/local-catalog.mjs` con el puerto 4282 libre. Ver .angular/review/macro03. No ejecutar contra producción.
+
+Revisar [LSG Signature](docs/design-system/LSG_SIGNATURE.md), [material pendiente](docs/COMMERCIAL_CONTENT_REQUIREMENTS.md), [arquitectura CMS](docs/architecture/CMS_ARCHITECTURE.md) y [media administrada](docs/architecture/MEDIA_ARCHITECTURE.md). En Admin entrar por Productos → Ficha → Imágenes. Storage requiere activación externa.
 
 ## Administración local
 

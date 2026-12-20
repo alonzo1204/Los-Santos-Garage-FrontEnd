@@ -26,7 +26,7 @@ const permissions = [
 ];
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const capture = (page, name) =>
-  page.screenshot({ path: '.angular/review/' + name + '.png', fullPage: true });
+  page.screenshot({ path: '.angular/review/macro03/' + name + '.png', fullPage: true });
 async function mock(page, allowed = permissions, signed = true) {
   const state = {
     signed,
@@ -42,7 +42,7 @@ async function mock(page, allowed = permissions, signed = true) {
     const req = route.request(),
       path = new URL(req.url()).pathname.slice('/api/v1/'.length),
       method = req.method(),
-      body = req.postDataJSON() || {};
+      body = path.endsWith('/upload') ? req.postDataBuffer() : req.postDataJSON() || {};
     const ok = (data, extra = {}) =>
       route.fulfill({
         status: method === 'POST' && !path.startsWith('auth/') ? 201 : 200,
@@ -134,12 +134,28 @@ async function mock(page, allowed = permissions, signed = true) {
       });
     }
     state.writes.push({ path, method, body });
+    if (path.endsWith('/images/upload')) {
+      expect(new URL(req.url()).search).toBe('?ext=webp');
+      expect(req.headers()['content-type']).toBe('image/webp');
+      expect(body.toString('ascii', 0, 4)).toBe('RIFF');
+      if (state.unavailable) return fail(503, 'STORAGE_UNAVAILABLE');
+      const data = {
+        id,
+        storagePath: 'lsg-managed/' + id + '/' + id + '.webp',
+        url: '/api/v1/public/media/' + id + '.webp',
+        isActive: true,
+        isPrimary: false,
+      };
+      state.rows.set('admin/products/:product/images', data);
+      return ok(data);
+    }
     if (state.conflict) {
       state.conflict = false;
       return fail(409, 'Código duplicado');
     }
     if (method === 'DELETE') {
       state.rows.set(collection, null);
+      if (row.storagePath) return ok({ cleanupPending: true });
       return ok(null);
     }
     const data = { ...row, ...body, id };
@@ -397,4 +413,51 @@ test('La ficha conserva la separación entre información general y revisiones',
   await expect(page.locator('tbody')).toContainText('Pendiente');
   await expect(button(page, 'Verificar')).toHaveCount(0);
   await expect(button(page, 'Rechazar')).toHaveCount(0);
+});
+
+test('Media administrada · selección, 503, subida secundaria y limpieza', async ({ page }) => {
+  const state = await mock(page);
+  await page.route('**/public/media/**', (r) =>
+    r.fulfill({ path: 'public/brand/lsg-logo-96.webp' }),
+  );
+  await visit(page, 'productos/' + id + '/imagenes');
+  const input = page.locator('input[type=file]');
+  await input.setInputFiles('public/brand/lsg-logo-96.webp');
+  await expect(page.getByAltText('Vista previa local')).toBeVisible();
+  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 880 });
+    expect
+      .soft(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        String(width),
+      )
+      .toBe(true);
+  }
+  await page.setViewportSize({ width: 1440, height: 940 });
+  await capture(page, 'imagenes');
+  await audit(page);
+  state.unavailable = true;
+  await button(page, 'Subir imagen').click();
+  await expect(page.getByText(/Almacenamiento no disponible/)).toBeVisible();
+  state.unavailable = false;
+  await button(page, 'Subir imagen').click();
+  await button(page, 'Ampliar').click();
+  await expect(page.getByRole('dialog', { name: 'Vista previa de imagen' })).toBeVisible();
+  await button(page, 'Cerrar').click();
+  await button(page, 'Editar').click();
+  await expect(page.getByRole('dialog', { name: /Editar/ })).toBeVisible();
+  await expect(page.locator('#edit-url, #edit-storagePath')).toHaveCount(0);
+  await page.locator('#edit-altText').fill('Descripción QA');
+  await button(page, 'Guardar').click();
+  await expect(page.getByText('Descripción QA', { exact: true })).toBeVisible();
+  expect(state.writes.at(-1).body).toEqual({ altText: 'Descripción QA' });
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await button(page, 'Eliminar').click();
+  await expect(page.getByText(/Limpieza del archivo pendiente/)).toBeVisible();
+});
+test('Sin products.create no se puede cargar un archivo', async ({ page }) => {
+  await mock(page, ['products.read']);
+  await visit(page, 'productos/' + id + '/imagenes');
+  await expect(page.getByText('QA-01', { exact: false }).first()).toBeVisible();
+  await expect(page.locator('input[type=file]')).toHaveCount(0);
 });

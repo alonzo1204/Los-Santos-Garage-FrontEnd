@@ -16,7 +16,14 @@ app.use((req, res, next) => {
     res.sendStatus(400);
     return;
   }
+  res.set('X-Robots-Tag', 'noindex');
   next();
+});
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+});
+app.use('/api/v1/public/demo-images', (_req, res) => {
+  res.sendStatus(404);
 });
 // Keep browser reads on the same origin. Never forward cookies, bearer headers or redirects.
 app.get(
@@ -32,6 +39,13 @@ app.get(
       const mime = reply.headers.get('content-type')?.split(';')[0];
       if (mime !== 'application/json' && mime !== 'image/webp') throw Error();
       const body = Buffer.from(await reply.arrayBuffer());
+      if (
+        mime === 'application/json' &&
+        /"(sku|slug)"\s*:\s*"lsg-demo-/i.test(body.toString('utf8'))
+      ) {
+        res.status(404).json({ success: false });
+        return;
+      }
       res
         .status(reply.status)
         .set({

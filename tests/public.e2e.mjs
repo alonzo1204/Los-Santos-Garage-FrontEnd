@@ -90,7 +90,17 @@ test('Portada SSR, accesibilidad, tamaños y separación de áreas', async ({ pa
           .map((a) => a.getAttribute('href'))
           .every(
             (url) =>
-              ['/', '#contenido', '/catalogo', '/cotizacion'].includes(url) ||
+              [
+                '/',
+                '#contenido',
+                '/catalogo',
+                '/cotizacion',
+                '/servicios',
+                '/blog',
+                '/proyectos',
+                '/nosotros',
+                '/contacto',
+              ].includes(url) ||
               url.startsWith('/catalogo?') ||
               url.startsWith('/catalogo/') ||
               url.startsWith('https://wa.me/'),

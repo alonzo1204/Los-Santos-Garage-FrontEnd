@@ -1,3 +1,4 @@
+import { BUSINESS } from './commerce';
 import { DOCUMENT, inject, Injectable, signal, computed, afterNextRender } from '@angular/core';
 import { forkJoin, of, map, catchError, switchMap, Subject, mergeMap, from, toArray } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -72,7 +73,7 @@ export function price(p: Card) {
 export class Quote {
   readonly api = inject(StoreApi);
   private doc = inject(DOCUMENT);
-  readonly phone = this.doc.querySelector('meta[name=lsg-whatsapp]')?.getAttribute('content') ?? '';
+  readonly phone = inject(BUSINESS).phone;
   readonly general = whatsapp(
     this.phone,
     'Hola, Los Santos Garage. Quisiera asesoría para mi motocicleta.',

@@ -86,9 +86,7 @@ export interface Row extends Partial<Fields> {
   segment?: Row;
   parent?: Row;
 }
-export interface ImageTransport {
-  upload(file: File, signal: AbortSignal): Promise<Pick<Fields, 'url' | 'storagePath'>>;
-}
+
 const endpoints: Record<Resource, string> = {
   makes: 'motorcycles/brands',
   segments: 'motorcycles/segments',
@@ -154,6 +152,19 @@ export class CatalogApi {
         return r.data;
       }),
     );
+  }
+  upload(parent: string, file: File, ext: string) {
+    return this.http
+      .post<Result<Row>>(this.path('images', parent) + '/upload', file, {
+        params: { ext },
+        headers: { 'Content-Type': file.type },
+      })
+      .pipe(
+        map((r) => {
+          if (!r.success || !validId(r.data?.id)) throw Error();
+          return r.data;
+        }),
+      );
   }
   command(key: Resource, parent: string, id: string, op: Command) {
     const url = this.path(key, parent) + '/' + uuid(id);

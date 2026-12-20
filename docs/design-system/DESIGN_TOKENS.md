@@ -30,3 +30,7 @@ Se conserva Racing Red #D40101. Hover y active aplican brillo 90 % y 78 % sobre 
 ## Macroprompt 02
 
 Mantener #D40101 como acción e identidad. Usar rojo más luminoso para texto sobre carbón, superficies neutras y Barlow Condensed para títulos. Inter se reserva para lectura y controles. El catálogo carga MatProgressBar con progress-bar-overrides de Angular Material 22.3.4 y variables --primary y --line. CDK de la misma versión acompaña al componente. No se aplican resets Material globales ni selectores MDC internos.
+
+## Aplicación comercial
+
+Reutilizar --primary para CTA y cortes de sección, --color-graphite para paneles, --color-titanium para detalles decorativos, --font-display para títulos y precios y --page-width para la caja pública. El comparador conserva el control nativo de rango. No se añade una segunda paleta.

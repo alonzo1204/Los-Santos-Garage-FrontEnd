@@ -23,9 +23,9 @@ it('compone una única región de contenido, cabecera y pie', async () => {
 it('excluye destinos planificados de todos los menús', async () => {
   const { root } = await render();
   const paths = Array.from(root.querySelectorAll('nav a'), (a) => a.getAttribute('href'));
-  expect(paths).toHaveLength(9);
-  expect(new Set(paths)).toEqual(new Set(['/', '/catalogo', '/cotizacion']));
-  expect(navigation.filter((item) => item.status === 'planned')).toHaveLength(5);
+  expect(paths).toHaveLength(24);
+  expect(new Set(paths)).toEqual(new Set(navigation.map((n) => n.path)));
+  expect(navigation.filter((item) => item.status === 'planned')).toHaveLength(0);
 });
 it('abre el desplegable y devuelve el foco con Escape', async () => {
   const { root, harness } = await render();

@@ -13,7 +13,8 @@ import { Quote, price, available, fitLabel } from './quote';
             <img
               [src]="p.image.url"
               [alt]="p.image.altText || p.title"
-              loading="lazy"
+              [loading]="priority() ? 'eager' : 'lazy'"
+              [attr.fetchpriority]="priority() ? 'high' : 'auto'"
               width="360"
               height="300"
               referrerpolicy="no-referrer"
@@ -44,7 +45,9 @@ import { Quote, price, available, fitLabel } from './quote';
       display: flex;
       flex-direction: column;
       height: 100%;
-      gap: 0.55rem;
+      gap: 0.45rem;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 1rem;
     }
     a {
       color: inherit;
@@ -60,6 +63,7 @@ import { Quote, price, available, fitLabel } from './quote';
     .photo {
       aspect-ratio: 1.2;
       background: #f2f2f3;
+      border-top: 3px solid var(--color-graphite);
       display: grid;
       place-items: center;
       margin-bottom: 1rem;
@@ -70,6 +74,9 @@ import { Quote, price, available, fitLabel } from './quote';
       height: 100%;
       object-fit: contain;
       transition: transform 0.2s;
+    }
+    article:hover .photo {
+      border-color: var(--primary);
     }
     a:hover img {
       transform: scale(1.035);
@@ -90,11 +97,12 @@ import { Quote, price, available, fitLabel } from './quote';
       color: var(--muted);
     }
     strong {
-      font-size: 1.14rem;
+      font: 700 1.55rem var(--font-display);
     }
   `,
 })
 export class ProductCard {
+  readonly priority = input(false);
   readonly product = input.required<Card>();
   readonly q = inject(Quote);
   readonly price = price;

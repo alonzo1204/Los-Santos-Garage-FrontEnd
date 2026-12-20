@@ -2,7 +2,7 @@
 
 ## Corte comercial F08–F10 y adelanto visual F11
 
-El propietario autorizó el bloque comercial y reportó la conexión administrativa. Se implementaron búsqueda, listados, selector de moto, ficha y cotización anónima con validación contractual. La nueva portada conserva la marca con composición vectorial. La aceptación comercial depende de publicaciones reales, destino WhatsApp, dominio, fotografías propias y revisión de métricas. F11 completo, contenidos y servicios quedan sujetos a aprobación posterior.
+El propietario autorizó el bloque comercial y reportó la conexión administrativa. Se implementaron búsqueda, listados, selector de moto, ficha y cotización anónima con validación contractual. La nueva portada conserva la marca con composición vectorial. La aceptación comercial depende de publicaciones reales, destino WhatsApp, dominio, fotografías propias y revisión de métricas. F11, contenidos y servicios requieren validación comercial.
 
 ## Corte administrativo F04.2–F07
 
@@ -37,3 +37,7 @@ La numeración identifica áreas de entrega. Para lanzar primero el MVP, ejecuta
 F01 → F02 → F03 → F04 → F05 → F06 → F07 → F08 → F09 → F10 → F16 → F17 → F18. Sin estimaciones es una secuencia lógica. Iniciar F13 mínimo tras F05 para desbloquear F10 y F11, y F14 mínimo tras F07. F11, F12 (proyectos y blog) y F14 mínimo también convergen en F16. F18 requiere esta rama editorial completa. Si la publicación de productos requiere precio o disponibilidad, adelantar ese tramo de F14 antes de F08.
 
 Validar contratos en paralelo desde F02. Sin lectura pública, permisos efectivos, edición comercial o destino oficial, los mocks permiten desarrollar pero bloquean el lanzamiento. Aplicar pruebas, seguridad, SEO y accesibilidad desde cada fase y repetir F16–F18 en ampliaciones.
+
+## Macroprompt 03 · F11, F12, F13 y avance F16
+
+Portada, navegación y secciones SSR implementadas. F11 y F12 esperan contenido autorizado. F13 tiene configuración tipada y editor de desarrollo. La publicación depende de API, permisos y medios. La revisión F16 incluye noindex preventivo y mediciones locales. Para el siguiente bloque validar persistencia en entorno aislado y dominio antes de activar indexación.

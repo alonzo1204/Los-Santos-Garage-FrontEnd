@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { BUSINESS } from '../../commerce';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { liveLinks } from '../../navigation';
 @Component({
@@ -18,6 +19,12 @@ import { liveLinks } from '../../navigation';
           >
         }
       </nav>
+      <div>
+        {{ info.hours }} {{ info.address }} {{ info.telephone }} {{ info.email }}
+        @for (l of linksOut; track l.url) {
+          <a [href]="l.url" rel="noreferrer">{{ l.name }} ↗</a>
+        }
+      </div>
     </div>
   </footer>`,
   styles: `
@@ -65,5 +72,7 @@ import { liveLinks } from '../../navigation';
   `,
 })
 export class PublicFooter {
+  readonly info = inject(BUSINESS);
+  readonly linksOut = [...this.info.social, ...this.info.legal];
   readonly links = liveLinks;
 }

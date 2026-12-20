@@ -9,6 +9,19 @@ export const publicRoutes: Routes = [
     component: PublicLayout,
     providers: [provideHttpClient(), StoreApi, Quote],
     children: [
+      ...[
+        'servicios',
+        'proyectos',
+        'blog',
+        'contacto',
+        'nosotros',
+        'servicios/:slug',
+        'proyectos/:slug',
+        'blog/:slug',
+      ].map((path) => ({
+        path,
+        loadComponent: () => import('./editorial/page').then((m) => m.CommercialPage),
+      })),
       {
         path: '',
         pathMatch: 'full',

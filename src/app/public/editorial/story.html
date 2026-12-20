@@ -1,0 +1,73 @@
+@let e=item();
+<article>
+  <p class="kicker">{{sections[e.kind][0]}} / {{e.category}}</p>
+  <h1>{{e.title}}</h1>
+  <p>{{e.date}} {{e.author}} @if(e.kind==='blog'){ · {{minutes()}} min de lectura}</p>
+  <p class="lead">{{e.summary}}</p>
+  @if(e.cover&&resolve(e.cover)){<img
+    [src]="resolve(e.cover)"
+    [alt]="e.cover.alt"
+    width="1200"
+    height="675"
+    fetchpriority="high"
+    referrerpolicy="no-referrer"
+  />}
+  <dl>
+    @for(pair of
+    [['Motocicleta',e.bike],['Objetivo',e.objective],['Alcance',e.scope],['Beneficios',e.benefits],['Proceso',e.process],['Requisitos',e.requirements],['Componentes',e.components],['Servicios
+    realizados',e.work],['Resultados verificados',e.verifiedResults]];track $index){@if(pair[1]){
+    <dt>{{pair[0]}}</dt>
+    <dd>{{pair[1]}}</dd>
+    }}
+  </dl>
+  @for(block of e.blocks;track $index){
+  <h2>{{block.heading}}</h2>
+  <p>{{block.text}}</p>
+  } @if(e.comparison;as pair){@if(resolve(pair[0])&&resolve(pair[1])){
+  <div class="compare">
+    <img
+      [src]="resolve(pair[1])"
+      [alt]="pair[1].alt"
+      width="900"
+      height="600"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+    /><img
+      [src]="resolve(pair[0])"
+      [alt]="pair[0].alt"
+      width="900"
+      height="600"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      [style.clip-path]="'inset(0 '+(100-split())+'% 0 0)'"
+    /><i [style.left.%]="split()"></i>
+  </div>
+  <label
+    >Antes / Después<input
+      #range
+      type="range"
+      min="0"
+      max="100"
+      [value]="split()"
+      (input)="split.set(+range.value)"
+      [attr.aria-valuetext]="split()+'% antes'" /></label
+  >}}
+  <div class="gallery">
+    @for(pic of e.gallery;track $index){@if(resolve(pic)){<img
+      [src]="resolve(pic)"
+      [alt]="pic.alt"
+      loading="lazy"
+      width="720"
+      height="480"
+      referrerpolicy="no-referrer"
+    />}}
+  </div>
+  <lsg-faq [items]="e.faq" />
+  @if(link()){<a class="action" [href]="link()" rel="noreferrer">Consultar por WhatsApp ↗</a
+  >}@else{<a class="action" routerLink="/contacto">Contacto →</a>} @for(product of e.products;track
+  product.slug){
+  <p><a [routerLink]="['/catalogo',product.slug]">{{product.title}}</a></p>
+  } @if(related().length){
+  <h2>También te puede interesar</h2>
+  <lsg-stories [items]="related()" />}
+</article>

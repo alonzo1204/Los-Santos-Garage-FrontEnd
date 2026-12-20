@@ -1,15 +1,14 @@
-# Estado · Macroprompt 02 · 19 de diciembre de 2026
+# Macroprompt 03 · Estado del 19 de diciembre de 2026
 
-Frontend main sobre 8ac3e86ad28dce2ca0665b70dd97670d34ea9a49. Backend main revisado en 3e07753dc3cdd37766cb0d35cb3c31df96db5a1a. [CI de la base](https://github.com/alonzo1204/Los-Santos-Garage-FrontEnd/actions/runs/50504519141) exitosa. Cambios locales sin commit, push ni despliegue.
+Frontend main sobre c745d2829306b9606ff6939f0f984bd70c549ed4. [CI de la base](https://github.com/alonzo1204/Los-Santos-Garage-FrontEnd/actions/runs/50525911416) aprobada. Backend main local y remoto revisado en c3ac0c132f24037b191e372c2e032fe27e4fadf6. Hay cambios locales ajenos en datos y scripts del backend. El SHA identifica HEAD, sin garantizar la versión del proceso en 3000. No se modificó el repositorio hermano.
 
-| Área | Clasificación |
+| Área | Estado y alcance de la evidencia |
 |---|---|
-| F08 · catálogo, búsqueda, paginación, filtros y selector | Implementado y verificado mediante contratos simulados |
-| F09 · ficha, galería, atributos, compatibilidades y relacionados | Implementado con contratos simulados. Pendiente contrastar contenido e imágenes reales |
-| F10 · lista, persistencia, cantidades, subtotales y revalidación | Implementado y verificado mediante contratos simulados |
-| F10 · preparación WhatsApp | Implementado con dependencia externa pendiente. Destino sintético probado sin abrir ni enviar mensajes |
-| F11 · adelanto de inicio, navegación y marca | Implementado con contratos simulados y arte autorizado. Pendientes fotografías y publicaciones del taller |
-| SEO y servidor | SSR, hidratación y HTTP 404 verificados localmente. Canonical pendiente del origen definitivo |
-| Administración anterior | Regresión automatizada con API simulada. El propietario reportó conexión al backend. No certifica todos los módulos ni la persistencia |
+| Catálogo, Home, detalle, filtros, media demo y compatibilidades | Implementados y verificados contra backend real en lectura de desarrollo |
+| Cotización y WhatsApp, navegación, SSR y administración | Implementados y verificados mediante contratos simulados. Destino comercial pendiente |
+| F11 y F12 | Implementados con dependencia externa pendiente. Portada, servicios, proyectos, blog, nosotros y contacto. Detalles en preview y 404 para slugs sin publicación |
+| F13 | Configuración temporal y vistas de prueba implementadas. CMS productivo y biblioteca general bloqueados por contrato inexistente |
+| Imágenes administradas | Implementadas y verificadas mediante contratos simulados. Activación y prueba persistente pendientes |
+| F16 | Adelanto implementado. Dominio, sitemap, indexación de producción, métricas de campo y revisión manual pendientes |
 
-La API local no respondió en 127.0.0.1 puerto 3000. Ningún flujo nuevo se clasifica como verificado contra backend real. [Contratos](../api-contracts/PUBLIC_MATRIX.md) y [resultados](TEST_RESULTS.md). Siguiente paso permitido, revisión consolidada por el propietario. Mantener fuera del alcance publicación, pagos, cuentas públicas, modificaciones del backend y avance automático al siguiente macroprompt.
+Las fases continúan abiertas. El siguiente paso permitido es revisión técnica y comercial. Antes de integrar publicación persistente se necesitan contratos de backend y autorización del entorno. Sin commit, push ni despliegue.

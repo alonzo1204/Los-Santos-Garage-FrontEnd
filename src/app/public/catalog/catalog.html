@@ -79,7 +79,10 @@
       <p role="alert">{{issue()}}</p>
       <button class="plain" (click)="reload.next()">Reintentar</button>} @if(result();as page){
       <div class="products">
-        @for(product of page.data;track product.id){<lsg-card [product]="product" />}@empty{
+        @for(product of page.data;track product.id){<lsg-card
+          [priority]="$index<4"
+          [product]="product"
+        />}@empty{
         <p>Sin resultados. Prueba con otro código o elimina filtros.</p>
         }
       </div>

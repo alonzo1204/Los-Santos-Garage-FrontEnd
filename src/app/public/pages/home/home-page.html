@@ -1,12 +1,15 @@
 <section class="hero">
   <div class="stage">
     <div class="copy">
-      <p class="eyebrow">Taller multimarca / Moto Store</p>
+      <p class="eyebrow">{{info.slogan}}</p>
       <h1>Los Santos <span>Garage</span></h1>
-      <p>Repuestos, accesorios y asesoría técnica para tu moto.</p>
-      <a class="action" routerLink="/catalogo"
-        >Explorar catálogo <span aria-hidden="true">↗</span></a
-      >
+      <p>{{info.description}}</p>
+      <div class="actions">
+        <a class="action" routerLink="/catalogo"
+          >Explorar catálogo <span aria-hidden="true">↗</span></a
+        >
+        <a routerLink="/servicios">Servicios →</a>
+      </div>
     </div>
     <div class="art">
       <img src="/art/motorcycle.svg" width="700" height="480" alt="" fetchpriority="high" />
@@ -15,7 +18,7 @@
 </section>
 <section class="fit flexline">
   <div>
-    <p class="kicker">Mi motocicleta</p>
+    <p class="kicker">01 / Mi motocicleta</p>
     <h2>{{q.name()||'Encuentra piezas para tu moto'}}</h2>
     <p>Consulta el ajuste por marca, modelo, generación y variante.</p>
   </div>
@@ -24,10 +27,21 @@
   </button>
 </section>
 <div class="wrap">
-  @if(categories()?.length){
+  @for(banner of info.banners;track $index){@if(image(banner.image.url);as src){<a
+    [routerLink]="['/',banner.section]"
+    ><img
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      width="1200"
+      height="420"
+      [src]="src"
+      [alt]="banner.image.alt"
+    />{{banner.title}} →</a
+  >}} @if(categories()?.length){
+  <p class="kicker">02 / LSG Store</p>
   <h2>Explora por categoría</h2>
   <div class="links">
-    @for(c of categories();track c.id){<a
+    @for(c of categories()?.slice(0,8);track c.id){<a
       [routerLink]="['/catalogo']"
       [queryParams]="{categoryId:c.id}"
       >{{c.name}} ↗</a
@@ -48,8 +62,9 @@
     reintentar.':'Buscando destacados…'}}
   </p>
   } @if(brands()?.length){
+  <p class="kicker">03 / Catálogo</p>
   <h2>Marcas disponibles</h2>
-  <div class="links">
+  <div class="links brands">
     @for(b of brands();track b.id){<a routerLink="/catalogo" [queryParams]="{brandId:b.id}"
       >{{b.name}}</a
     >}
@@ -60,9 +75,34 @@
   <div class="wrap">
     @for(item of pillars;track item[0]){
     <div>
-      <h2>LSG {{item[0]}}</h2>
+      <h2>
+        <a [routerLink]="['/servicios','/catalogo','/proyectos'][$index]">LSG {{item[0]}} ↗</a>
+      </h2>
       <p>{{item[1]}}</p>
     </div>
     }
   </div>
 </section>
+
+<div class="wrap">
+  @for(kind of kinds;track kind){
+  <section class="feature">
+    <div class="flexline">
+      <div>
+        <p class="kicker">0{{$index+4}} / {{sections[kind][0]}}</p>
+        <h2>{{sections[kind][1]}}</h2>
+      </div>
+      <a [routerLink]="['/',kind]">Ver {{sections[kind][1]}} →</a>
+    </div>
+    @if(featuredStories(kind).length){<lsg-stories [items]="featuredStories(kind)" />}
+  </section>
+  }
+  <div class="flexline">
+    <div>
+      <p class="kicker">07 / Contacto</p>
+      <h2>Hablemos de tu moto</h2>
+      <p>{{info.address}} {{info.hours}}</p>
+    </div>
+    <a class="action" routerLink="/contacto">Contacto →</a>
+  </div>
+</div>

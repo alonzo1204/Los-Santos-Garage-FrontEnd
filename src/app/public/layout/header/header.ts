@@ -1,3 +1,4 @@
+import { BUSINESS } from '../../commerce';
 import { Component, effect, signal, inject, viewChild, ElementRef, computed } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Subject, timer, switchMap, of, catchError, map } from 'rxjs';
@@ -14,6 +15,7 @@ import { BikePicker } from '../../bike-picker';
   styleUrl: './header.css',
 })
 export class PublicHeader {
+  readonly info = inject(BUSINESS);
   readonly links = liveLinks;
   readonly q = inject(Quote);
   private router = inject(Router);

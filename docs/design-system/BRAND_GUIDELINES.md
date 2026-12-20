@@ -29,3 +29,7 @@ Public prioriza superficies claras para comparar repuestos, fotografía legible,
 ## Tipografías
 
 Barlow Condensed 700 ofrece títulos deportivos compactos. Se prefirió a Rajdhani por su trazo grueso y economía horizontal. Inter variable 400–700 permite lectura continua y tablas con un archivo. Manrope queda como alternativa si se revisa la identidad. Ambas familias elegidas usan SIL OFL 1.1. Se publican sus licencias y dos WOFF2 latinos locales con font-display swap. En Chromium se comprobaron ÁÉÍÓÚ, ñ, Ñ, ü, signos de apertura, cifras, S/, $ y € sin sustitución. No cargar familias adicionales sin medir su coste.
+
+## Dirección comercial
+
+[LSG Signature](LSG_SIGNATURE.md) conserva el emblema original. El mensaje de portada es editable. La ilustración es provisional hasta recibir fotos autorizadas. No afirmar patrocinio ni representar ilustraciones de desarrollo como trabajos del taller.

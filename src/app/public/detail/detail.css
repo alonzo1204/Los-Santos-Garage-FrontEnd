@@ -10,6 +10,7 @@
   width: 100%;
   aspect-ratio: 1.2;
   background: #f6f6f7;
+  overflow: hidden;
 }
 .main-photo img,
 .thumbs img {
@@ -35,7 +36,7 @@ p {
   white-space: pre-line;
 }
 .amount {
-  font-size: 1.65rem;
+  font: 700 2.25rem var(--font-display);
   font-weight: 700;
 }
 del {
@@ -77,4 +78,16 @@ dialog img {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 4rem;
   }
+}
+.main-photo img {
+  transition: transform 0.2s;
+}
+.main-photo:hover img {
+  transform: scale(1.025);
+}
+.check {
+  border-left: 3px solid var(--primary);
+}
+.thumbs button {
+  min-height: 44px;
 }

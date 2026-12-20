@@ -6,7 +6,19 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'admin', renderMode: RenderMode.Client },
   { path: 'admin/**', renderMode: RenderMode.Client },
   { path: '', renderMode: RenderMode.Server },
-  ...['catalogo', 'catalogo/:slug', 'cotizacion'].map((path): ServerRoute => ({
+  ...[
+    'servicios',
+    'proyectos',
+    'blog',
+    'contacto',
+    'nosotros',
+    'servicios/:slug',
+    'proyectos/:slug',
+    'blog/:slug',
+    'catalogo',
+    'catalogo/:slug',
+    'cotizacion',
+  ].map((path): ServerRoute => ({
     path,
     renderMode: RenderMode.Server,
   })),

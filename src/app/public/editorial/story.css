@@ -1,0 +1,79 @@
+article {
+  max-width: 64rem;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font: 700 clamp(2.6rem, 7vw, 6rem)/1 var(--font-display);
+  margin-block: 1rem;
+}
+p,
+dd {
+  white-space: pre-line;
+  line-height: 1.75;
+  max-width: 68ch;
+  margin: 1rem 0;
+}
+.lead {
+  font-size: 1.25rem;
+}
+dt {
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+dl {
+  margin-block: 2rem;
+}
+img {
+  width: 100%;
+  height: auto;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.compare {
+  position: relative;
+  overflow: hidden;
+}
+.compare img {
+  aspect-ratio: 1.5;
+  object-fit: cover;
+}
+.compare img + img,
+.compare i {
+  position: absolute;
+  inset: 0;
+}
+.compare i {
+  width: 3px;
+  background: white;
+}
+input {
+  display: block;
+  width: 100%;
+  accent-color: var(--primary);
+}
+a {
+  margin-top: 1rem;
+}
+a.action {
+  display: inline-flex;
+  background: var(--primary);
+  color: white;
+  padding: 0.85rem 1.25rem;
+  text-decoration: none;
+}
+.compare img {
+  object-fit: contain;
+  background: var(--canvas);
+}
+.compare i {
+  background: var(--primary);
+}
+h2 {
+  font: 700 2rem var(--font-display);
+}

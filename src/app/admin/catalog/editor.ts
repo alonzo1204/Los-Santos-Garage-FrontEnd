@@ -87,6 +87,11 @@ export class Editor implements OnInit, AfterViewInit {
     this.fields = definitions[key].filter(
       (f) =>
         !(row && f.fixed) &&
+        !(
+          key === 'images' &&
+          (row?.storagePath?.startsWith('lsg-managed/') || row?.url?.startsWith('/api/')) &&
+          ['storagePath', 'url'].includes(f.key)
+        ) &&
         !(f.key === 'productId' && this.parent()) &&
         !(key === 'images' && f.key === 'isPrimary' && !this.session.has('products.update')) &&
         (!this.universal() || f.key === 'notes'),

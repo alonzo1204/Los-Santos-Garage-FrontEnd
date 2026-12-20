@@ -1,9 +1,7 @@
 <header>
   <div class="bar">
     <a class="brand" routerLink="/" aria-label="Los Santos Garage · Inicio"
-      ><img src="/brand/lsg-logo-96.webp" width="48" height="59" alt="" /><span
-        >Los Santos Garage</span
-      ></a
+      ><img [src]="info.logo" width="48" height="59" alt="" /><span>Los Santos Garage</span></a
     >
     <lsg-mobile-navigation class="md:hidden" />
     <form

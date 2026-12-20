@@ -1,0 +1,126 @@
+@let c=info;
+<div class="wrap">
+  <nav class="crumb" aria-label="Ruta">
+    <a routerLink="/">Inicio</a> / @if(params().has('slug')){<a [routerLink]="['/',key]"
+      >{{meta[1]}}</a
+    >}@else{ {{meta[1]}} }
+  </nav>
+  @if(params().has('slug')){ @if(entry();as item){<lsg-story [item]="item" />}@else{
+  <h1>Página no encontrada</h1>
+  <a class="action" [routerLink]="['/',key]">Volver a {{meta[1]}}</a>} }@else{
+  <section class="mast" [attr.data-page]="key">
+    <div>
+      <p>{{meta[0]}}</p>
+      <h1>{{meta[1]}}</h1>
+    </div>
+    <p>{{meta[2]}}</p>
+  </section>
+  @switch(key){ @case('contacto'){
+  <section class="columns">
+    <div>
+      <p class="kicker">01 / Atención</p>
+      <h2>Hablemos de tu moto</h2>
+      @if(c.telephone){<a [href]="'tel:'+c.telephone">{{c.telephone}}</a>} @if(c.email){<a
+        [href]="'mailto:'+c.email"
+        >{{c.email}}</a
+      >}
+      <p>{{c.address}}</p>
+      <p>{{c.hours}}</p>
+      @if(c.position){<a
+        rel="noreferrer"
+        [href]="'https://www.google.com/maps/search/?api=1&query='+c.position.join(',')"
+        >Cómo llegar ↗</a
+      >} @for(s of c.social;track s.url){<a [href]="s.url" rel="noreferrer">{{s.name}} ↗</a>}
+      @if(!chat()&&!c.telephone&&!c.email&&!c.social.length){
+      <p>Los canales de atención aún no están publicados.</p>
+      }
+    </div>
+    @if(chat()){
+    <form (submit)="$event.preventDefault()">
+      <label
+        >Tu consulta<textarea
+          #question
+          maxlength="800"
+          rows="4"
+          (input)="message.set(question.value)"
+        ></textarea>
+      </label>
+      <a class="action" [href]="chat()" target="_blank" rel="noopener noreferrer"
+        >Revisar en WhatsApp ↗</a
+      >
+    </form>
+    } @else{
+    <div>
+      <h2>Prepara tu consulta</h2>
+      <p>Reúne las piezas que te interesan y revisa sus detalles.</p>
+      <a routerLink="/cotizacion">Mi cotización →</a>
+    </div>
+    }
+  </section>
+  @for(note of [c.delivery,c.installation,c.terms];track $index){@if(note){
+  <p>{{note}}</p>
+  }}<lsg-faq [items]="c.faq" />
+  } @case('nosotros'){
+  <section class="columns">
+    <div>
+      <p class="kicker">01 / Taller y tienda</p>
+      <h2>Los Santos Garage</h2>
+      <p>{{c.description}}</p>
+      <a routerLink="/servicios">Servicios →</a>
+    </div>
+    <div>
+      <p class="kicker">02 / Compatibilidad</p>
+      <h2>Primero, tu motocicleta</h2>
+      <p>Elige tu moto para consultar el ajuste de las piezas por modelo, generación y variante.</p>
+      <a routerLink="/catalogo">Explorar catálogo →</a>
+    </div>
+  </section>
+  @for(block of c.about;track $index){
+  <h2>{{block.heading}}</h2>
+  <p>{{block.text}}</p>
+  } @for(pic of c.photos;track $index){@if(image(pic.url)){<img
+    [src]="image(pic.url)"
+    [alt]="pic.alt"
+    width="900"
+    height="600"
+    loading="lazy"
+    referrerpolicy="no-referrer"
+  />}} } @default{ @if(items.length){
+  <div class="columns">
+    <label
+      >Categoría<select #categoryInput (change)="filter.set(categoryInput.value)">
+        <option value="">Todas</option>
+        @for(category of categories;track category){
+        <option>{{category}}</option>
+        }
+      </select></label
+    >
+    @if(key==='blog'){<label
+      >Buscar artículos<input #query type="search" (input)="search.set(query.value)" /></label
+    >}
+  </div>
+  @if(results().length){<lsg-stories [items]="results()" />}@else{
+  <p role="status">Sin coincidencias.</p>
+  } }@else{
+  <section class="columns">
+    <div>
+      <p class="kicker">01 / {{meta[1]}}</p>
+      <h2>
+        {{key==='servicios'?'¿Qué necesita tu moto?':key==='proyectos'?'Preparaciones':'Artículos
+        técnicos'}}
+      </h2>
+      <p>
+        {{key==='servicios'?'La lista de servicios aún no está
+        publicada.':key==='proyectos'?'Todavía no hay proyectos publicados.':'Todavía no hay
+        artículos publicados.'}}
+      </p>
+    </div>
+    <div>
+      @if(chat()){<a class="action" [href]="chat()" rel="noreferrer">Consultar por WhatsApp ↗</a
+      >}@else{<a class="action" routerLink="/contacto">Contacto →</a>}<a routerLink="/catalogo"
+        >Explorar catálogo →</a
+      >
+    </div>
+  </section>
+  } } } }
+</div>

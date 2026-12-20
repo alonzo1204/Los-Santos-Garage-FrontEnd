@@ -57,6 +57,8 @@ import { ButtonComponent } from '../../../shared/ui/button';
       position: absolute;
       top: 100%;
       inset-inline: 0;
+      max-height: 65dvh;
+      overflow: auto;
       padding: 0.5rem 6%;
       background: var(--color-graphite);
       border-top: 1px solid var(--border);

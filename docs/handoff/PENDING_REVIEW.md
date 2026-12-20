@@ -1,14 +1,9 @@
-# Revisión posterior al Macroprompt 02
+# Revisión y siguiente bloque propuesto
 
-| Responsable | Pendiente |
-|---|---|
-| Propietario | Confirmar teléfono internacional de WhatsApp, dominio HTTPS y textos comerciales. Proporcionar fotografías autorizadas de taller y productos |
-| Backend y QA | Facilitar API local disponible y publicaciones reales autorizadas. Contrastar filtros, precios, medios, 404, relacionados, intersección de años, retiro y cambios de disponibilidad |
-| Operación | Confirmar reglas de asesoría, precio, entrega o instalación antes de habilitar el canal. No prometer stock ni ajuste sin evidencia |
-| Infraestructura | Configurar host, HTTPS, proxy, límite y optimización de medios, caché y políticas de contenido. Los destinos locales no son configuración de producción |
-| QA y frontend | Contrastar lector de pantalla, WebKit, Firefox y métricas de campo. Revisar volumen de categorías, marcas y latencia de revalidación con datos reales |
-| Seguridad y backend | Verificar aparte expiración, permisos y persistencia del administrador reportado como conectado por el propietario |
+1. Propietario. Aprobar o ajustar el eslogan temporal, fotografías y derechos, datos de contacto, dominio, condiciones, oferta, proyectos y autores según [material pendiente](../COMMERCIAL_CONTENT_REQUIREMENTS.md). Las ilustraciones DEMO son de desarrollo.
+2. Backend. Revisar [requisitos CMS](../api-contracts/CMS_BACKEND_REQUIREMENTS.md), DTO público, revisiones, roles y medios por entidad. El editor local descarta todo al salir. No habilitar publicación sin API.
+3. Operaciones. Activar Storage desde el entorno autorizado, definir dominios de medios, proxy, CSP y hosting SSR. Verificar POST, recodificación, principal, orden, permisos, borrado y limpieza con producto desechable y aprobación de escritura. No se lanzaron migraciones ni acciones de mantenimiento.
+4. QA. Ampliar las comprobaciones con inventario comercial autorizado, usuarios privados reales, otros motores, lector de pantalla, zoom del navegador y métricas de campo. Verificar contenido actualizado de la muestra antes de repetir la auditoría. El script de lectura presupone las ocho exclusiones de la muestra original.
+5. Macroprompt 04 sugerido. Integrar primero configuración y publicación con API revisada. Después conectar activos, contenidos aprobados y dominio. Solo entonces revisar robots.txt, X-Robots-Tag, sitemap y LocalBusiness. Mantener noindex en administración y entornos demo.
 
-No hay dictamen negativo público explícito. La ausencia de ajustes se muestra sin verificar. Los recursos de contacto, servicios, proyectos, nosotros y blog siguen fuera de la navegación hasta contar con destino real.
-
-Para el Macroprompt 03 se recomienda validar de extremo a extremo con datos autorizados, cerrar la configuración comercial y completar F11 según priorización del propietario. No ejecutar automáticamente.
+No se autoriza automáticamente la siguiente fase.

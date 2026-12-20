@@ -36,3 +36,7 @@ La evidencia contractual no valida un servidor vivo. El plan posterior exige cue
 ## Macroprompt 02
 
 Usar HttpTestingController para controlar la lectura anónima, los alias, la cancelación y la revalidación. Playwright combina un servidor de contrato efímero para SSR con respuestas de navegador interceptadas para comprobar búsqueda, filtros compartibles, selección, ficha, precio, retirada, expiración, galería y enlaces sin envío. Las pruebas de la portada conservan la identidad del nodo hidratado y la separación de Admin. Probar 320, 375, 390, 768, 1024, 1440 y 1920 px. Revisar .angular/review/store-qa-*.png. La CI existente incluye los nuevos tests por patrón. Las medidas de tamaño no sustituyen LCP, CLS e INP reales.
+
+## Macroprompt 03
+
+La CI existente descubre los nuevos specs y E2E sin credenciales. HttpTestingController verifica File y DTO de medios. Playwright valida 503, limpieza diferida, permisos, vistas editoriales, anchos 320/375/390/768/1024/1440/1920, teclado y axe. Evaluar las capturas también manualmente. Las lecturas locales de catálogo y Chromium se ejecutan por separado según README. No añadirlas a CI sin muestra aislada. La prueba de persistencia queda pendiente de Storage y autorización.

@@ -2,7 +2,12 @@
   routerLink="/admin/productos"
   >← Productos</a
 >
-@if(product();as p){
+@if(product();as p){ @if(key==='images'&&session.has('products.create')){<lsg-upload
+  [parent]="parent"
+  [busy]="busy()||loading()||editing()!==undefined"
+  (working)="busy.set($event)"
+  (saved)="saved($event)"
+/>}
 <section class="card">
   <small
     >{{p.sku}} · {{p.isActive?'Activo':'Inactivo'}} · {{labels[p.compatibilityType||'']}}</small
@@ -90,7 +95,13 @@
 <p role="status">Procesando…</p>
 } @if(page();as result){
 <div class="sheet">
-  @if(result.data.length){
+  @if(key==='images'&&result.data.length){<label
+    >Buscar por texto alternativo en esta página<input
+      type="search"
+      #filterMedia
+      [value]="mediaSearch()"
+      (input)="mediaSearch.set(filterMedia.value)" /></label
+  >} @if(visible(result.data).length){
   <table>
     <caption>
       {{entry.title}} · {{result.pagination.total}}
@@ -105,7 +116,7 @@
       </tr>
     </thead>
     <tbody>
-      @for(row of result.data;track row.id){
+      @for(row of visible(result.data);track row.id){
       <tr>
         @switch(key){ @case('products'){
         <td data-label="SKU">{{row.sku}}</td>
@@ -133,13 +144,26 @@
         <td data-label="Publicación">{{(row.publishedAt|date:'dd/MM/yyyy HH:mm')||'—'}}</td>
         } @default{
         <td data-label="Registro">
-          @if(key==='images'&&safeImage(row.url)){<img
-            [src]="row.url"
+          @if(key==='images'&&image(row.url);as src){<img
+            width="112"
+            height="90"
+            [src]="src"
             [alt]="row.altText||'Imagen de producto'"
             loading="lazy"
             referrerpolicy="no-referrer"
-            (error)="broken.hidden=false"
-          /><small #broken hidden>Vista previa no disponible</small>}
+            (error)="broken.hidden=false;thumb.hidden=true"
+            #thumb
+          /><small #broken hidden>Vista previa no disponible</small
+          ><button (click)="viewer.showModal()">Ampliar</button>
+          <dialog #viewer aria-label="Vista previa de imagen">
+            <button (click)="viewer.close()">Cerrar</button>@if(viewer.open){<img
+              class="zoom"
+              [src]="src"
+              [alt]="row.altText||'Imagen de producto'"
+              referrerpolicy="no-referrer"
+            />}
+          </dialog>
+          }
           <strong
             >{{row.name||row.identifierType||row.label||row.altText||row.variant?.name||row.variantId}}</strong
           >
@@ -225,7 +249,7 @@
     </tbody>
   </table>
   }@else{
-  <p class="empty">No hay registros para mostrar.</p>
+  <p class="empty">{{result.data.length?'Sin coincidencias.':'No hay registros para mostrar.'}}</p>
   }
   <nav aria-label="Paginación" class="row pager">
     <button [disabled]="!result.pagination.hasPreviousPage" (click)="go(result.pagination.page-1)">

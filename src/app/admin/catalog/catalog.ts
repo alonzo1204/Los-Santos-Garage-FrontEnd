@@ -10,10 +10,13 @@ import { Entry, sections, products } from '../navigation';
 import { CatalogApi, Row, Command, validId, Query } from './api';
 import { Editor } from './editor';
 import { Picker } from './picker';
-import { labels, safeImage } from './fields';
+import { Upload } from './upload';
+import { mediaUrl } from '../../core/media';
+import { API_BASE } from '../../core/api/config';
+import { labels } from './fields';
 import { filters } from './filters';
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, Editor, Picker, DatePipe],
+  imports: [Upload, ReactiveFormsModule, RouterLink, Editor, Picker, DatePipe],
   providers: [CatalogApi],
   templateUrl: './catalog.html',
   styleUrl: './catalog.css',
@@ -43,8 +46,16 @@ export class Catalog {
       .length;
   }
   readonly labels = labels;
-  readonly safeImage = safeImage;
+  private base = inject(API_BASE);
+  readonly image = (url?: string) => mediaUrl(url, this.base);
   readonly product = signal<Row | null>(null);
+  readonly mediaSearch = signal('');
+  visible(rows: Row[]) {
+    const q = this.mediaSearch().trim().toLowerCase();
+    return !q || this.key !== 'images'
+      ? rows
+      : rows.filter((row) => row.altText?.toLowerCase().includes(q));
+  }
   readonly page = signal<Page<Row> | null>(null);
   readonly issue = signal('');
   readonly success = signal('');
@@ -95,6 +106,7 @@ export class Catalog {
       const id = params.get('id') ?? '';
       if (this.parent !== id) {
         this.parent = id;
+        this.mediaSearch.set('');
         this.general.set(false);
         this.product.set(null);
         this.page.set(null);
@@ -203,8 +215,13 @@ export class Catalog {
         finalize(() => this.busy.set(false)),
       )
       .subscribe({
-        next: () => {
-          this.success.set(label + ' · Operación confirmada.');
+        next: (result) => {
+          const pending = (result as { data?: { cleanupPending?: boolean } })?.data?.cleanupPending;
+          this.success.set(
+            pending
+              ? 'Registro eliminado. Limpieza del archivo pendiente.'
+              : label + ' · Operación confirmada.',
+          );
           this.retry();
         },
         error: (e) => this.issue.set(problem(e)),

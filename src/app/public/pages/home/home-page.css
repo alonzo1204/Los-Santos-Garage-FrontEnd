@@ -131,3 +131,72 @@ h1 span {
     font-size: clamp(3rem, 15vw, 6rem);
   }
 }
+.actions,
+.brands {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.actions a:last-child,
+.pillars a {
+  color: white;
+  text-decoration: none;
+}
+.actions a:hover,
+.pillars a:hover {
+  text-decoration: underline;
+}
+.brands a {
+  font: 700 1.4rem var(--font-display);
+  text-transform: uppercase;
+  border: none;
+  background: none;
+  padding: 0;
+}
+.feature {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+}
+.feature:last-of-type {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2rem;
+}
+.feature h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  text-transform: uppercase;
+}
+.feature a {
+  font-weight: 650;
+}
+.links a {
+  transition: background 0.18s;
+}
+.copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.actions {
+  row-gap: 0;
+}
+.pillars .wrap > div {
+  padding-top: 1rem;
+}
+.pillars .wrap > div:nth-child(2) {
+  border-color: white;
+}
+.pillars .wrap > div:nth-child(3) {
+  border-color: var(--color-titanium);
+}
+.links:not(.brands) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.feature a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 0.4rem;
+}
+.feature a:hover {
+  color: var(--primary);
+}

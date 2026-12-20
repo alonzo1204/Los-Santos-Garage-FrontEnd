@@ -1,3 +1,4 @@
+import { safeImage } from '../../core/media';
 import { Resource } from '../navigation';
 import { Fields } from './api';
 type Kind = 'text' | 'long' | 'integer' | 'money' | 'decimal' | 'flag' | 'json' | 'url';
@@ -151,15 +152,7 @@ export const definitions: Record<Resource, Field[]> = {
     { key: 'notes', label: 'Notas', kind: 'long', max: 5000 },
   ],
 };
-export function safeImage(value?: string) {
-  return (
-    !!value &&
-    /^https:\/\/[^/\\\s?#@]+(?:\/[^\s\\?#]*)?(?:\?alt=media)?$/i.test(value) &&
-    value.length <= 2048 &&
-    URL.canParse(value) &&
-    !value.includes('\0')
-  );
-}
+export { safeImage } from '../../core/media';
 export function validValue(f: Field, raw: string) {
   const v = raw.trim();
   if (!v) return !f.required;
@@ -173,6 +166,7 @@ export function validValue(f: Field, raw: string) {
       ? safeImage(v)
       : /^https?:\/\//i.test(v) && URL.canParse(v) && v.length <= 2048;
   if (f.key === 'countryCode') return /^[a-z]{2}$/i.test(v);
+  if (f.key === 'storagePath' && v.toLowerCase().startsWith('lsg-managed/')) return false;
   if (f.key === 'storagePath')
     return /^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?:\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$/.test(v);
   if (f.kind === 'json') {

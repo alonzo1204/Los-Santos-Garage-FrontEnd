@@ -9,9 +9,11 @@
       Cambiar años, ajuste o fuente devuelve la revisión a pendiente. Las notas conservan el
       dictamen.
     </p>
-    } @case('images'){
+    } @case('images'){ @if(initial()?.url?.startsWith('/api/')){
+    <p>Archivo administrado. Puedes editar su descripción y orden.</p>
+    }@else{
     <p>Registra una URL HTTPS pública autorizada. El archivo debe existir previamente.</p>
-    } @case('listings'){
+    } } @case('listings'){
     <p>Usa punto decimal. El precio a consultar elimina ambos importes al guardar.</p>
     } } @if(initial();as current){
     @if(current.variantId||current.modelId||current.generationId||current.productId||entry().key==='models'){

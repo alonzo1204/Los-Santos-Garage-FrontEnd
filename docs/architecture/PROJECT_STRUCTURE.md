@@ -70,3 +70,10 @@ El catálogo administrativo agrupa motocicletas y productos en un único módulo
 ## Macroprompt 02
 
 src/app/public agrupa public.routes.ts, models.ts, store-api.ts, seo.ts, quote.ts, bike-picker.ts y card.ts. layout/header coordina búsqueda y navegación. pages/home, catalog, detail y quotation separan la portada, los filtros, la ficha y la preparación de mensajes. shop.css se limita al host público. El tema Material del catálogo se compila en catalog.scss. src/main.server.ts aporta configuración de lectura y src/server.ts permite GET públicos de mismo origen. Las pruebas comerciales viven en store.spec.ts y tests/store.e2e.mjs.
+
+## Área comercial
+
+- src/app/public/commerce.ts centraliza configuración y modelos. editorial contiene CommercialPage, Story, Stories y Questions.
+- src/app/preview/cms.ts y settings.ts forman el laboratorio CSR de desarrollo.
+- src/app/core/media.ts comparte la validación de URLs. admin/catalog/upload.ts controla selección y envío en la ficha.
+- tests/catalog-read.mjs y local-catalog.mjs son controles voluntarios contra la muestra local. Las capturas permanecen en .angular/review/macro03.

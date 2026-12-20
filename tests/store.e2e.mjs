@@ -107,7 +107,10 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://example.invalid/**', (route) =>
     route.fulfill({
       contentType: 'image/svg+xml',
-      body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320"><rect width="400" height="320" fill="#f3f3f4"/><circle cx="200" cy="150" r="92" fill="none" stroke="#303034" stroke-width="34"/><circle cx="200" cy="150" r="57" fill="none" stroke="#aaa" stroke-width="6"/><text x="200" y="300" text-anchor="middle">QA · MUESTRA</text></svg>',
+      body:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320"><rect width="400" height="320" fill="#f3f3f4"/><circle cx="200" cy="150" r="92" fill="none" stroke="' +
+        (route.request().url().endsWith('/a.webp') ? '#d40101' : '#303034') +
+        '" stroke-width="34"/><circle cx="200" cy="150" r="57" fill="none" stroke="#aaa" stroke-width="6"/><text x="200" y="300" text-anchor="middle">QA · MUESTRA</text></svg>',
     }),
   );
   await page.route('**/api/v1/**', (route) => {
@@ -127,7 +130,7 @@ async function go(page, path) {
 }
 const button = (p, name) => p.getByRole('button', { name, exact: true });
 const shot = (page, name) =>
-  page.screenshot({ path: '.angular/review/store-qa-' + name + '.png', fullPage: true });
+  page.screenshot({ path: '.angular/review/macro03/qa-' + name + '.png', fullPage: true });
 async function check(page) {
   if (!(await page.evaluate(() => !!window.axe)))
     await page.addScriptTag({
@@ -318,4 +321,106 @@ test('Autocomplete por teclado y filtros en móvil', async ({ page }) => {
   await button(page, 'Aplicar filtros').click();
   await expect(page).toHaveURL(/minPrice=15/);
   await expect(panel).toBeHidden();
+});
+
+for (const name of ['servicios', 'proyectos', 'blog', 'nosotros', 'contacto']) {
+  test('Sección comercial SSR · ' + name, async ({ page }) => {
+    const response = await go(page, '/' + name);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain('og:description');
+    await expect(page.locator('h1')).toHaveText(new RegExp(name, 'i'));
+    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect
+        .soft(
+          await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+          String(width),
+        )
+        .toBe(true);
+      if (width === 375 || width === 1440) {
+        await shot(page, name + '-' + width);
+        await check(page);
+      }
+    }
+    if (!['contacto', 'nosotros'].includes(name))
+      expect((await go(page, '/' + name + '/no-publicado')).status()).toBe(404);
+  });
+}
+test('Producción sin editor ni indexación', async ({ request }) => {
+  expect((await request.get(server.url + '/cms-preview')).status()).toBe(404);
+  expect(await (await request.get(server.url + '/robots.txt')).text()).toContain('Disallow: /');
+});
+test('Editor de pruebas y comparador por teclado', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4281/cms-preview');
+  const fill = (name, value) => page.getByLabel(name, { exact: true }).fill(value);
+  await fill('Título', 'Vista previa QA');
+  await fill('Resumen', 'Composición de prueba para revisión visual.');
+  await fill('Encabezado', 'Ficha técnica');
+  await fill('Texto', '<img onerror=alert(1)>');
+  await expect(page.locator('article img')).toHaveCount(0);
+  await expect(page.locator('article')).toContainText('<img onerror=alert(1)>');
+  await fill('Texto', 'Material de prueba sin publicación.');
+  await fill('Categoría', 'Demostración');
+  await fill('Texto alternativo', 'Ilustración QA');
+  await fill('Portada HTTPS', 'https://example.invalid/qa.webp');
+  for (const name of ['servicios', 'proyectos', 'blog']) {
+    await page.getByLabel('Sección', { exact: true }).selectOption(name);
+    if (name === 'proyectos') {
+      await fill('Antes HTTPS', 'https://example.invalid/a.webp');
+      await fill('Después HTTPS', 'https://example.invalid/b.webp');
+      await page.getByRole('slider').press('ArrowRight');
+      await expect(page.getByRole('slider')).toHaveValue('51');
+    }
+    if (name === 'servicios') {
+      await fill('Alcance', 'Ejemplo de alcance en revisión.');
+      await fill('Pregunta', '¿Se publica?');
+      await fill('Respuesta', 'Solo vista previa.');
+    }
+    if (name === 'blog') await fill('Autor', 'Equipo QA');
+    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect
+        .soft(
+          await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+          name + ' ' + width,
+        )
+        .toBe(true);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await shot(page, 'editor-' + name);
+    await page
+      .locator('article')
+      .screenshot({ path: '.angular/review/macro03/qa-detalle-' + name + '.png' });
+    await check(page);
+  }
+});
+
+test('Configuración temporal sin persistencia', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4281/cms-preview');
+  await button(page, 'Configuración y Home').click();
+  await page.getByLabel('Eslogan de portada').fill('Control QA');
+  await expect(page.getByText('Control QA', { exact: true })).toBeVisible();
+  await page.getByLabel('WhatsApp internacional').fill('abc');
+  await expect(page.getByRole('status')).toContainText('Revisa');
+  await shot(page, 'configuracion');
+  await page.reload();
+  await button(page, 'Configuración y Home').click();
+  await expect(page.getByLabel('Eslogan de portada')).not.toHaveValue('Control QA');
+});
+test('Contacto solo genera un enlace al preparar la consulta', async ({ page }) => {
+  await page.route('**/contacto', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      body: (await response.text()).replace(
+        '<head>',
+        '<head><meta name="lsg-whatsapp" content="1111111111">',
+      ),
+    });
+  });
+  await go(page, '/contacto');
+  await page.getByLabel('Tu consulta').fill('Moto & año');
+  const href = await page.getByRole('link', { name: /Revisar en WhatsApp/ }).getAttribute('href');
+  expect(new URL(href).searchParams.get('text')).toContain('Moto & año');
+  expect(page.url()).toContain('/contacto');
 });

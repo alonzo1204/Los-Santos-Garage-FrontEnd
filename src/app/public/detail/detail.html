@@ -17,6 +17,7 @@
       >
         @if(!failed()){<img
           width="720"
+          fetchpriority="high"
           height="600"
           [src]="photo.url"
           [alt]="photo.altText||p.title"
@@ -26,7 +27,13 @@
       </button>
       <dialog #zoom aria-label="Ampliación">
         <button class="plain" (click)="zoom.close()">Cerrar ×</button
-        ><img [src]="photo.url" [alt]="photo.altText||p.title" referrerpolicy="no-referrer" />
+        ><img
+          width="1200"
+          height="1000"
+          [src]="photo.url"
+          [alt]="photo.altText||p.title"
+          referrerpolicy="no-referrer"
+        />
       </dialog>
       @if(images().length>1){
       <div class="thumbs">

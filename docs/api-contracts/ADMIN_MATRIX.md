@@ -1,6 +1,6 @@
 # Matriz de integración administrativa · 19 de diciembre de 2026
 
-Fuente de verdad [backend f3592c2e834fdfc755619a52752d4c20a9a7bc35](https://github.com/alonzo1204/Los-Santos-Garage-BackEnd/tree/f3592c2e834fdfc755619a52752d4c20a9a7bc35/src). Coincidieron main remoto y la referencia local durante la inspección. Revisar de nuevo antes de integrar, especialmente src/routes/index.ts, middlewares de autenticación, permisos y CSRF, y los routers, controllers, esquemas y servicios de auth, health, motorcycles y products. Todas las operaciones siguientes existen en código. Su disponibilidad en un servidor y la asignación de permisos siguen sin verificar.
+Fuente de verdad [backend c3ac0c132f24037b191e372c2e032fe27e4fadf6](https://github.com/alonzo1204/Los-Santos-Garage-BackEnd/tree/c3ac0c132f24037b191e372c2e032fe27e4fadf6/src). Coincidieron main remoto y la referencia local durante la inspección. Revisar de nuevo antes de integrar, especialmente src/routes/index.ts, middlewares de autenticación, permisos y CSRF, y los routers, controllers, esquemas y servicios de auth, health, motorcycles y products. Todas las operaciones siguientes existen en código. Su disponibilidad en un servidor y la asignación de permisos siguen sin verificar.
 
 ## Convenciones
 
@@ -58,4 +58,10 @@ La revisión distingue PENDING, VERIFIED y REJECTED. Cambios de rango, ajuste o 
 
 400 y 422 muestran validación por campo si existe. 401 renueva como máximo una vez por petición privada y solo repite automáticamente GET. 403 deniega sin renovar. 404 indica recurso ausente. 409 presenta el mensaje de negocio. 413 y 429 informan tamaño o espera. 500, 503, fallos de transporte y respuestas inválidas no exponen detalles internos. Tras un fallo ambiguo de escritura verificar la lista antes de reenviar. No hay claves de idempotencia confirmadas. La UI no sustituye autorización, normalización ni restricciones de base de datos.
 
-La inspección comenzó en 324526f834b62398210e1572288597a589f5a994. La [comparación de revisiones](https://github.com/alonzo1204/Los-Santos-Garage-BackEnd/compare/324526f834b62398210e1572288597a589f5a994...f3592c2e834fdfc755619a52752d4c20a9a7bc35) mostró un commit adicional con /public/products y sus contratos de lectura. No cambió ninguna operación administrativa. Verificar permisos comerciales de listings por separado.
+En la revisión anterior, la inspección comenzó en 324526f834b62398210e1572288597a589f5a994. La [comparación de revisiones](https://github.com/alonzo1204/Los-Santos-Garage-BackEnd/compare/324526f834b62398210e1572288597a589f5a994...f3592c2e834fdfc755619a52752d4c20a9a7bc35) mostró un commit adicional con /public/products y sus contratos de lectura. No cambió ninguna operación administrativa. Verificar permisos comerciales de listings por separado.
+
+## Ampliación de imágenes
+
+POST C/images/upload?ext=png requiere products.create y bytes originales con Content-Type adecuado para jpg/jpeg, png, webp o avif. Máximo 5 MiB y 16 millones de píxeles, estática. Respuesta 201 secundaria. 503 por Storage no disponible. PATCH administrado omite url y storagePath. DELETE puede devolver data.cleanupPending. El servidor reserva lsg-managed/. El explorador opera por producto. La búsqueda local no añade parámetros al contrato.
+
+GET C/images/orphans requiere lectura y eliminación, acepta cursor y devuelve objectId y next. DELETE C/images/orphans/:objectId exige eliminación y verifica referencias. Estas operaciones de mantenimiento quedan fuera del flujo de borrado normal. No se ejecutaron.
