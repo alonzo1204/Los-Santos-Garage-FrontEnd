@@ -23,3 +23,7 @@ Session y HttpClient se proveen en Admin. La URL base admite solo prefijos local
 Login, refresh y logout usan withCredentials y X-LSG-Client admin. Verificar en un entorno autorizado cookies HttpOnly, alcance /api/v1/auth, SameSite según entorno, Secure en producción, rotación y revocación. El servidor rechaza cross-site y orígenes no autorizados. Mantener CORS limitado. Sin confirmación de logout remoto la cookie podría sobrevivir. Comprobar concurrencia entre pestañas aparte del refresh compartido por instancia.
 
 Imágenes solo por HTTPS público sin credenciales ni fragmentos y con query limitada a alt=media. El navegador puede contactar al host de la imagen sin referrer. Acordar orígenes permitidos y CSP antes de producción. No hay integración de transporte Firebase. Revisar permisos nuevamente en servidor para cada operación.
+
+## Taller y Dyno
+
+No enviar datos de consulta a servicios de analítica ni persistir datos del cliente. No usar información privada en previews. URLs de media sujetas a validación, sin acceso a mapas ECU. SVG generado con elementos de plantilla y coordenadas numéricas, sin HTML importado. Mantener la sesión privada en memoria, CSRF y reintento limitado a lecturas. Revisar [cabeceras y despliegue](../DEPLOYMENT_READINESS.md) antes de habilitar dominios públicos.

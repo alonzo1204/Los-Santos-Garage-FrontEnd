@@ -70,7 +70,7 @@ import { PublicFooter } from '../footer/footer';
         display: none;
       }
     }
-    body:has(dialog[open]) .float {
+    :host:has(dialog[open]) .float {
       display: none;
     }
     main {
@@ -115,7 +115,7 @@ export class PublicLayout implements OnDestroy {
     let initial = !router.navigated;
     router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (!(event instanceof NavigationEnd)) return;
-      const path = event.urlAfterRedirects.split('?')[0];
+      const path = event.urlAfterRedirects.split(/[?#]/)[0];
       if (!path.startsWith('/catalogo/'))
         this.seo.page(path, event.urlAfterRedirects.includes('?'));
       if (!initial) afterNextRender(() => this.content().nativeElement.focus(), { injector });

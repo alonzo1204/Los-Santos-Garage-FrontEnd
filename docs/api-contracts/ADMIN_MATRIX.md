@@ -1,6 +1,6 @@
 # Matriz de integración administrativa · 19 de diciembre de 2026
 
-Fuente de verdad [backend c3ac0c132f24037b191e372c2e032fe27e4fadf6](https://github.com/alonzo1204/Los-Santos-Garage-BackEnd/tree/c3ac0c132f24037b191e372c2e032fe27e4fadf6/src). Coincidieron main remoto y la referencia local durante la inspección. Revisar de nuevo antes de integrar, especialmente src/routes/index.ts, middlewares de autenticación, permisos y CSRF, y los routers, controllers, esquemas y servicios de auth, health, motorcycles y products. Todas las operaciones siguientes existen en código. Su disponibilidad en un servidor y la asignación de permisos siguen sin verificar.
+Fuente de verdad [backend 17be3e53e781daeb8871fb4e6b21e5812a58c07f](https://github.com/alonzo1204/Los-Santos-Garage-BackEnd/tree/17be3e53e781daeb8871fb4e6b21e5812a58c07f/src). Coincidieron main remoto y la referencia local durante la inspección. Revisar de nuevo antes de integrar, especialmente src/routes/index.ts, middlewares de autenticación, permisos y CSRF, y los routers, controllers, esquemas y servicios de auth, health, motorcycles y products. Todas las operaciones siguientes existen en código. Su disponibilidad en un servidor y la asignación de permisos siguen sin verificar.
 
 ## Convenciones
 
@@ -65,3 +65,7 @@ En la revisión anterior, la inspección comenzó en 324526f834b62398210e1572288
 POST C/images/upload?ext=png requiere products.create y bytes originales con Content-Type adecuado para jpg/jpeg, png, webp o avif. Máximo 5 MiB y 16 millones de píxeles, estática. Respuesta 201 secundaria. 503 por Storage no disponible. PATCH administrado omite url y storagePath. DELETE puede devolver data.cleanupPending. El servidor reserva lsg-managed/. El explorador opera por producto. La búsqueda local no añade parámetros al contrato.
 
 GET C/images/orphans requiere lectura y eliminación, acepta cursor y devuelve objectId y next. DELETE C/images/orphans/:objectId exige eliminación y verifica referencias. Estas operaciones de mantenimiento quedan fuera del flujo de borrado normal. No se ejecutaron.
+
+## Control Center
+
+Dashboard con dashboard.read y permisos de lectura por recurso. GET P, P/listings, P/categories y P/brands con limit=1 usan pagination.total. Separar status=PUBLISHED, status=DRAFT y availability=OUT_OF_STOCK. No inferir cifras globales de filas parciales. /admin/disponibilidad usa P/listings y PATCH de la ficha. Vista comercial bajo demanda muestra hasta cinco registros por relación con acceso de productos y listings. La navegación de vuelta recupera filtros mediante estado de historial. Sin API de usuarios, inventario o resumen de taller.

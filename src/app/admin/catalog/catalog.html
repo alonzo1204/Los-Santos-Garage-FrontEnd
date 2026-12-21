@@ -1,5 +1,6 @@
 @if(session.has(entry.read)&&(!parent||session.has(products.read))){ @if(parent){<a
   routerLink="/admin/productos"
+  [queryParams]="returnFilters"
   >← Productos</a
 >
 @if(product();as p){ @if(key==='images'&&session.has('products.create')){<lsg-upload
@@ -13,6 +14,10 @@
     >{{p.sku}} · {{p.isActive?'Activo':'Inactivo'}} · {{labels[p.compatibilityType||'']}}</small
   >
   <h2>{{p.name}}</h2>
+  <p>
+    Cada sección se guarda por separado. Revisa precios, disponibilidad y SEO en Información
+    comercial.
+  </p>
   <p>{{p.category?.name}} · {{p.brand?.name}} {{labels[p.productType||'']}}</p>
   <div class="row overview">
     @if(session.has(products.update)){<button
@@ -29,13 +34,27 @@
   </div>
   <nav class="row" aria-label="Ficha del producto">
     @for(tab of sections;track tab.key){@if(session.has(tab.read)){<a
+      [state]="{productFilters:returnFilters}"
       [routerLink]="['/admin/productos',parent,tab.path]"
       [attr.aria-current]="key===tab.key?'page':null"
       >{{tab.title}}</a
     >}}
   </nav>
 </section>
-}}
+}} @if(operational){
+<section class="card">
+  <h2>Disponibilidad comercial</h2>
+  <p>Los estados describen la oferta publicada o en edición. No representan existencias físicas.</p>
+  <div class="row">
+    @for(state of stockStates;track state){<button
+      [attr.aria-pressed]="form.controls['availability'].value===state"
+      (click)="form.controls['availability'].setValue(form.controls['availability'].value===state?'':state)"
+    >
+      {{labels[state]}}</button
+    >}
+  </div>
+</section>
+}
 <div class="row toolbar">
   @if(form.controls['search'];as search){<label
     >Buscar<input
@@ -120,7 +139,11 @@
       <tr>
         @switch(key){ @case('products'){
         <td data-label="SKU">{{row.sku}}</td>
-        <td data-label="Nombre"><strong>{{row.name}}</strong></td>
+        <td data-label="Nombre">
+          <strong>{{row.name}}</strong>@if(session.has('listings.read')){<lsg-product-summary
+            [id]="row.id"
+          />}
+        </td>
         <td data-label="Marca">{{row.brand?.name||'—'}}</td>
         <td data-label="Categoría">{{row.category?.name}}</td>
         <td data-label="Tipo">{{labels[row.productType||'']}}</td>
@@ -196,7 +219,9 @@
         }}
         <td data-label="Acciones">
           <fieldset class="row" [disabled]="busy()">
-            @if(key==='products'){<a [routerLink]="['/admin/productos',row.id,'identificadores']"
+            @if(key==='products'){<a
+              [state]="{productFilters:route.snapshot.queryParams}"
+              [routerLink]="['/admin/productos',row.id,'identificadores']"
               >Ficha</a
             >} @if(session.has(entry.update)&&row.status!=='ARCHIVED'){<button (click)="open(row)">
               Editar</button

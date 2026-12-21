@@ -114,7 +114,10 @@ export class Editor implements OnInit, AfterViewInit {
     }
   }
   ngAfterViewInit() {
-    this.modal().nativeElement.showModal();
+    const dialog = this.modal().nativeElement;
+    dialog.showModal();
+    dialog.querySelector<HTMLElement>('h2')?.focus();
+    dialog.scrollTop = 0;
   }
   leave() {
     return (

@@ -1,0 +1,143 @@
+.technical {
+  background: #0d0d0d;
+  color: white;
+  border-bottom: 5px solid var(--primary);
+}
+nav {
+  font-size: 0.86rem;
+}
+.technical a {
+  color: white;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3vw;
+  align-items: center;
+  padding-block: 3rem;
+}
+.axis {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.axis:before {
+  content: '';
+  display: inline-block;
+  background: var(--primary);
+  width: 3rem;
+  height: 4px;
+  margin: 0.25rem 1rem 0.25rem 0;
+}
+h1 {
+  font: 700 clamp(2rem, 5.7vw, 6.5rem)/0.95 var(--font-display);
+  text-transform: uppercase;
+  margin: 1rem 0;
+}
+.stage p {
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+}
+.action {
+  margin-top: 1.6rem;
+}
+.dial {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background:
+    repeating-conic-gradient(from 225deg, transparent 0deg 3deg, #0d0d0d 3deg 5deg),
+    conic-gradient(from 225deg, #a1a1aa 0 205deg, #ff3535 205deg 270deg, #0d0d0d 270deg);
+  position: relative;
+}
+.dial span {
+  display: grid;
+  place-items: center;
+  width: 90%;
+  aspect-ratio: 1;
+  background: #0d0d0d;
+  border-radius: 50%;
+  font: 700 6vw var(--font-display);
+  letter-spacing: 0.06em;
+}
+.dial:after {
+  content: '';
+  height: 4px;
+  position: absolute;
+  width: 48%;
+  bottom: 33%;
+  background: var(--primary);
+  transform: skew(-25deg);
+}
+.flexline {
+  border-top: 1px solid #555;
+  padding-top: 1.2rem;
+}
+.flexline a {
+  font-weight: 650;
+  text-decoration: none;
+  padding-block: 0.75rem;
+}
+.flexline a:hover {
+  color: #ff7474;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem;
+  margin-block: 2rem 4rem;
+}
+.steps > div {
+  border-top: 2px solid #202020;
+  padding-top: 1rem;
+}
+.steps strong {
+  color: var(--primary);
+}
+h3 {
+  font: 650 1.85rem var(--font-display);
+  margin: 0.5rem 0;
+}
+h2 {
+  margin: 1rem 0;
+}
+@media (max-width: 48rem) {
+  .stage {
+    grid-template-columns: 100%;
+    padding: 2rem 0;
+  }
+  .dial {
+    display: none;
+  }
+  h1 {
+    font-size: 8.5vw;
+  }
+}
+.stage .axis {
+  font-size: 0.85rem;
+}
+.stage h1 {
+  overflow-wrap: normal;
+}
+@media (max-width: 48rem) {
+  .stage .axis {
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+  }
+  .axis:before {
+    width: 1.6rem;
+    margin-right: 0.65rem;
+  }
+  .stage h1 {
+    font-size: clamp(1rem, 8.4vw, 4rem);
+  }
+  .stage:after {
+    content: '';
+    width: 100%;
+    height: 0.6rem;
+    background: repeating-linear-gradient(110deg, #a1a1aa 0 2px, transparent 2px 10px);
+    border-right: 3rem solid var(--primary);
+    margin-top: 1rem;
+  }
+}

@@ -40,3 +40,7 @@ Usar HttpTestingController para controlar la lectura anónima, los alias, la can
 ## Macroprompt 03
 
 La CI existente descubre los nuevos specs y E2E sin credenciales. HttpTestingController verifica File y DTO de medios. Playwright valida 503, limpieza diferida, permisos, vistas editoriales, anchos 320/375/390/768/1024/1440/1920, teclado y axe. Evaluar las capturas también manualmente. Las lecturas locales de catálogo y Chromium se ejecutan por separado según README. No añadirlas a CI sin muestra aislada. La prueba de persistencia queda pendiente de Storage y autorización.
+
+## Macroprompt 04
+
+Vitest cubre máximos, unidades, datos faltantes, diferencias, solicitudes y cancelación de páginas. Playwright añade SSR de especialidades, consulta sintética, comparador y editores, disponibilidad y métricas. El editor técnico inicia vacío. Las curvas se introducen desde la prueba. Las capturas en .angular/review/macro04 separan API local, contrato y preview. La lectura pública recorre la paginación anunciada, sin fijar el total de publicaciones. CI mantiene sus patrones de descubrimiento y Chromium. Firefox y WebKit requieren instalar los motores y repetir la validación.

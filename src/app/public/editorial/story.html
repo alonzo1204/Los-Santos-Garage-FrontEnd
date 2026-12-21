@@ -13,7 +13,25 @@
     referrerpolicy="no-referrer"
   />}
   <dl>
-    @for(pair of
+    @if(e.pricing;as cost){
+    <dt>Precio</dt>
+    <dd>
+      {{cost.mode==='consult'?'Bajo consulta':(cost.mode==='from'?'Desde ':'')+cost.currency+'
+      '+cost.amount}}
+    </dd>
+    } @if(e.duration){
+    <dt>Duración estimada</dt>
+    <dd>{{e.duration}}</dd>
+    } @if(e.compatibleBrands?.length){
+    <dt>Marcas compatibles</dt>
+    <dd>{{e.compatibleBrands?.join(', ')}}</dd>
+    } @if(e.compatibleModels?.length){
+    <dt>Modelos compatibles</dt>
+    <dd>{{e.compatibleModels?.join(', ')}}</dd>
+    } @if(e.diagnosis){
+    <dt>Diagnóstico inicial</dt>
+    <dd>{{e.diagnosis}}</dd>
+    } @for(pair of
     [['Motocicleta',e.bike],['Objetivo',e.objective],['Alcance',e.scope],['Beneficios',e.benefits],['Proceso',e.process],['Requisitos',e.requirements],['Componentes',e.components],['Servicios
     realizados',e.work],['Resultados verificados',e.verifiedResults]];track $index){@if(pair[1]){
     <dt>{{pair[0]}}</dt>
@@ -62,10 +80,27 @@
       referrerpolicy="no-referrer"
     />}}
   </div>
+  @if(e.technical;as result){@if(result.status==='published'){
+  <h2>{{result.make}} {{result.model}} · {{result.year}}</h2>
+  <p>{{result.initial}} / {{result.modifications}}</p>
+  <p>{{result.notes}}</p>
+  @if(result.runs.length){@defer(on viewport){<lsg-dyno-chart [runs]="result.runs" />}@placeholder{
+  <p>Resultados de dinamómetro</p>
+  }}@else if(result.graph&&resolve(result.graph)){<img
+    width="960"
+    height="640"
+    loading="lazy"
+    [src]="resolve(result.graph)"
+    [alt]="result.graph.alt"
+    referrerpolicy="no-referrer"
+  />}}}
   <lsg-faq [items]="e.faq" />
-  @if(link()){<a class="action" [href]="link()" rel="noreferrer">Consultar por WhatsApp ↗</a
-  >}@else{<a class="action" routerLink="/contacto">Contacto →</a>} @for(product of e.products;track
-  product.slug){
+  @if(e.kind==='blog'){@if(link()){
+  <a class="action" [href]="link()" rel="noreferrer">Consultar por WhatsApp ↗</a>}@else{<a
+    class="action"
+    routerLink="/contacto"
+    >Contacto →</a
+  >}} @for(product of e.products;track product.slug){
   <p><a [routerLink]="['/catalogo',product.slug]">{{product.title}}</a></p>
   } @if(related().length){
   <h2>También te puede interesar</h2>

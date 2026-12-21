@@ -122,3 +122,8 @@ dialog img.zoom {
   max-height: 70dvh;
   object-fit: contain;
 }
+button[aria-pressed='true'] {
+  background: #202020;
+  color: #fff;
+  border-bottom: 3px solid var(--primary);
+}

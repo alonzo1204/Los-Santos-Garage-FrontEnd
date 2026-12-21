@@ -1,9 +1,21 @@
-# Revisión y siguiente bloque propuesto
+# Revisión · Macroprompt 04
 
-1. Propietario. Aprobar o ajustar el eslogan temporal, fotografías y derechos, datos de contacto, dominio, condiciones, oferta, proyectos y autores según [material pendiente](../COMMERCIAL_CONTENT_REQUIREMENTS.md). Las ilustraciones DEMO son de desarrollo.
-2. Backend. Revisar [requisitos CMS](../api-contracts/CMS_BACKEND_REQUIREMENTS.md), DTO público, revisiones, roles y medios por entidad. El editor local descarta todo al salir. No habilitar publicación sin API.
-3. Operaciones. Activar Storage desde el entorno autorizado, definir dominios de medios, proxy, CSP y hosting SSR. Verificar POST, recodificación, principal, orden, permisos, borrado y limpieza con producto desechable y aprobación de escritura. No se lanzaron migraciones ni acciones de mantenimiento.
-4. QA. Ampliar las comprobaciones con inventario comercial autorizado, usuarios privados reales, otros motores, lector de pantalla, zoom del navegador y métricas de campo. Verificar contenido actualizado de la muestra antes de repetir la auditoría. El script de lectura presupone las ocho exclusiones de la muestra original.
-5. Macroprompt 04 sugerido. Integrar primero configuración y publicación con API revisada. Después conectar activos, contenidos aprobados y dominio. Solo entonces revisar robots.txt, X-Robots-Tag, sitemap y LocalBusiness. Mantener noindex en administración y entornos demo.
+## P0 · Antes de lanzamiento
 
-No se autoriza automáticamente la siguiente fase.
+- Propietario. Aprobar denominaciones de los pilares, mensaje de portada, fichas de taller, canales, ubicación, horarios, condiciones y marcas atendidas. Entregar fotografías autorizadas, artículos, proyectos y resultados verificables. Los servicios A–L adicionales son propuestas sin publicación.
+- Backend. Confirmar contratos públicos y privados, categorías de taller, configuración y publicación. Definir derechos de edición y exposición de activos. Proporcionar cuentas desechables, alcance escrito y limpieza para pruebas persistentes.
+- Operaciones. Activar Storage por procedimiento autorizado, elegir runtime SSR, dominio, HTTPS, CORS, CSP, cookies, proxy y supervisión. Retirar las muestras del entorno final antes de habilitar indexación.
+- QA. Repetir validación con sesiones reales y precios aprobados. Completar la [lista de lanzamiento](../RELEASE_CHECKLIST.md) y comprobar accesibilidad manual y métricas reales. El éxito de CI de la base no valida el diff local.
+
+## Macroprompt 05 sugerido
+
+1. Integrar contratos editoriales aprobados y probar publicación y retirada con dos sesiones. Confirmar contenido y privacidad.
+2. Verificar medios administrados de extremo a extremo. Confirmar formato del dinamómetro, punto de referencia, unidades, protocolo y autorización para publicar resultados.
+3. Integrar por contrato solicitudes, órdenes, historial, movimientos, permisos y métricas. Conservar separados disponibilidad e inventario.
+4. Repetir QA en staging autorizado. No habilitar importación CSV, rastreadores ni acciones masivas sin contrato y aprobación.
+
+No hay autorización implícita para modificar el backend, lanzar la siguiente fase ni desplegar.
+
+## Revisión del 21 de diciembre de 2026
+
+La revisión del backend 17be3e5 mantiene las dependencias anteriores. La muestra de desarrollo y las capturas de prueba no deben utilizarse como contenido comercial. El próximo paso permitido es la revisión del propietario antes de iniciar otro bloque.

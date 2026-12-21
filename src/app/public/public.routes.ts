@@ -9,6 +9,10 @@ export const publicRoutes: Routes = [
     component: PublicLayout,
     providers: [provideHttpClient(), StoreApi, Quote],
     children: [
+      ...['performance', 'reprogramaciones', 'dinamometro'].map((path) => ({
+        path,
+        loadComponent: () => import('./performance/landing').then((m) => m.Landing),
+      })),
       ...[
         'servicios',
         'proyectos',

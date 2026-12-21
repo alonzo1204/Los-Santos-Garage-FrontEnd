@@ -30,9 +30,5 @@ export class HomePage {
   featuredStories(kind: Kind) {
     return entries.filter((e) => e.featured && e.kind === kind).slice(0, 3);
   }
-  readonly pillars = [
-    ['Garage', 'Mecánica y atención especializada para motos multimarca.'],
-    ['Store', 'Repuestos y accesorios. Consulta precio, disponibilidad y opciones de instalación.'],
-    ['Performance', 'Proyectos de preparación y soluciones de rendimiento.'],
-  ];
+  readonly pillars = this.info.pillars;
 }

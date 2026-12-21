@@ -41,3 +41,7 @@ Validar contratos en paralelo desde F02. Sin lectura pública, permisos efectivo
 ## Macroprompt 03 · F11, F12, F13 y avance F16
 
 Portada, navegación y secciones SSR implementadas. F11 y F12 esperan contenido autorizado. F13 tiene configuración tipada y editor de desarrollo. La publicación depende de API, permisos y medios. La revisión F16 incluye noindex preventivo y mediciones locales. Para el siguiente bloque validar persistencia en entorno aislado y dominio antes de activar indexación.
+
+## Macroprompt 04
+
+F11 y F12 incorporan taller integral, especialidades, fichas, consultas y soporte de resultados. F13 queda en preview hasta disponer de publicación. F14 incorpora disponibilidad informativa. F15 añade dashboard por permisos y deja pendientes administración de identidades y auditoría. F16 y el adelanto F17 contienen pruebas, SSR y [controles de lanzamiento](RELEASE_CHECKLIST.md). No cerrar producción hasta validar los requisitos P0.

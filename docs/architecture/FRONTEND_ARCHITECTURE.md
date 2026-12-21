@@ -40,3 +40,9 @@ Seo gestiona título, descripción, Open Graph y canonical condicional, limpia l
 Servicios, proyectos, blog, contacto y nosotros usan SSR diferido por ruta con hidratación. Las tres familias editoriales resuelven únicamente slugs publicados y devuelven 404 para ausencias. Admin y el laboratorio de desarrollo permanecen en CSR. Ver [CMS](CMS_ARCHITECTURE.md) y [media](MEDIA_ARCHITECTURE.md).
 
 Seo reemplaza metadatos al navegar, escapa JSON-LD e incluye Organization, Product y Offer según los datos. Los esquemas de artículo, servicio y proyecto requieren publicación. BreadcrumbList y canonical necesitan origen confirmado. Posponer LocalBusiness hasta verificar ubicación. El servidor compilado bloquea rastreo e indexación locales por robots.txt y X-Robots-Tag. Revisar ambos al definir entorno público. No hay sitemap sin dominio y fuente de publicaciones.
+
+## Taller integral
+
+Rutas de especialidad en public/performance con SSR e hidratación. La gráfica SVG se difiere hasta entrar en pantalla. El selector de moto gestiona una página por nivel y cancela lecturas obsoletas. Los formularios de taller mantienen datos efímeros. Ver [taller](WORKSHOP_ARCHITECTURE.md), [Dyno](PERFORMANCE_ARCHITECTURE.md), [existencias](INVENTORY_ARCHITECTURE.md) y [analítica](ANALYTICS_ARCHITECTURE.md).
+
+La portada usa [MotorcycleRepair](https://schema.org/MotorcycleRepair), tipo específico del taller, y las especialidades [Service](https://schema.org/Service). Omitir dirección y coordenadas sin confirmar. No emitir reseñas ni promesas de rendimiento.

@@ -18,7 +18,7 @@
   color: inherit;
   background: white;
   border: 1px solid var(--border);
-  border-radius: 0.48rem;
+  border-radius: 0.18rem;
   min-height: 2.75rem;
   padding: 0.54rem 0.8rem;
   max-width: 100%;
@@ -125,4 +125,19 @@
   color: var(--muted);
   text-align: center;
   padding: 3rem 1rem;
+}
+.desk .card {
+  border-radius: 3px;
+}
+.desk main h1 {
+  border-left: 4px solid var(--primary);
+  padding-left: 0.8rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+.desk .signature small {
+  letter-spacing: 0.12em;
+  color: #c4c4ca;
+  font-size: 0.68rem;
+  text-transform: uppercase;
 }

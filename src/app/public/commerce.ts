@@ -1,6 +1,24 @@
 import { DOCUMENT, inject, InjectionToken } from '@angular/core';
 import { safeImage } from '../core/media';
+export const specialties = ['performance', 'reprogramaciones', 'dinamometro'] as const;
+export type Specialty = (typeof specialties)[number];
 export const sections = {
+  performance: [
+    'LSG Performance',
+    'Performance',
+    'Evaluación de rendimiento para motos. Reprogramaciones, remapeos y pruebas en dinamómetro propio.',
+  ],
+  reprogramaciones: [
+    'LSG Performance',
+    'Reprogramaciones ECU',
+    'Consulta la compatibilidad de una reprogramación o un remapeo según tu modelo, año y configuración.',
+  ],
+  dinamometro: [
+    'Dyno Lab',
+    'Dinamómetro para motos',
+    'Pruebas en dinamómetro propio para observar potencia y torque a lo largo del régimen de giro.',
+  ],
+
   servicios: [
     'LSG Garage',
     'Servicios',
@@ -28,7 +46,7 @@ export const sections = {
   ],
 } as const;
 export type Section = keyof typeof sections;
-export type Kind = Exclude<Section, 'nosotros' | 'contacto'>;
+export type Kind = Exclude<Section, Specialty | 'nosotros' | 'contacto'>;
 export interface Picture {
   url: string;
   alt: string;
@@ -54,10 +72,18 @@ export interface Entry {
   date?: string;
   author?: string;
   bike?: string;
+  specialties?: Specialty[];
   objective?: string;
   components?: string;
   work?: string;
   verifiedResults?: string;
+  compatibleBrands?: string[];
+  compatibleModels?: string[];
+  duration?: string;
+  pricing?:
+    { mode: 'consult' } | { mode: 'from' | 'fixed'; currency: 'PEN' | 'USD'; amount: string };
+  technical?: import('./performance/dyno').TechnicalCase;
+  diagnosis?: string;
   scope?: string;
   benefits?: string;
   process?: string;
@@ -70,6 +96,10 @@ export interface Entry {
 export interface Business {
   name: string;
   slogan: string;
+  servicedBrands: string[];
+  dyno?: { brand?: string; model?: string; description?: string; photos: Picture[] };
+  attention?: string;
+  pillars: { name: string; copy: string; path: string }[];
   description: string;
   logo: string;
   origin: string;
@@ -93,7 +123,20 @@ export interface Business {
 export const business: Business = {
   name: 'Los Santos Garage',
   slogan: 'Ingeniería sobre dos ruedas',
-  description: 'Repuestos, accesorios y asesoría técnica para tu moto.',
+  description:
+    'Taller integral de motocicletas multimarca. Mantenimiento, reparaciones, reprogramaciones ECU y dinamómetro propio.',
+  servicedBrands: [],
+  pillars: [
+    { name: 'Performance', copy: 'Remapeo, reprogramación y medición.', path: '/performance' },
+    { name: 'Service', copy: 'Servicios generales y mantenimiento.', path: '/servicios' },
+    {
+      name: 'Engineering',
+      copy: 'Evaluación de fallas y reparaciones.',
+      path: '/servicios/reparaciones',
+    },
+    { name: 'Store', copy: 'Repuestos y accesorios.', path: '/catalogo' },
+    { name: 'Builds', copy: 'Proyectos y trabajos del taller.', path: '/proyectos' },
+  ],
   logo: '/brand/lsg-logo-96.webp',
   origin: '',
   phone: '',
@@ -124,5 +167,58 @@ export function published(items: readonly Entry[]) {
     .filter((item) => item.status === 'published' && /^[a-z0-9-]+$/.test(item.slug))
     .sort((a, b) => a.order - b.order);
 }
-export const entries = published([]);
+const services: Entry[] = [
+  [
+    'mantenimiento',
+    'Mantenimiento de motocicletas',
+    'Mantenimiento preventivo',
+    'Planifica el mantenimiento según el uso, el kilometraje y el historial de tu moto.',
+    'Indica cuándo se realizó el último servicio y si hay tareas pendientes.',
+  ],
+  [
+    'cambio-de-aceite',
+    'Cambio de aceite',
+    'Mantenimiento preventivo',
+    'Consulta el cambio de aceite para tu modelo.',
+    'Indica el kilometraje y la fecha del último cambio si los conoces.',
+  ],
+  [
+    'reparaciones',
+    'Reparaciones',
+    'Mantenimiento correctivo',
+    'Describe la falla para orientar la evaluación de tu motocicleta.',
+    'Cuéntanos cuándo aparece el síntoma y qué intervenciones se hicieron antes.',
+  ],
+  [
+    'servicios-generales',
+    'Servicios generales',
+    'Taller multimarca',
+    'Atención para motocicletas de distintas marcas.',
+    'Describe la necesidad de tu moto para que el taller pueda revisar el alcance.',
+  ],
+].map(([slug, title, category, summary, text], order) => ({
+  slug,
+  title,
+  category,
+  summary,
+  order,
+  kind: 'servicios',
+  status: 'published',
+  featured: true,
+  pricing: { mode: 'consult' },
+  blocks: [{ heading: 'Antes de consultar', text }],
+  process: 'El taller revisará tu solicitud y confirmará el trabajo necesario y su precio.',
+  faq: [
+    {
+      question: '¿Cómo confirmo la atención?',
+      answer: 'Indica una fecha preferida y espera la confirmación del taller.',
+    },
+  ],
+  gallery: [],
+  related: ['servicios/mantenimiento', 'servicios/reparaciones'].filter(
+    (key) => !key.endsWith('/' + slug),
+  ),
+  products: [],
+}));
+export const entries = published(services);
 export const kinds: Kind[] = ['servicios', 'proyectos', 'blog'];

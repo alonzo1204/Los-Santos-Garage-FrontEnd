@@ -1,6 +1,7 @@
 interface NavigationItem {
   readonly path:
     | '/'
+    | '/performance'
     | '/catalogo'
     | '/servicios'
     | '/proyectos'
@@ -13,8 +14,9 @@ interface NavigationItem {
 }
 export const navigation: readonly NavigationItem[] = [
   { path: '/', label: 'Inicio', status: 'live' },
-  { path: '/catalogo', label: 'Catálogo', status: 'live' },
+  { path: '/performance', label: 'Performance', status: 'live' },
   { path: '/servicios', label: 'Servicios', status: 'live' },
+  { path: '/catalogo', label: 'Catálogo', status: 'live' },
   { path: '/proyectos', label: 'Proyectos', status: 'live' },
   { path: '/nosotros', label: 'Nosotros', status: 'live' },
   { path: '/blog', label: 'Blog', status: 'live' },

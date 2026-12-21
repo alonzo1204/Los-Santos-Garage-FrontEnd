@@ -52,6 +52,18 @@
         no reserva stock.
       </p>
       <label
+        >Consulta adicional<select
+          #extra
+          (change)="service.set(extra.value);q.checked.set(false)"
+          [value]="service()"
+        >
+          <option value="">Solo repuestos</option>
+          @for(name of options;track name){
+          <option>{{name}}</option>
+          }
+        </select></label
+      >
+      <label
         >Comentario opcional<textarea
           maxlength="800"
           rows="3"

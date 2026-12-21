@@ -20,3 +20,7 @@ La consulta no confirma venta, reserva ni envío del mensaje. Sin pagos en líne
 ## Después del MVP
 
 Búsqueda inteligente, filtros avanzados, relacionados, nuevos ingresos, promociones y destacados. Galerías multimedia avanzadas, banners, testimonios y preguntas frecuentes con sus editores. Inventario con movimientos, gestión avanzada de precios, usuarios, roles y permisos, visor de auditoría, dashboard, estadísticas y reportes. El control de permisos y la auditoría de cambios sensibles en servidor se requieren desde el primer uso administrativo.
+
+## Confirmación del propietario · Macroprompt 04
+
+Taller integral multimarca con reprogramación ECU, remapeo, performance, pruebas en dinamómetro propio, servicios generales, mantenimiento, cambios de aceite, reparaciones y venta de repuestos y accesorios. Performance, Service, Engineering, Store y Builds son secciones comerciales editables. Consultas y compras por WhatsApp. Las solicitudes no son citas. Proyectos y blog siguen en el lanzamiento. No se publican resultados ni fotos sin autorización.

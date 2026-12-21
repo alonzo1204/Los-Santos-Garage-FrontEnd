@@ -5,7 +5,11 @@
       >{{meta[1]}}</a
     >}@else{ {{meta[1]}} }
   </nav>
-  @if(params().has('slug')){ @if(entry();as item){<lsg-story [item]="item" />}@else{
+  @if(params().has('slug')){ @if(entry();as item){<lsg-story
+    [item]="item"
+  />@if(item.kind!=='blog'){@for(active of [item];track active.slug){<lsg-inquiry
+    [subject]="active.title"
+  />}}}@else{
   <h1>Página no encontrada</h1>
   <a class="action" [routerLink]="['/',key]">Volver a {{meta[1]}}</a>} }@else{
   <section class="mast" [attr.data-page]="key">
@@ -85,7 +89,18 @@
     height="600"
     loading="lazy"
     referrerpolicy="no-referrer"
-  />}} } @default{ @if(items.length){
+  />}} } @default{ @if(key==='servicios'){
+  <div class="columns">
+    <div>
+      <p class="kicker">LSG Performance</p>
+      <h2>Rendimiento y medición</h2>
+    </div>
+    <div>
+      <a routerLink="/reprogramaciones">Reprogramación ECU y remapeo ↗</a
+      ><a routerLink="/dinamometro">Pruebas en dinamómetro ↗</a>
+    </div>
+  </div>
+  } @if(items.length){
   <div class="columns">
     <label
       >Categoría<select #categoryInput (change)="filter.set(categoryInput.value)">

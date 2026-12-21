@@ -1,3 +1,4 @@
+import { ProductSummary } from './summary';
 import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -16,7 +17,7 @@ import { API_BASE } from '../../core/api/config';
 import { labels } from './fields';
 import { filters } from './filters';
 @Component({
-  imports: [Upload, ReactiveFormsModule, RouterLink, Editor, Picker, DatePipe],
+  imports: [ProductSummary, Upload, ReactiveFormsModule, RouterLink, Editor, Picker, DatePipe],
   providers: [CatalogApi],
   templateUrl: './catalog.html',
   styleUrl: './catalog.css',
@@ -31,6 +32,9 @@ export class Catalog {
   readonly entry: Entry = this.route.snapshot.data['entry'];
   readonly key = this.entry.key;
   parent = this.route.snapshot.paramMap.get('id') ?? '';
+  readonly operational = this.entry.path === 'disponibilidad';
+  readonly stockStates = ['IN_STOCK', 'LOW_STOCK', 'OUT_OF_STOCK', 'ON_REQUEST', 'PREORDER'];
+  readonly returnFilters = history.state?.productFilters ?? {};
   readonly sections = sections;
   readonly products = products;
   readonly general = signal(false);

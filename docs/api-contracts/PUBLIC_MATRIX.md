@@ -1,6 +1,6 @@
 # API pública de la tienda
 
-Revisión [c3ac0c132f24037b191e372c2e032fe27e4fadf6](https://github.com/alonzo1204/Los-Santos-Garage-BackEnd/tree/c3ac0c132f24037b191e372c2e032fe27e4fadf6). Coincidieron GitHub main y la referencia local durante la inspección. Frontend de partida c745d2829306b9606ff6939f0f984bd70c549ed4. Evidencia estática en docs/API.md, docs/FRONTEND_API_CONTRACT.md, src/routes/index.ts, módulos products/public y motorcycles. No presupone despliegue.
+Revisión [17be3e53e781daeb8871fb4e6b21e5812a58c07f](https://github.com/alonzo1204/Los-Santos-Garage-BackEnd/tree/17be3e53e781daeb8871fb4e6b21e5812a58c07f). Coincidieron GitHub main y la referencia local durante la inspección. Frontend de partida 9315a0454ae03be9879b607b56a13e2aea63f31d. Evidencia estática en docs/API.md, docs/FRONTEND_API_CONTRACT.md, src/routes/index.ts, módulos products/public y motorcycles. No presupone despliegue.
 
 La base por defecto es /api/v1/public. Todas las lecturas son GET sin JWT, credenciales ni cuerpo. P significa /products y M significa /motorcycles. Los tipos públicos están en src/app/public/models.ts. Page devuelve success, data y pagination con page, limit, total, totalPages, hasNextPage y hasPreviousPage. Success contiene success y data.
 
@@ -27,4 +27,8 @@ Los filtros motorcycleBrandId, motorcycleModelId, generationId, variantId y year
 
 400 solicita corregir filtros. 403 requiere revisar el entorno. 404 de ficha corresponde a producto ausente o invisible y se devuelve como HTTP 404 en SSR. 429 indica espera. Errores de transporte o servicio presentan avisos y permiten reintento. No se descargan datos privados para completar resultados. La página de cotización no requiere registro ni reserva stock.
 
-GET reales en desarrollo por 3000 con 101 publicaciones demo, 20 destacadas, 36 categorías, una marca, paginación, filtros, detalle, intervalos, relacionados y WebP. Ocho slugs esperados como borradores dieron 404. /demo-images/lsg-demo-*.webp se admite únicamente en desarrollo. La versión de producción debe apuntar a una base sin muestras. Los contenidos editoriales carecen de contrato público.
+GET reales en desarrollo por 3000 con 196 publicaciones demo, 40 destacadas, 60 categorías, una marca, paginación, filtros, detalle, intervalos, relacionados y WebP. Dieciséis slugs esperados como borradores dieron 404. /demo-images/lsg-demo-*.webp se admite únicamente en desarrollo. La versión de producción debe apuntar a una base sin muestras. Los contenidos editoriales carecen de contrato público.
+
+## Taller
+
+GET M/{nivel} con búsqueda, padre, límite 30 y página. Cambio de nivel u opción cancela la lectura anterior. El formulario permite indicar datos manuales si no se encuentra la moto. Servicios, Performance y Dyno Lab provienen de configuración editorial temporal. Sin API de reservas ni de resultados.

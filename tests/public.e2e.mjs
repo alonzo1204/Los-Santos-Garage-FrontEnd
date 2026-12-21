@@ -95,12 +95,17 @@ test('Portada SSR, accesibilidad, tamaños y separación de áreas', async ({ pa
                 '#contenido',
                 '/catalogo',
                 '/cotizacion',
+                '/performance',
+                '/dinamometro',
+                '/reprogramaciones',
+                '/reprogramaciones#consulta',
                 '/servicios',
                 '/blog',
                 '/proyectos',
                 '/nosotros',
                 '/contacto',
               ].includes(url) ||
+              url.startsWith('/servicios/') ||
               url.startsWith('/catalogo?') ||
               url.startsWith('/catalogo/') ||
               url.startsWith('https://wa.me/'),

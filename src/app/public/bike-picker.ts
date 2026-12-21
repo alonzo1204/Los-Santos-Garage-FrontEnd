@@ -1,5 +1,5 @@
 import { Component, inject, signal, output, DestroyRef } from '@angular/core';
-import { expand, EMPTY, reduce, Subscription } from 'rxjs';
+import { timer, switchMap, Subscription } from 'rxjs';
 import { levels, BikeNode, StoreApi, Params, errorText } from './store-api';
 import { Quote } from './quote';
 @Component({
@@ -37,6 +37,31 @@ import { Quote } from './quote';
           (input)="yearValue.set(year.value)"
       /></label>
     </div>
+    @if (selected().length < 4) {
+      <label
+        >Buscar en {{ labels[selected().length]
+        }}<input
+          #lookup
+          type="search"
+          maxlength="100"
+          [value]="term()"
+          (input)="term.set(lookup.value); load(selected().length, 1, true)"
+      /></label>
+      @if (page() > 1 || more()) {
+        <div class="flexline">
+          <button
+            class="plain"
+            [disabled]="page() <= 1"
+            (click)="load(selected().length, page() - 1)"
+          >
+            Anterior</button
+          ><span>Página {{ page() }}</span
+          ><button class="plain" [disabled]="!more()" (click)="load(selected().length, page() + 1)">
+            Siguiente
+          </button>
+        </div>
+      }
+    }
     @if (info()) {
       <p role="status">{{ info() }}</p>
     }
@@ -90,22 +115,36 @@ export class BikePicker {
     const y = this.yearValue();
     return !y || (Number.isInteger(+y) && +y >= this.min() && +y <= this.max());
   }
-  load(i: number) {
+  readonly term = signal('');
+  readonly page = signal(1);
+  readonly more = signal(false);
+  load(i: number, page = 1, debounce = false) {
+    if (i >= levels.length) return;
+    this.options.update((o) => o.slice(0, i));
+    this.more.set(false);
+    this.page.set(page);
     this.sub?.unsubscribe();
     this.info.set('Cargando opciones…');
     this.failed.set(false);
     const params: Params = i
       ? { [['', 'brandId', 'modelId', 'generationId'][i]]: this.selected()[i - 1].id }
       : {};
-    const fetch = (page: number) =>
-      this.api.bikes(levels[i], { ...params, limit: '100', page: String(page) });
-    this.sub = fetch(1)
+    const search = this.term().trim();
+    this.sub = timer(debounce ? 300 : 0)
       .pipe(
-        expand((r) => (r.pagination.hasNextPage ? fetch(r.pagination.page + 1) : EMPTY)),
-        reduce((acc, r) => acc.concat(r.data), [] as BikeNode[]),
+        switchMap(() =>
+          this.api.bikes(levels[i], {
+            ...params,
+            ...(search ? { search } : {}),
+            limit: '30',
+            page: String(page),
+          }),
+        ),
       )
       .subscribe({
-        next: (rows) => {
+        next: (response) => {
+          this.more.set(response.pagination.hasNextPage);
+          const rows = response.data;
           this.options.update((o) => [...o.slice(0, i), rows]);
           this.info.set(rows.length ? '' : 'No hay opciones publicadas en este nivel.');
         },
@@ -121,6 +160,9 @@ export class BikePicker {
     this.info.set('');
     const node = this.options()[i].find((n) => n.id === (e.target as HTMLSelectElement).value);
     this.options.update((o) => o.slice(0, i + 1));
+    this.term.set('');
+    this.page.set(1);
+    this.more.set(false);
     this.selected.update((s) => [...s.slice(0, i), ...(node ? [node] : [])]);
     if (node && i < 3) this.load(i + 1);
   }

@@ -50,7 +50,7 @@ try {
         await page.setViewportSize({ width, height: 940 });
         await page.evaluate(() => document.fonts.ready);
         await page.screenshot({
-          path: '.angular/review/macro03/dev-' + name + '-' + width + '.png',
+          path: '.angular/review/macro04/dev-' + name + '-' + width + '.png',
           fullPage: true,
         });
       }

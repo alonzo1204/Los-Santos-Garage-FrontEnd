@@ -1,6 +1,6 @@
 <dialog #modal aria-labelledby="editor-name" (cancel)="$event.preventDefault();cancel()">
   <form [formGroup]="form" (ngSubmit)="submit()">
-    <h2 id="editor-name">{{initial()?'Editar':'Crear'}} · {{entry().title}}</h2>
+    <h2 tabindex="-1" id="editor-name">{{initial()?'Editar':'Crear'}} · {{entry().title}}</h2>
     <small>* Obligatorio. Cada sección se guarda por separado.</small>
     @switch(entry().key){ @case('products'){
     <p>Información general · Gestiona las demás secciones después de guardar.</p>
@@ -20,7 +20,19 @@
     <small
       >Vínculo fijo ·
       {{current.variant?.name||current.motorcycleModel?.name||current.generation?.name||current.product?.name||current.brand?.name||current.variantId||current.modelId||current.generationId||current.productId||current.brandId}}</small
-    >}}
+    >}} @if(entry().key==='listings'){
+    <details>
+      <summary>Vista previa comercial</summary>
+      <h3>{{form.controls['title'].value}}</h3>
+      <p>{{form.controls['shortDescription'].value}}</p>
+      <p>
+        {{labels[form.controls['availability'].value]}} ·
+        {{form.controls['priceOnRequest'].value==='true'?'A
+        consultar':form.controls['currency'].value+'
+        '+(form.controls['salePrice'].value||form.controls['regularPrice'].value)}}
+      </p>
+    </details>
+    }
     <fieldset [disabled]="busy()" class="fields">
       @for(f of fields;track f.key){ @if(f.group){
       <h3>{{f.group}}</h3>

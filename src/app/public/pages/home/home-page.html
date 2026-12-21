@@ -5,16 +5,50 @@
       <h1>Los Santos <span>Garage</span></h1>
       <p>{{info.description}}</p>
       <div class="actions">
-        <a class="action" routerLink="/catalogo"
-          >Explorar catálogo <span aria-hidden="true">↗</span></a
-        >
-        <a routerLink="/servicios">Servicios →</a>
+        <a class="action" routerLink="/servicios">Explorar servicios ↗</a
+        ><a routerLink="/reprogramaciones" fragment="consulta">Consultar reprogramación</a
+        ><a routerLink="/catalogo">Explorar repuestos →</a>
       </div>
     </div>
     <div class="art">
       <img src="/art/motorcycle.svg" width="700" height="480" alt="" fetchpriority="high" />
     </div>
   </div>
+</section>
+<section class="pillars">
+  <div class="wrap">
+    @for(item of pillars;track item.name){
+    <div>
+      <small>0{{$index+1}} / LSG</small>
+      <h2><a [routerLink]="item.path">{{item.name}} ↗</a></h2>
+      <p>{{item.copy}}</p>
+    </div>
+    }
+  </div>
+</section>
+<section class="lab">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">LSG Performance</p>
+      <h2>
+        Calibración<br />
+        y medición
+      </h2>
+      <p>Conoce cómo se evalúa la configuración de tu moto y qué permite medir el dinamómetro.</p>
+    </div>
+    <div>
+      <a routerLink="/reprogramaciones">Reprogramaciones ECU ↗</a
+      ><a routerLink="/dinamometro">Dyno Lab / Dinamómetro ↗</a>
+    </div>
+  </div>
+</section>
+<section class="wrap flexline">
+  <div>
+    <p class="kicker">Taller multimarca</p>
+    <h2>Servicios generales</h2>
+    <p>Cambio de aceite, mantenimiento y reparaciones.</p>
+  </div>
+  <a class="plain" routerLink="/servicios">Ver servicios →</a>
 </section>
 <section class="fit flexline">
   <div>
@@ -61,35 +95,26 @@
     {{featured()===null?'No pudimos cargar los destacados. Consulta el catálogo para
     reintentar.':'Buscando destacados…'}}
   </p>
-  } @if(brands()?.length){
-  <p class="kicker">03 / Catálogo</p>
-  <h2>Marcas disponibles</h2>
+  }
+</div>
+
+<div class="wrap">
+  @for(kind of kinds.slice(1);track kind){ @if(kind==='blog'){@if(brands()?.length){
+  <p class="kicker">04 / Catálogo</p>
+  <h2>Marcas en el catálogo</h2>
   <div class="links brands">
     @for(b of brands();track b.id){<a routerLink="/catalogo" [queryParams]="{brandId:b.id}"
       >{{b.name}}</a
     >}
   </div>
-  }
-</div>
-<section class="pillars">
-  <div class="wrap">
-    @for(item of pillars;track item[0]){
-    <div>
-      <h2>
-        <a [routerLink]="['/servicios','/catalogo','/proyectos'][$index]">LSG {{item[0]}} ↗</a>
-      </h2>
-      <p>{{item[1]}}</p>
-    </div>
-    }
-  </div>
-</section>
-
-<div class="wrap">
-  @for(kind of kinds;track kind){
+  } @if(info.servicedBrands.length){
+  <h2>Marcas atendidas</h2>
+  <p>{{info.servicedBrands.join(' · ')}}</p>
+  }}
   <section class="feature">
     <div class="flexline">
       <div>
-        <p class="kicker">0{{$index+4}} / {{sections[kind][0]}}</p>
+        <p class="kicker">0{{$index*2+3}} / {{sections[kind][0]}}</p>
         <h2>{{sections[kind][1]}}</h2>
       </div>
       <a [routerLink]="['/',kind]">Ver {{sections[kind][1]}} →</a>
@@ -99,7 +124,7 @@
   }
   <div class="flexline">
     <div>
-      <p class="kicker">07 / Contacto</p>
+      <p class="kicker">06 / Contacto</p>
       <h2>Hablemos de tu moto</h2>
       <p>{{info.address}} {{info.hours}}</p>
     </div>

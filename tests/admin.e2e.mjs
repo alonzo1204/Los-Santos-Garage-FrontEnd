@@ -26,7 +26,7 @@ const permissions = [
 ];
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const capture = (page, name) =>
-  page.screenshot({ path: '.angular/review/macro03/' + name + '.png', fullPage: true });
+  page.screenshot({ path: '.angular/review/macro04/' + name + '.png', fullPage: true });
 async function mock(page, allowed = permissions, signed = true) {
   const state = {
     signed,
@@ -400,6 +400,8 @@ test('La ficha conserva la separación entre información general y revisiones',
   );
   await visit(page, 'productos/' + id + '/compatibilidades');
   await button(page, 'Información general').click();
+  await expect(page.locator('#editor-name')).toBeInViewport();
+  await capture(page, 'editor-producto');
   await page.locator('#edit-name').fill('Cambio QA');
   await save(page);
   expect(state.writes[0].path).toBe('admin/products/' + id);
@@ -460,4 +462,38 @@ test('Sin products.create no se puede cargar un archivo', async ({ page }) => {
   await visit(page, 'productos/' + id + '/imagenes');
   await expect(page.getByText('QA-01', { exact: false }).first()).toBeVisible();
   await expect(page.locator('input[type=file]')).toHaveCount(0);
+});
+
+test('Control Center y disponibilidad comercial', async ({ page }) => {
+  await mock(page);
+  for (const name of ['dashboard', 'disponibilidad']) {
+    await visit(page, name);
+    if (name === 'dashboard') {
+      await expect(page.locator('.meters strong').first()).toHaveText('1');
+    } else {
+      await button(page, 'Agotado').click();
+      await expect(page).toHaveURL(/availability=OUT_OF_STOCK/);
+    }
+    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 920 });
+      expect
+        .soft(
+          await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+          name + ' ' + width,
+        )
+        .toBe(true);
+    }
+    await capture(page, name + '-operaciones');
+    await audit(page);
+  }
+});
+
+test('Vista comercial a demanda y retorno a filtros', async ({ page }) => {
+  await mock(page);
+  await visit(page, 'productos?search=QA');
+  await button(page, 'Vista comercial').click();
+  await expect(page.getByText(/Ficha QA ·/)).toBeVisible();
+  await page.getByRole('link', { name: 'Ficha', exact: true }).click();
+  await page.getByRole('link', { name: '← Productos' }).click();
+  await expect(page).toHaveURL(/search=QA/);
 });

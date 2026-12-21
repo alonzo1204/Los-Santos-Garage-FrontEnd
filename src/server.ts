@@ -16,7 +16,13 @@ app.use((req, res, next) => {
     res.sendStatus(400);
     return;
   }
-  res.set('X-Robots-Tag', 'noindex');
+  res.set({
+    'X-Robots-Tag': 'noindex',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Content-Security-Policy': "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  });
   next();
 });
 app.get('/robots.txt', (_req, res) => {

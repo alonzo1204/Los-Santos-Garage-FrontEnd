@@ -1,3 +1,4 @@
+import { DynoChart } from '../performance/chart';
 import { Component, inject, input, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { API_BASE } from '../../core/api/config';
@@ -90,7 +91,7 @@ export class Stories {
 }
 @Component({
   selector: 'lsg-story',
-  imports: [RouterLink, Questions, Stories],
+  imports: [RouterLink, Questions, Stories, DynoChart],
   templateUrl: './story.html',
   styleUrl: './story.css',
 })

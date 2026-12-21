@@ -1,6 +1,6 @@
 # Dependencias del backend
 
-La [matriz administrativa](ADMIN_MATRIX.md) sustituye la inspección preliminar de F01 para F05–F07. Se verificó el código de main en c3ac0c132f24037b191e372c2e032fe27e4fadf6. Se hicieron lecturas públicas en desarrollo sin escrituras. No se verificó un despliegue.
+La [matriz administrativa](ADMIN_MATRIX.md) sustituye la inspección preliminar de F01 para F05–F07. Se verificó el código de main en 17be3e53e781daeb8871fb4e6b21e5812a58c07f. Se hicieron lecturas públicas en desarrollo sin escrituras. No se verificó un despliegue.
 
 | Área | Dependencia pendiente |
 |---|---|
@@ -22,3 +22,7 @@ Nueva referencia de backend 3e07753dc3cdd37766cb0d35cb3c31df96db5a1a. La [matriz
 ## F11–F13
 
 Faltan configuración editable, publicación editorial y medios generales. Revisar [requisitos por entidad](CMS_BACKEND_REQUIREMENTS.md). La integración de imágenes de producto requiere Storage activado y prueba de escritura autorizada.
+
+## Priorización del Macroprompt 04
+
+P0 para contenido y publicación, P1 para operación privada y P2 para ampliaciones. Ver [taller](WORKSHOP_BACKEND_REQUIREMENTS.md), [Dyno](PERFORMANCE_DYNO_REQUIREMENTS.md) y [operaciones](OPERATIONS_BACKEND_REQUIREMENTS.md). La ampliación internacional se gestiona fuera del frontend. No se importaron registros.

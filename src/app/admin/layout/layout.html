@@ -2,7 +2,7 @@
 <ng-template #navigation>
   <div class="signature">
     <img src="/brand/lsg-logo-96.webp" width="40" height="49" alt="LSG" /><strong
-      >Los Santos Garage</strong
+      >Los Santos Garage<br /><small>Control Center</small></strong
     >
   </div>
   <nav aria-label="Administración">
@@ -28,7 +28,16 @@
       ><svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="icons[item.key]" /></svg
       ><span>{{item.title}}</span></a
     >
-    }}}}
+    }}}} @if(session.has('listings.read')){
+    <h2>Operaciones</h2>
+    <a
+      routerLink="/admin/disponibilidad"
+      routerLinkActive="here"
+      ariaCurrentWhenActive="page"
+      title="Disponibilidad"
+      ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 12l3 3 7-7" /></svg
+      ><span>Disponibilidad</span></a
+    >}
   </nav></ng-template
 >
 <a href="#workspace" class="jump">Saltar al contenido</a>

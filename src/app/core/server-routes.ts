@@ -7,6 +7,9 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'admin/**', renderMode: RenderMode.Client },
   { path: '', renderMode: RenderMode.Server },
   ...[
+    'performance',
+    'reprogramaciones',
+    'dinamometro',
     'servicios',
     'proyectos',
     'blog',

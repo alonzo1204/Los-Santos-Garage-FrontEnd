@@ -23,7 +23,7 @@ it('compone una única región de contenido, cabecera y pie', async () => {
 it('excluye destinos planificados de todos los menús', async () => {
   const { root } = await render();
   const paths = Array.from(root.querySelectorAll('nav a'), (a) => a.getAttribute('href'));
-  expect(paths).toHaveLength(24);
+  expect(paths).toHaveLength(27);
   expect(new Set(paths)).toEqual(new Set(navigation.map((n) => n.path)));
   expect(navigation.filter((item) => item.status === 'planned')).toHaveLength(0);
 });

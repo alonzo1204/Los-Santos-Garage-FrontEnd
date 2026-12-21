@@ -130,7 +130,7 @@ async function go(page, path) {
 }
 const button = (p, name) => p.getByRole('button', { name, exact: true });
 const shot = (page, name) =>
-  page.screenshot({ path: '.angular/review/macro03/qa-' + name + '.png', fullPage: true });
+  page.screenshot({ path: '.angular/review/macro04/qa-' + name + '.png', fullPage: true });
 async function check(page) {
   if (!(await page.evaluate(() => !!window.axe)))
     await page.addScriptTag({
@@ -390,7 +390,7 @@ test('Editor de pruebas y comparador por teclado', async ({ page }) => {
     await shot(page, 'editor-' + name);
     await page
       .locator('article')
-      .screenshot({ path: '.angular/review/macro03/qa-detalle-' + name + '.png' });
+      .screenshot({ path: '.angular/review/macro04/qa-detalle-' + name + '.png' });
     await check(page);
   }
 });
@@ -423,4 +423,86 @@ test('Contacto solo genera un enlace al preparar la consulta', async ({ page }) 
   const href = await page.getByRole('link', { name: /Revisar en WhatsApp/ }).getAttribute('href');
   expect(new URL(href).searchParams.get('text')).toContain('Moto & año');
   expect(page.url()).toContain('/contacto');
+});
+
+async function widths(page, name) {
+  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect
+      .soft(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        name + ' ' + width,
+      )
+      .toBe(true);
+    if (width === 375 || width === 1440) {
+      await shot(page, name + '-' + width);
+      await check(page);
+    }
+  }
+}
+for (const [route, name] of [
+  ['/servicios/mantenimiento', 'servicio'],
+  ['/performance', 'performance'],
+  ['/reprogramaciones', 'ecu'],
+  ['/dinamometro', 'dyno'],
+]) {
+  test('Taller integral SSR ' + name, async ({ page }) => {
+    const res = await go(page, route);
+    expect(res.status()).toBe(200);
+    expect(await res.text()).toContain('application/ld+json');
+    await expect(page.locator('h1')).toBeVisible();
+    await page.getByText('Datos opcionales de la consulta').click();
+    await page.getByLabel('Fecha preferida').fill('2027-02-22');
+    await expect(page.getByLabel('Mensaje preparado')).toHaveValue(/2027-02-22/);
+    await widths(page, name);
+  });
+}
+test('Consulta ECU con canal de prueba', async ({ page }) => {
+  await page.route('**/reprogramaciones', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      body: (await response.text()).replace(
+        '<head>',
+        '<head><meta name="lsg-whatsapp" content="1111111111">',
+      ),
+    });
+  });
+  await go(page, '/reprogramaciones');
+  await page.getByText('Datos opcionales de la consulta').click();
+  await page.getByLabel('Escape', { exact: true }).fill('Original');
+  const link = await page.getByRole('link', { name: /Revisar en WhatsApp/ }).getAttribute('href');
+  expect(new URL(link).searchParams.get('text')).toContain('Escape · Original');
+});
+test('Preview del taller y recorridos Dyno · datos QA', async ({ page, request }) => {
+  expect((await request.get(server.url + '/workshop-preview')).status()).toBe(404);
+  await page.goto('http://127.0.0.1:4281/workshop-preview');
+  const fill = (key, value) => page.getByLabel(key, { exact: true }).fill(value);
+  await fill('Título', 'Servicio de prueba QA');
+  await fill('Resumen', 'Borrador local de revisión');
+  await widths(page, 'editor-servicio');
+  await button(page, 'Dyno Lab').click();
+  for (const [i, name] of ['Inicial QA', 'Final QA'].entries()) {
+    if (i) await button(page, 'Nueva corrida').click();
+    for (const label of ['Condiciones', 'Protocolo', 'Corrección']) await fill(label, 'QA');
+    await fill('Nombre de corrida', name);
+    for (const n of [1, 2, 3]) {
+      await fill('RPM', String(n * 1000));
+      await fill('Potencia', String(n * 5 + i));
+      await fill('Torque', String(10 + n + i));
+      await button(page, 'Agregar punto').click();
+    }
+  }
+  await expect(page.getByText(/Diferencia de picos.*1 kW/)).toBeVisible();
+  await expect(page.locator('circle')).toHaveCount(6);
+  await page.locator('circle').first().focus();
+  await expect(page.getByRole('status')).toContainText('1000 RPM');
+  await widths(page, 'editor-dyno');
+  await page
+    .locator('lsg-dyno-chart')
+    .screenshot({ path: '.angular/review/macro04/preview-resultados-dyno.png' });
+  await page.getByLabel('Punto de medición').selectOption('cigüeñal');
+  await expect(page.getByRole('alert')).toContainText('no comparables');
+  await page.getByRole('checkbox').last().uncheck();
+  await expect(page.locator('circle')).toHaveCount(3);
 });

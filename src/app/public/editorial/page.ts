@@ -1,3 +1,4 @@
+import { Inquiry } from '../workshop/inquiry';
 import { Component, inject, signal, computed, RESPONSE_INIT } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -7,7 +8,7 @@ import { mediaUrl } from '../../core/media';
 import { API_BASE } from '../../core/api/config';
 import { whatsapp } from '../quote';
 @Component({
-  imports: [RouterLink, Story, Stories, Questions],
+  imports: [Inquiry, RouterLink, Story, Stories, Questions],
   templateUrl: './page.html',
   styleUrl: './page.css',
 })

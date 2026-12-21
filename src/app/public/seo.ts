@@ -1,4 +1,4 @@
-import { BUSINESS, sections, Section, entries } from './commerce';
+import { specialties, BUSINESS, sections, Section, entries } from './commerce';
 import { inject, Injectable, DOCUMENT } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Detail } from './models';
@@ -38,6 +38,7 @@ export class Seo {
       p?.shortDescription ||
       p?.title ||
       this.info.seoDescription ||
+      (path === '/' ? this.info.description : '') ||
       'Explora repuestos y accesorios para tu motocicleta y solicita una cotización a Los Santos Garage.';
     this.title.setTitle(name);
     const tag = (key: string, content: string) =>
@@ -77,10 +78,18 @@ export class Seo {
       });
     if (path === '/')
       this.schema({
-        '@type': 'Organization',
+        '@type': 'MotorcycleRepair',
+        description: this.info.description,
         name: this.info.name,
         url: origin || undefined,
         logo: origin ? origin + this.info.logo : undefined,
+      });
+    if (specialties.some((s) => s === key) && commercial)
+      this.schema({
+        '@type': 'Service',
+        name: meta[1],
+        description,
+        provider: { '@type': 'MotorcycleRepair', name: this.info.name },
       });
     if (story)
       this.schema({

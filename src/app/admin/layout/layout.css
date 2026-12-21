@@ -15,7 +15,7 @@
 }
 .desk aside,
 .desk .drawer {
-  background: #141c29;
+  background: #0d0d0d;
   color: #f3f5fc;
   height: 100dvh;
   overflow: auto;
@@ -58,15 +58,15 @@
 }
 
 .desk :is(aside, .drawer) a:hover {
-  background: #2a3648;
+  background: #202020;
 }
 .desk a.here {
-  background: #334359;
-  box-shadow: inset 3px 0 #ff414b;
+  background: #353535;
+  box-shadow: inset 3px 0 #ff3737;
 }
 .desk :is(aside, .drawer) button {
   margin-block: 1rem;
-  background: #283447;
+  background: #202020;
   color: white;
   width: 100%;
 }
@@ -151,7 +151,7 @@
   stroke-linejoin: round;
 }
 .desk .drawer {
-  background: #141c29;
+  background: #0d0d0d;
   color: #f3f5fc;
   margin: 0;
   max-width: 90%;

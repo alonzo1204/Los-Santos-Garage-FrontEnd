@@ -34,3 +34,9 @@ Cada fila hereda las operaciones, estados, paginación, permisos y aceptación a
 | Publicación y permisos, transiciones por recurso y consulta de capacidades | versión, acción, motivo, visibilidad y auditoría privada paginada | Backend decide capacidades. Probar que un editor sin autorización no publica ni altera roles, y que una revisión privada no reemplaza al publicado |
 
 Antes de conectar, backend debe entregar esquemas, límites, errores, ejemplos de DTO público y privado, matriz de permisos, pruebas de transición y política de invalidación. El alta de imágenes de producto no concede derechos sobre esta biblioteca.
+
+## Ampliación 04 · Contratos propuestos
+
+En 17be3e53e781daeb8871fb4e6b21e5812a58c07f sigue sin existir router CMS. P0 incluye nombre, mensaje, logo, pilares, especialidades, marcas atendidas, contacto, atención, datos opcionales del dinamómetro, SEO, Home, servicios, proyectos, blog, galerías y FAQ. Extender el DTO de servicio con compatibilidad por marca, modelo, variante y años, precio por consulta, fijo o desde en PEN o USD y duración opcional. Validar importe positivo si corresponde y coherencia de referencias. Excluir tarifas privadas. Mantener publicación diferenciada y entrega SSR por slug.
+
+P1 incluye asociación de resultados y gestión de medios especializados. P2 incorpora importación validada. Aplicar operaciones y políticas comunes de este documento. Consultar [requisitos de taller](WORKSHOP_BACKEND_REQUIREMENTS.md) y [resultados](PERFORMANCE_DYNO_REQUIREMENTS.md).

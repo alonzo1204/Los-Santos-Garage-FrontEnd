@@ -4,7 +4,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { Router, Routes } from '@angular/router';
 import { Session, privateApi } from '../core/auth/session';
 import { authGuard, guestGuard, permitted } from '../core/auth/guards';
-import { bikes, store, products, sections, Entry } from './navigation';
+import { listings, bikes, store, products, sections, Entry } from './navigation';
 function catalog(entry: Entry, path = entry.path): Routes[number] {
   return {
     path,
@@ -59,6 +59,7 @@ export const adminRoutes: Routes = [
             loadComponent: () => import('./dashboard/dashboard').then((m) => m.Dashboard),
           },
           ...bikes.map((e) => catalog(e)),
+          catalog({ ...listings, title: 'Disponibilidad', path: 'disponibilidad' }),
           ...store.map((e) => catalog(e)),
           ...sections.map((e) => catalog(e, products.path + '/:id/' + e.path)),
           ...['403', '**'].map((path) => ({
